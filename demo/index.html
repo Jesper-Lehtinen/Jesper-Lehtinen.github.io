@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathfinder Studio</title>
+<style>
+  :root {
+    --obsidian: #07060a;
+    --obsidian-2: #0d0b13;
+    --panel: #12101a;
+    --line: #241f33;
+    --text: #ece8f5;
+    --muted: #a19bb5;
+    --crimson: #e0245e;
+    --crimson-hot: #ff2e63;
+    --gold: #f6c453;
+    --mint: #38d6a4;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    background:
+      radial-gradient(1200px 700px at 12% -10%, rgba(224, 36, 94, 0.16), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(224, 36, 94, 0.08), transparent 55%),
+      var(--obsidian);
+    color: var(--text);
+    font: 15px/1.45 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 18px clamp(12px, 3vw, 32px) 22px;
+    gap: 16px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    padding: 14px 18px;
+    background: linear-gradient(180deg, rgba(224, 36, 94, 0.10), rgba(13, 11, 19, 0.9));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 18px 40px -28px rgba(224, 36, 94, 0.7);
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-right: auto;
+  }
+
+  .brand span { color: var(--crimson); }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  select, input[type="range"] {
+    font: inherit;
+    color: var(--text);
+    background: var(--obsidian-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  select:focus-visible, input[type="range"]:focus-visible,
+  button:focus-visible, canvas:focus-visible {
+    outline: 2px solid var(--crimson-hot);
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    width: clamp(110px, 16vw, 190px);
+    padding: 0;
+    accent-color: var(--crimson);
+    background: transparent;
+  }
+
+  #speed-label {
+    min-width: 3ch;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 24vw, 320px);
+    gap: 16px;
+    align-items: stretch;
+    min-height: 420px;
+  }
+
+  .board {
+    position: relative;
+    min-height: 380px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%),
+      var(--obsidian-2);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  }
+
+  #grid {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(224, 36, 94, 0.20), 0 24px 60px -40px #000;
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    background: linear-gradient(180deg, var(--panel), #0b0910);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    min-width: 0;
+  }
+
+  .panel h2 {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    background: #1a1626;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 10px;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+  }
+
+  button:hover:not(:disabled) {
+    background: #241d31;
+    border-color: rgba(224, 36, 94, 0.55);
+  }
+
+  button:active:not(:disabled) { transform: translateY(1px); }
+
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  button.primary {
+    background: linear-gradient(180deg, #f0336b, var(--crimson));
+    border-color: #ff5d8a;
+    color: #fff;
+  }
+
+  button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #ff4d80, #c81d53); }
+
+  #btn-maze { grid-column: span 2; }
+  #btn-reset { grid-column: span 2; }
+
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+
+  .telemetry div {
+    background: #0a0810;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-width: 0;
+  }
+
+  .telemetry dt {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .telemetry dd {
+    margin: 2px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--crimson-hot);
+    white-space: nowrap;
+  }
+
+  .status {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 2.9em;
+  }
+
+  .status strong { color: var(--text); }
+
+  .shortcuts { margin-top: auto; font-size: 12px; color: var(--muted); }
+
+  .shortcuts ul {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 5px;
+  }
+
+  .shortcuts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px dashed rgba(36, 31, 51, 0.9);
+    padding-bottom: 4px;
+  }
+
+  kbd {
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: #1a1626;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .board { min-height: 340px; }
+    .brand { margin-right: 0; }
+  }
+
+  @media (max-width: 620px) {
+    .topbar { gap: 10px 16px; padding: 12px 14px; }
+    .field { flex: 1 1 auto; }
+    .controls { grid-template-columns: minmax(0, 1fr); }
+    #btn-maze, #btn-reset { grid-column: auto; }
+    .telemetry dd { font-size: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">Pathfinder<span>Studio</span></div>
+
+    <div class="field">
+      <label for="algo-select">Algorithm</label>
+      <select id="algo-select">
+        <option value="astar">A*</option>
+        <option value="dijkstra">Dijkstra</option>
+        <option value="bfs">Breadth-First Search</option>
+        <option value="greedy">Greedy Best-First</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="speed-range">Speed</label>
+      <input id="speed-range" type="range" min="1" max="10" step="1" value="6">
+      <output id="speed-label" for="speed-range">6&times;</output>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="board" aria-label="Search grid">
+      <canvas id="grid" width="820" height="520" tabindex="0"
+        aria-label="Pathfinding grid: click or drag to draw walls, drag the mint start node or the crimson target node to move them."></canvas>
+    </section>
+
+    <aside class="panel">
+      <h2>Controls</h2>
+      <div class="controls">
+        <button id="btn-play" class="primary" type="button">Play</button>
+        <button id="btn-pause" type="button">Pause</button>
+        <button id="btn-step" type="button">Step</button>
+        <button id="btn-clear" type="button">Clear</button>
+        <button id="btn-maze" type="button">Generate maze</button>
+        <button id="btn-reset" type="button">Reset nodes</button>
+      </div>
+      <noscript>
+        <p class="status">Pathfinder Studio needs JavaScript to run; this file has no
+          build step and no network dependency, so enabling scripts is all it takes.</p>
+      </noscript>
+
+      <h2>Telemetry</h2>
+      <dl class="telemetry">
+        <div>
+          <dt>Visited</dt>
+          <dd id="visited-count">0</dd>
+        </div>
+        <div>
+          <dt>Path</dt>
+          <dd id="path-length">&mdash;</dd>
+        </div>
+        <div>
+          <dt>Compute</dt>
+          <dd id="compute-time">0.00 ms</dd>
+        </div>
+      </dl>
+
+      <p id="status" class="status" role="status" aria-live="polite">Click or drag to draw walls. Press Play to search.</p>
+
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:#38d6a4"></i>start</span>
+        <span><i style="background:#ff2e63"></i>target</span>
+        <span><i style="background:#1b1524"></i>wall</span>
+        <span><i style="background:rgba(224,36,94,0.5)"></i>visited</span>
+        <span><i style="background:#f6c453"></i>path</span>
+      </div>
+
+      <div class="shortcuts">
+        <h2>Keyboard</h2>
+        <ul>
+          <li><span>Play / pause</span><kbd>Space</kbd></li>
+          <li><span>Single step</span><kbd>S</kbd></li>
+          <li><span>Clear walls</span><kbd>C</kbd></li>
+          <li><span>Generate maze</span><kbd>M</kbd></li>
+          <li><span>Reset nodes</span><kbd>R</kbd></li>
+          <li><span>Pick algorithm</span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+/* =========================================================================
+   CORE -- DOM-free pure functions on window.PF.
+   Nothing in this section reads or writes the page or its rendering surface:
+   every function takes plain data in and answers plain data out, so the
+   whole engine can be executed headlessly by pytest.
+   ========================================================================= */
+(function (global) {
+  "use strict";
+
+  var ALGORITHMS = [
+    { id: "astar", label: "A*" },
+    { id: "dijkstra", label: "Dijkstra" },
+    { id: "bfs", label: "Breadth-First Search" },
+    { id: "greedy", label: "Greedy Best-First" }
+  ];
+
+  var DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+  /* ---------------------------------------------------------------- utils */
+
+  function clampInt(value, lo, hi) {
+    var n = Math.floor(Number(value));
+    if (!isFinite(n)) n = lo;
+    return n < lo ? lo : (n > hi ? hi : n);
+  }
+
+  function nowMs() {
+    if (typeof performance !== "undefined" && performance &&
+        typeof performance.now === "function") {
+      return performance.now();
+    }
+    return Date.now();
+  }
+
+  function normalizeAlgo(algo) {
+    var key = String(algo == null ? "" : algo).trim().toLowerCase();
+    if (key === "dijkstra") return "dijkstra";
+    if (key === "bfs" || key === "breadth-first" ||
+        key === "breadth first search" || key === "breadth-first search") return "bfs";
+    if (key === "greedy" || key === "greedy-best-first" ||
+        key === "greedy best-first" || key === "greedy best first") return "greedy";
+    return "astar";
+  }
+
+  function algoLabel(id) {
+    var key = normalizeAlgo(id);
+    for (var i = 0; i < ALGORITHMS.length; i += 1) {
+      if (ALGORITHMS[i].id === key) return ALGORITHMS[i].label;
+    }
+    return ALGORITHMS[0].label;
+  }
+
+  /* Deterministic PRNG so a seeded maze is reproducible in tests. */
+  function mulberry32(seed) {
+    var a = (Number(seed) || 0) >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function index(grid, r, c) { return r * grid.cols + c; }
+
+  function isInside(grid, r, c) {
+    return r >= 0 && c >= 0 && r < grid.rows && c < grid.cols;
+  }
+
+  function isWall(grid, r, c) {
+    return isInside(grid, r, c) ? grid.walls[index(grid, r, c)] === 1 : false;
+  }
+
+  function sameCell(a, b) {
+    return !!a && !!b && a.r === b.r && a.c === b.c;
+  }
+
+  /* ----------------------------------------------------------------- grid */
+
+  function createGrid(rows, cols, start, target) {
+    var r = clampInt(rows, 2, 400);
+    var c = clampInt(cols, 2, 400);
+    var walls = [];
+    for (var i = 0; i < r * c; i += 1) walls.push(0);
+
+    var grid = {
+      rows: r,
+      cols: c,
+      walls: walls,
+      start: { r: Math.floor(r / 2), c: Math.floor(c / 4) },
+      target: { r: Math.floor(r / 2), c: c - 1 - Math.floor(c / 4) }
+    };
+
+    if (start && isInside(grid, start.r, start.c)) {
+      grid.start = { r: start.r, c: start.c };
+    }
+    if (target && isInside(grid, target.r, target.c)) {
+      grid.target = { r: target.r, c: target.c };
+    }
+    if (sameCell(grid.start, grid.target)) {
+      /* Never hand back a degenerate grid: nudge the endpoints apart. */
+      grid.target = { r: grid.start.r, c: Math.min(c - 1, grid.start.c + 1) };
+      if (sameCell(grid.start, grid.target)) {
+        grid.start = { r: grid.start.r, c: 0 };
+      }
+    }
+    return grid;
+  }
+
+  function cloneGrid(grid) {
+    return {
+      rows: grid.rows,
+      cols: grid.cols,
+      walls: grid.walls.slice(),
+      start: { r: grid.start.r, c: grid.start.c },
+      target: { r: grid.target.r, c: grid.target.c }
+    };
+  }
+
+  /* mode: "toggle" (default) | "wall" | "erase". Endpoints are protected. */
+  function toggleWall(grid, r, c, mode) {
+    var row = Math.floor(Number(r));
+    var col = Math.floor(Number(c));
+    if (!isInside(grid, row, col)) return grid;
+    if ((grid.start.r === row && grid.start.c === col) ||
+        (grid.target.r === row && grid.target.c === col)) return grid;
+
+    var at = index(grid, row, col);
+    var current = grid.walls[at] === 1;
+    var want = mode === "wall" ? true : (mode === "erase" ? false : !current);
+    if (want === current) return grid;
+
+    var next = cloneGrid(grid);
+    next.walls[at] = want ? 1 : 0;
+    return next;
+  }
+
+  function clearWalls(grid) {
+    var next = cloneGrid(grid);
+    for (var i = 0; i < next.walls.length; i += 1) next.walls[i] = 0;
+    return next;
+  }
+
+  /* which: "start" | "target". A node may not move onto the other node or a wall. */
+  function moveEndpoint(grid, which, r, c) {
+    var role = which === "target" ? "target" : "start";
+    var row = Math.floor(Number(r));
+    var col = Math.floor(Number(c));
+    if (!isInside(grid, row, col)) return grid;
+    if (isWall(grid, row, col)) return grid;
+
+    var other = role === "start" ? grid.target : grid.start;
+    if (other.r === row && other.c === col) return grid;
+    if (grid[role].r === row && grid[role].c === col) return grid;
+
+    var next = cloneGrid(grid);
+    next[role] = { r: row, c: col };
+    return next;
+  }
+
+  /* --------------------------------------------------------------- search */
+
+  function heuristic(algo, grid, node) {
+    if (algo === "dijkstra" || algo === "bfs") return 0;
+    /* Manhattan distance; A* and greedy share it, greedy weights it fully. */
+    return Math.abs(node.r - grid.target.r) + Math.abs(node.c - grid.target.c);
+  }
+
+  /* Binary min-heap keyed on (priority, tie-break) so ordering is total and
+     therefore deterministic -- identical inputs always give identical output. */
+  function Heap() { this.items = []; this.seq = 0; }
+
+  Heap.prototype.push = function (priority, node) {
+    this.items.push({ p: priority, s: this.seq += 1, r: node.r, c: node.c });
+    var i = this.items.length - 1;
+    while (i > 0) {
+      var parent = (i - 1) >> 1;
+      if (less(this.items[i], this.items[parent])) {
+        var tmp = this.items[i]; this.items[i] = this.items[parent]; this.items[parent] = tmp;
+        i = parent;
+      } else break;
+    }
+  };
+
+  Heap.prototype.pop = function () {
+    var items = this.items;
+    if (!items.length) return null;
+    var top = items[0];
+    var last = items.pop();
+    if (items.length) {
+      items[0] = last;
+      var i = 0;
+      for (;;) {
+        var l = i * 2 + 1, r = l + 1, best = i;
+        if (l < items.length && less(items[l], items[best])) best = l;
+        if (r < items.length && less(items[r], items[best])) best = r;
+        if (best === i) break;
+        var tmp = items[i]; items[i] = items[best]; items[best] = tmp;
+        i = best;
+      }
+    }
+    return top;
+  };
+
+  Heap.prototype.size = function () { return this.items.length; };
+
+  function less(a, b) {
+    return a.p < b.p || (a.p === b.p && a.s < b.s);
+  }
+
+  /* A plain FIFO queue with a head pointer -- BFS must not re-sort by cost. */
+  function Queue() { this.items = []; this.head = 0; }
+  Queue.prototype.push = function (node) { this.items.push(node); };
+  Queue.prototype.pop = function () {
+    if (this.head >= this.items.length) return null;
+    var node = this.items[this.head];
+    this.head += 1;
+    return node;
+  };
+  Queue.prototype.size = function () { return this.items.length - this.head; };
+
+  function reconstruct(grid, prev, target) {
+    var path = [];
+    var cur = { r: target.r, c: target.c };
+    for (;;) {
+      path.push(cur);
+      var from = prev[index(grid, cur.r, cur.c)];
+      if (!from) break;
+      cur = { r: from.r, c: from.c };
+    }
+    path.reverse();
+    return path;
+  }
+
+  /* findPath(grid, algo) -> { algo, label, path, visited, order, cost, found, elapsedMs }
+     `visited` is the discovery order of the settled/reached cells and `order`
+     is the same list as {r,c} records, which is what the animation replays. */
+  function findPath(grid, algo) {
+    var key = normalizeAlgo(algo);
+    var started = nowMs();
+    var size = grid.rows * grid.cols;
+    var startAt = index(grid, grid.start.r, grid.start.c);
+    var targetAt = index(grid, grid.target.r, grid.target.c);
+
+    var dist = new Array(size);
+    var prev = new Array(size);
+    var seen = new Array(size);
+    var order = [];
+    var cost = new Array(size);
+    for (var i = 0; i < size; i += 1) {
+      dist[i] = Infinity;
+      cost[i] = Infinity;
+      prev[i] = null;
+      seen[i] = 0;
+    }
+
+    var open = key === "bfs" ? new Queue() : new Heap();
+    var expansions = 0;
+    var found = false;
+
+    dist[startAt] = 0;
+    cost[startAt] = 0;
+    var origin = { r: grid.start.r, c: grid.start.c };
+    if (key === "bfs") open.push(origin);
+    else open.push(heuristic(key, grid, origin), origin);
+
+    while (open.size() > 0) {
+      var current = open.pop();
+      var at = index(grid, current.r, current.c);
+      if (seen[at]) continue;
+      seen[at] = 1;
+      expansions += 1;
+      order.push({ r: current.r, c: current.c });
+
+      if (at === targetAt) { found = true; break; }
+
+      for (var d = 0; d < DIRS.length; d += 1) {
+        var nr = current.r + DIRS[d][0];
+        var nc = current.c + DIRS[d][1];
+        if (!isInside(grid, nr, nc) || isWall(grid, nr, nc)) continue;
+        var nextAt = index(grid, nr, nc);
+        if (seen[nextAt]) continue;
+
+        var node = { r: nr, c: nc };
+        if (key === "bfs") {
+          /* unit-cost FIFO: first touch is the shortest number of steps */
+          if (dist[nextAt] !== Infinity) continue;
+          dist[nextAt] = dist[at] + 1;
+          cost[nextAt] = cost[at] + 1;
+          prev[nextAt] = { r: current.r, c: current.c };
+          open.push(node);
+        } else if (key === "dijkstra") {
+          var cand = cost[at] + 1;
+          if (cand >= cost[nextAt]) continue;
+          cost[nextAt] = cand;
+          dist[nextAt] = cost[nextAt];
+          prev[nextAt] = { r: current.r, c: current.c };
+          open.push(cand, node);
+        } else if (key === "astar") {
+          var g2 = dist[at] + 1;
+          if (g2 >= dist[nextAt]) continue;
+          dist[nextAt] = g2;
+          cost[nextAt] = g2;
+          prev[nextAt] = { r: current.r, c: current.c };
+          open.push(g2 + heuristic(key, grid, node), node);
+        } else {
+          /* greedy: expand whatever looks closest, never revise a node. */
+          if (dist[nextAt] !== Infinity) continue;
+          dist[nextAt] = dist[at] + 1;
+          cost[nextAt] = dist[nextAt];
+          prev[nextAt] = { r: current.r, c: current.c };
+          open.push(heuristic(key, grid, node), node);
+        }
+      }
+    }
+
+    var path = found ? reconstruct(grid, prev, grid.target) : [];
+    var elapsed = nowMs() - started;
+
+    return {
+      algo: key,
+      label: algoLabel(key),
+      found: found,
+      path: path,
+      visited: expansions,
+      order: order,
+      cost: found ? path.length - 1 : 0,
+      elapsedMs: Math.max(0, elapsed)
+    };
+  }
+
+  /* ---------------------------------------------------------------- maze */
+
+  /* Recursive division: split a region with one wall line, punch exactly one
+     gap in it, then recurse into both halves.
+
+     Connectivity is guaranteed by parity: every wall line sits on an EVEN
+     row or column and every gap sits on an ODD row or column. A later wall
+     can therefore never cover an earlier gap (different parity), so each
+     division keeps the region connected and the finished maze is a single
+     connected component. Randomness comes from the seeded PRNG, so a given
+     seed always yields the same maze. */
+
+  function evensBetween(lo, hi) {
+    var out = [];
+    for (var n = lo + 1; n < hi; n += 1) if (n % 2 === 0) out.push(n);
+    return out;
+  }
+
+  function oddsWithin(lo, hi) {
+    var out = [];
+    for (var n = lo; n <= hi; n += 1) if (n % 2 === 1) out.push(n);
+    return out;
+  }
+
+  function pick(list, rand) {
+    return list[Math.floor(rand() * list.length)];
+  }
+
+  function fillWallRow(grid, row, left, right, gapCol) {
+    for (var c = left; c <= right; c += 1) {
+      if (c === gapCol) continue;
+      grid.walls[index(grid, row, c)] = 1;
+    }
+  }
+
+  function fillWallCol(grid, col, top, bottom, gapRow) {
+    for (var r = top; r <= bottom; r += 1) {
+      if (r === gapRow) continue;
+      grid.walls[index(grid, r, col)] = 1;
+    }
+  }
+
+  function divide(grid, top, left, bottom, right, rand) {
+    var wallRows = evensBetween(top, bottom);
+    var wallCols = evensBetween(left, right);
+    var gapCols = oddsWithin(left, right);
+    var gapRows = oddsWithin(top, bottom);
+    var canSplitHorizontally = wallRows.length > 0 && gapCols.length > 0;
+    var canSplitVertically = wallCols.length > 0 && gapRows.length > 0;
+    if (!canSplitHorizontally && !canSplitVertically) return;
+
+    var height = bottom - top + 1;
+    var width = right - left + 1;
+    var horizontal;
+    if (canSplitHorizontally && !canSplitVertically) horizontal = true;
+    else if (!canSplitHorizontally) horizontal = false;
+    else if (height > width) horizontal = true;
+    else if (width > height) horizontal = false;
+    else horizontal = rand() < 0.5;
+
+    if (horizontal) {
+      var row = pick(wallRows, rand);
+      fillWallRow(grid, row, left, right, pick(gapCols, rand));
+      divide(grid, top, left, row - 1, right, rand);
+      divide(grid, row + 1, left, bottom, right, rand);
+    } else {
+      var col = pick(wallCols, rand);
+      fillWallCol(grid, col, top, bottom, pick(gapRows, rand));
+      divide(grid, top, left, bottom, col - 1, rand);
+      divide(grid, top, col + 1, bottom, right, rand);
+    }
+  }
+
+  /* generateMaze(grid, { seed }) -> a new grid with carved walls.
+     The endpoints (and their immediate neighbours) stay open so a solution
+     almost always exists and the user never starts trapped in a wall. */
+  function generateMaze(grid, options) {
+    var opts = options || {};
+    var seed = opts.seed === undefined || opts.seed === null
+      ? Math.floor(Math.random() * 0xffffffff)
+      : opts.seed;
+    var rand = mulberry32(seed);
+    var next = cloneGrid(grid);
+    var i;
+    for (i = 0; i < next.walls.length; i += 1) next.walls[i] = 0;
+
+    divide(next, 0, 0, next.rows - 1, next.cols - 1, rand);
+
+    var endpoints = [next.start, next.target];
+    for (i = 0; i < endpoints.length; i += 1) {
+      var p = endpoints[i];
+      next.walls[index(next, p.r, p.c)] = 0;
+      for (var d = 0; d < DIRS.length; d += 1) {
+        var nr = p.r + DIRS[d][0];
+        var nc = p.c + DIRS[d][1];
+        if (isInside(next, nr, nc)) next.walls[index(next, nr, nc)] = 0;
+      }
+    }
+    next.seed = seed;
+    return next;
+  }
+
+  /* ------------------------------------------------------------- metrics */
+
+  function msText(value) {
+    var n = Number(value);
+    if (!isFinite(n) || n < 0) n = 0;
+    return n.toFixed(2) + " ms";
+  }
+
+  /* metrics(result) -> the telemetry triple, both raw and display-ready,
+     so the adapter only has to assign text. */
+  function metrics(result) {
+    var r = result || {};
+    var path = Array.isArray(r.path) ? r.path : [];
+    var found = !!r.found && path.length > 0;
+    var steps = found ? path.length - 1 : 0;
+    var visited = Math.max(0, Math.floor(Number(r.visited) || 0));
+    var elapsed = Math.max(0, Number(r.elapsedMs) || 0);
+
+    return {
+      visited: visited,
+      pathLength: found ? steps : 0,
+      elapsedMs: elapsed,
+      found: found,
+      visitedText: String(visited),
+      pathLengthText: found ? String(steps) : "\u2014",
+      elapsedText: msText(elapsed),
+      summaryText: found
+        ? "Path found in " + steps + " steps after " + visited + " nodes (" +
+          msText(elapsed) + ")."
+        : "No path: " + visited + " nodes explored (" + msText(elapsed) + ")."
+    };
+  }
+  /* ------------------------------------------------------------ public API */
+
+  var PF = {
+    version: "1.0.0",
+    algorithms: ALGORITHMS.map(function (a) { return { id: a.id, label: a.label }; }),
+    normalizeAlgo: normalizeAlgo,
+    algoLabel: algoLabel,
+    createGrid: createGrid,
+    cloneGrid: cloneGrid,
+    toggleWall: toggleWall,
+    clearWalls: clearWalls,
+    moveEndpoint: moveEndpoint,
+    isInside: isInside,
+    isWall: isWall,
+    findPath: findPath,
+    generateMaze: generateMaze,
+    metrics: metrics,
+    msText: msText
+  };
+
+  global.PF = PF;
+
+}(typeof window !== "undefined" ? window : globalThis));
+
+/* =========================================================================
+   UI ADAPTER -- thin: read an input, call PF, write the display.
+   No searching or grid rules live here.
+   ========================================================================= */
+(function (global) {
+  "use strict";
+
+  var PF = global.PF;
+  if (!PF || typeof document === "undefined") return;
+
+  var COLS = 31;
+  var ROWS = 19;
+  var CELL = 26;
+  var GAP = 1;
+  var MIN_STEP_MS = 6;
+  var MAX_STEP_MS = 260;
+
+  var COLORS = {
+    empty: "#0f0c16",
+    wall: "#241b31",
+    wallEdge: "#2f2440",
+    start: "#38d6a4",
+    target: "#ff2e63",
+    visited: "rgba(224, 36, 94, 0.34)",
+    visitedFrontier: "rgba(224, 36, 94, 0.62)",
+    path: "#f6c453"
+  };
+
+  var els = {
+    canvas: document.getElementById("grid"),
+    algo: document.getElementById("algo-select"),
+    speed: document.getElementById("speed-range"),
+    speedLabel: document.getElementById("speed-label"),
+    play: document.getElementById("btn-play"),
+    pause: document.getElementById("btn-pause"),
+    step: document.getElementById("btn-step"),
+    clear: document.getElementById("btn-clear"),
+    maze: document.getElementById("btn-maze"),
+    reset: document.getElementById("btn-reset"),
+    visited: document.getElementById("visited-count"),
+    pathLength: document.getElementById("path-length"),
+    compute: document.getElementById("compute-time"),
+    status: document.getElementById("status")
+  };
+
+  if (!els.canvas) return;
+
+  var ctx = els.canvas.getContext("2d");
+  var state = {
+    grid: PF.createGrid(ROWS, COLS),
+    algo: PF.normalizeAlgo(els.algo && els.algo.value),
+    result: null,
+    stepIndex: 0,
+    timer: null,
+    playing: false,
+    drag: null
+  };
+
+  /* ---------------------------------------------------------- dimensions */
+
+  function canvasSize() {
+    return {
+      width: state.grid.cols * CELL + (state.grid.cols + 1) * GAP,
+      height: state.grid.rows * CELL + (state.grid.rows + 1) * GAP
+    };
+  }
+
+  function syncCanvasSize() {
+    var size = canvasSize();
+    var dpr = global.devicePixelRatio || 1;
+    els.canvas.width = Math.round(size.width * dpr);
+    els.canvas.height = Math.round(size.height * dpr);
+    var scale = fitScale(size);
+    els.canvas.style.width = Math.round(size.width * scale) + "px";
+    els.canvas.style.height = Math.round(size.height * scale) + "px";
+    if (ctx && ctx.setTransform) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  /* Shrink the board to its container so the grid stays fully visible on a
+     narrow viewport; cellFromEvent already re-maps through the element box. */
+  function fitScale(size) {
+    var parent = els.canvas.parentElement || els.canvas.parentNode;
+    if (!parent || typeof parent.getBoundingClientRect !== "function") return 1;
+    var box = parent.getBoundingClientRect();
+    if (!box || !box.width || !box.height) return 1;
+    var limit = Math.min((box.width - 20) / size.width, (box.height - 20) / size.height);
+    if (!isFinite(limit) || limit <= 0) return 1;
+    return Math.min(1, Math.max(0.35, limit));
+  }
+
+  /* ------------------------------------------------------------- painting */
+
+  function cellRect(r, c) {
+    return {
+      x: GAP + c * (CELL + GAP),
+      y: GAP + r * (CELL + GAP),
+      w: CELL,
+      h: CELL
+    };
+  }
+
+  function roundRect(context, x, y, w, h, radius) {
+    var rr = Math.min(radius, w / 2, h / 2);
+    context.beginPath();
+    context.moveTo(x + rr, y);
+    context.arcTo(x + w, y, x + w, y + h, rr);
+    context.arcTo(x + w, y + h, x, y + h, rr);
+    context.arcTo(x, y + h, x, y, rr);
+    context.arcTo(x, y, x + w, y, rr);
+    context.closePath();
+  }
+
+  function paint() {
+    if (!ctx) return;
+    var size = canvasSize();
+    var grid = state.grid;
+    var r, c;
+    ctx.clearRect(0, 0, size.width, size.height);
+    ctx.fillStyle = COLORS.empty;
+    ctx.fillRect(0, 0, size.width, size.height);
+
+    var result = state.result;
+    if (result && result.order) {
+      var upto = Math.min(state.stepIndex, result.order.length);
+      var hot = Math.max(0, upto - 1);
+      for (var k = 0; k < upto; k += 1) {
+        var v = result.order[k];
+        var rect = cellRect(v.r, v.c);
+        ctx.fillStyle = (k === hot && state.playing) ? COLORS.visitedFrontier : COLORS.visited;
+        roundRect(ctx, rect.x, rect.y, rect.w, rect.h, 6);
+        ctx.fill();
+      }
+      if (upto >= result.order.length && result.found && result.path.length) {
+        ctx.strokeStyle = COLORS.path;
+        ctx.lineWidth = Math.max(2, CELL * 0.22);
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (var p = 0; p < result.path.length; p += 1) {
+          var node = result.path[p];
+          var centre = cellRect(node.r, node.c);
+          var cx = centre.x + centre.w / 2;
+          var cy = centre.y + centre.h / 2;
+          if (p === 0) ctx.moveTo(cx, cy);
+          else ctx.lineTo(cx, cy);
+        }
+        ctx.stroke();
+      }
+    }
+
+    for (r = 0; r < grid.rows; r += 1) {
+      for (c = 0; c < grid.cols; c += 1) {
+        if (!PF.isWall(grid, r, c)) continue;
+        var wr = cellRect(r, c);
+        ctx.fillStyle = COLORS.wall;
+        roundRect(ctx, wr.x, wr.y, wr.w, wr.h, 5);
+        ctx.fill();
+        ctx.strokeStyle = COLORS.wallEdge;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    drawEndpoint(grid.start, COLORS.start);
+    drawEndpoint(grid.target, COLORS.target);
+  }
+
+  function drawEndpoint(point, colour) {
+    var rect = cellRect(point.r, point.c);
+    var cx = rect.x + rect.w / 2;
+    var cy = rect.y + rect.h / 2;
+    ctx.fillStyle = colour;
+    roundRect(ctx, rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2, 7);
+    ctx.fill();
+    ctx.fillStyle = "rgba(7, 6, 10, 0.85)";
+    ctx.beginPath();
+    ctx.arc(cx, cy, Math.max(2.5, rect.w * 0.16), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  /* ------------------------------------------------------- display writes */
+
+  function writeMetrics(result) {
+    var m = PF.metrics(result);
+    if (els.visited) els.visited.textContent = m.visitedText;
+    if (els.pathLength) els.pathLength.textContent = m.pathLengthText;
+    if (els.compute) els.compute.textContent = m.elapsedText;
+    if (els.status) els.status.textContent = m.summaryText;
+    return m;
+  }
+
+  function writeControls() {
+    var busy = state.playing;
+    if (els.play) { els.play.disabled = busy; els.play.textContent = busy ? "Running" : "Play"; }
+    if (els.pause) els.pause.disabled = !busy;
+    if (els.step) els.step.disabled = busy;
+  }
+
+  function setStatus(text) {
+    if (els.status) els.status.textContent = text;
+  }
+
+  /* --------------------------------------------------------- search flow */
+
+  function stepDelay() {
+    var raw = els.speed ? Number(els.speed.value) : 6;
+    if (!isFinite(raw)) raw = 6;
+    var t = (Math.min(10, Math.max(1, raw)) - 1) / 9;
+    return Math.round(MAX_STEP_MS - t * (MAX_STEP_MS - MIN_STEP_MS));
+  }
+
+  function stopTimer() {
+    if (state.timer !== null) {
+      global.clearInterval(state.timer);
+      state.timer = null;
+    }
+    state.playing = false;
+    writeControls();
+  }
+
+  function revealNext(batch) {
+    if (!state.result) return false;
+    var total = state.result.order.length;
+    if (state.stepIndex >= total) return false;
+    state.stepIndex = Math.min(total, state.stepIndex + batch);
+    paint();
+    if (state.stepIndex >= total) {
+      writeMetrics(state.result);
+    } else {
+      writeMetrics({
+        visited: state.stepIndex,
+        path: [],
+        found: false,
+        elapsedMs: state.result.elapsedMs
+      });
+    }
+    return state.stepIndex < total;
+  }
+
+  function beginRun() {
+    stopTimer();
+    state.result = PF.findPath(state.grid, state.algo);
+    state.stepIndex = 0;
+    writeMetrics({ visited: 0, path: [], found: false, elapsedMs: state.result.elapsedMs });
+    return state.result;
+  }
+
+  function finishRun() {
+    state.stepIndex = state.result ? state.result.order.length : 0;
+    writeMetrics(state.result);
+    paint();
+  }
+
+  function play() {
+    if (state.playing) return;
+    if (!state.result || state.stepIndex >= state.result.order.length) {
+      var fresh = beginRun();
+      if (!fresh.order.length) {
+        setStatus(fresh.found
+          ? "Start and target already touch: no search needed."
+          : "Nothing reachable to explore.");
+        paint();
+        return;
+      }
+    }
+    state.playing = true;
+    writeControls();
+    paint();
+    /* Reveal in batches so a long search finishes in ~40 ticks whatever the
+       grid size, while `Step` still advances a single expansion. */
+    var batch = Math.max(1, Math.ceil(state.result.order.length / 40));
+    state.timer = global.setInterval(function () {
+      if (!revealNext(batch)) {
+        stopTimer();
+        finishRun();
+      }
+    }, stepDelay());
+  }
+
+  function pause() {
+    stopTimer();
+    paint();
+  }
+
+  function stepOnce() {
+    stopTimer();
+    if (!state.result || state.stepIndex >= state.result.order.length) {
+      var fresh = beginRun();
+      if (!fresh.order.length) {
+        writeMetrics(fresh);
+        paint();
+        return;
+      }
+    }
+    if (!revealNext(1)) finishRun();
+  }
+
+  function clearBoard() {
+    stopTimer();
+    state.grid = PF.clearWalls(state.grid);
+    resetAnimation();
+    writeMetrics(null);
+    setStatus("Walls cleared. Draw new walls or press Play.");
+    paint();
+  }
+
+  function resetNodes() {
+    stopTimer();
+    /* Keep the drawn walls, return only the two endpoints to their defaults. */
+    var fresh = PF.createGrid(state.grid.rows, state.grid.cols);
+    fresh.walls = state.grid.walls.slice();
+    /* PF.toggleWall protects endpoints, so open their cells directly. */
+    fresh.walls[fresh.start.r * fresh.cols + fresh.start.c] = 0;
+    fresh.walls[fresh.target.r * fresh.cols + fresh.target.c] = 0;
+    state.grid = fresh;
+    resetAnimation();
+    writeMetrics(null);
+    setStatus("Endpoints reset; walls kept. Press Play to search.");
+    paint();
+  }
+
+  function makeMaze() {
+    stopTimer();
+    state.grid = PF.generateMaze(state.grid, {});
+    resetAnimation();
+    writeMetrics(null);
+    setStatus("Maze generated (seed " + state.grid.seed + "). Press Play to search.");
+    paint();
+  }
+
+  function resetAnimation() {
+    state.result = null;
+    state.stepIndex = 0;
+  }
+
+  /* -------------------------------------------------------- pointer layer */
+
+  function cellFromEvent(evt) {
+    var box = els.canvas.getBoundingClientRect();
+    if (!box || !box.width || !box.height) return null;
+    var size = canvasSize();
+    var x = (evt.clientX - box.left) * (size.width / box.width);
+    var y = (evt.clientY - box.top) * (size.height / box.height);
+    var c = Math.floor((x - GAP) / (CELL + GAP));
+    var r = Math.floor((y - GAP) / (CELL + GAP));
+    if (!PF.isInside(state.grid, r, c)) return null;
+    return { r: r, c: c };
+  }
+
+  function applyPointer(evt) {
+    var cell = cellFromEvent(evt);
+    if (!cell) return;
+    if (state.drag === "start" || state.drag === "target") {
+      var moved = PF.moveEndpoint(state.grid, state.drag, cell.r, cell.c);
+      if (moved !== state.grid) {
+        stopTimer();
+        state.grid = moved;
+        resetAnimation();
+        writeMetrics(null);
+        setStatus(PF.algoLabel(state.algo) + " ready at the new " + state.drag +
+          " node. Press Play, or hit Space.");
+        paint();
+      }
+      return;
+    }
+    var mode = state.drag === "erase" ? "erase" : "wall";
+    var next = PF.toggleWall(state.grid, cell.r, cell.c, mode);
+    if (next !== state.grid) {
+      stopTimer();
+      state.grid = next;
+      resetAnimation();
+      writeMetrics(null);
+      paint();
+    }
+  }
+
+  function onPointerDown(evt) {
+    if (evt.button !== undefined && evt.button !== 0) return;
+    var cell = cellFromEvent(evt);
+    if (!cell) return;
+    if (evt.preventDefault) evt.preventDefault();
+    if (cell.r === state.grid.start.r && cell.c === state.grid.start.c) state.drag = "start";
+    else if (cell.r === state.grid.target.r && cell.c === state.grid.target.c) state.drag = "target";
+    else state.drag = PF.isWall(state.grid, cell.r, cell.c) ? "erase" : "wall";
+    if (els.canvas.setPointerCapture && evt.pointerId !== undefined) {
+      try { els.canvas.setPointerCapture(evt.pointerId); } catch (err) { /* not fatal */ }
+    }
+    applyPointer(evt);
+  }
+
+  function onPointerMove(evt) {
+    if (!state.drag) return;
+    if (evt.preventDefault) evt.preventDefault();
+    applyPointer(evt);
+  }
+
+  function onPointerUp() {
+    state.drag = null;
+  }
+
+  /* ------------------------------------------------------ keyboard layer */
+
+  function shortcutFor(evt) {
+    if (!evt || evt.ctrlKey || evt.metaKey || evt.altKey) return null;
+    var tag = evt.target && evt.target.tagName ? String(evt.target.tagName).toLowerCase() : "";
+    if (tag === "input" || tag === "select" || tag === "textarea") return null;
+    var key = String(evt.key || "").toLowerCase();
+    /* Leave Space/Enter on a focused button to the button itself, so the
+       browser's native activation is not double-handled. */
+    if (tag === "button" && (key === " " || key === "spacebar" || key === "enter")) return null;
+    if (key === " " || key === "spacebar" || key === "space") return "toggle";
+    if (key === "s") return "step";
+    if (key === "c") return "clear";
+    if (key === "m") return "maze";
+    if (key === "r") return "reset";
+    if (key === "1" || key === "2" || key === "3" || key === "4") return "algo:" + key;
+    return null;
+  }
+
+  function runShortcut(action) {
+    if (!action) return;
+    if (action === "toggle") { if (state.playing) pause(); else play(); return; }
+    if (action === "step") { stepOnce(); return; }
+    if (action === "clear") { clearBoard(); return; }
+    if (action === "maze") { makeMaze(); return; }
+    if (action === "reset") { resetNodes(); return; }
+    if (action.indexOf("algo:") === 0) {
+      var pick = PF.algorithms[Number(action.slice(5)) - 1];
+      if (!pick) return;
+      selectAlgo(pick.id);
+    }
+  }
+
+  function selectAlgo(id) {
+    state.algo = PF.normalizeAlgo(id);
+    if (els.algo) els.algo.value = state.algo;
+    stopTimer();
+    resetAnimation();
+    writeMetrics(null);
+    setStatus(PF.algoLabel(state.algo) + " selected. Press Play to search.");
+    paint();
+  }
+
+  function onKeyDown(evt) {
+    if (evt && evt.key === "Escape") { state.drag = null; pause(); return; }
+    var action = shortcutFor(evt);
+    if (!action) return;
+    if (evt.preventDefault) evt.preventDefault();
+    runShortcut(action);
+  }
+
+  /* ------------------------------------------------------------- wiring */
+
+  function wire() {
+    if (els.algo) {
+      els.algo.addEventListener("change", function () { selectAlgo(els.algo.value); });
+    }
+    if (els.speed) {
+      els.speed.addEventListener("input", function () {
+        if (els.speedLabel) els.speedLabel.textContent = els.speed.value + "\u00d7";
+        if (state.playing) { stopTimer(); play(); }
+      });
+      if (els.speedLabel) els.speedLabel.textContent = els.speed.value + "\u00d7";
+    }
+    if (els.play) els.play.addEventListener("click", play);
+    if (els.pause) els.pause.addEventListener("click", pause);
+    if (els.step) els.step.addEventListener("click", stepOnce);
+    if (els.clear) els.clear.addEventListener("click", clearBoard);
+    if (els.maze) els.maze.addEventListener("click", makeMaze);
+    if (els.reset) els.reset.addEventListener("click", resetNodes);
+
+    if (els.canvas.addEventListener) {
+      els.canvas.addEventListener("pointerdown", onPointerDown);
+      els.canvas.addEventListener("pointermove", onPointerMove);
+      els.canvas.addEventListener("pointerup", onPointerUp);
+      els.canvas.addEventListener("pointercancel", onPointerUp);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    if (global.addEventListener) {
+      global.addEventListener("resize", function () { syncCanvasSize(); paint(); });
+    }
+    if (typeof global.ResizeObserver === "function") {
+      var board = els.canvas.parentElement || els.canvas.parentNode;
+      if (board) {
+        new global.ResizeObserver(function () { syncCanvasSize(); paint(); }).observe(board);
+      }
+    }
+  }
+
+  function boot() {
+    syncCanvasSize();
+    wire();
+    writeControls();
+    writeMetrics(null);
+    setStatus("Click or drag to draw walls. Press Play, or hit Space.");
+    paint();
+  }
+
+  /* Exposed so a later DOM-shim behavioural suite can drive the adapters
+     without synthesising browser events; unused by the page itself. */
+  PF.ui = {
+    state: state,
+    paint: paint,
+    play: play,
+    pause: pause,
+    stepOnce: stepOnce,
+    clearBoard: clearBoard,
+    resetNodes: resetNodes,
+    makeMaze: makeMaze,
+    selectAlgo: selectAlgo,
+    runShortcut: runShortcut,
+    shortcutFor: shortcutFor,
+    stepDelay: stepDelay,
+    syncCanvasSize: syncCanvasSize,
+    cellFromEvent: cellFromEvent
+  };
+
+  boot();
+}(typeof window !== "undefined" ? window : globalThis));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesper Lehtinen | Portfolio</title>
+  <meta name="description" content="Portfolio of Jesper Lehtinen: the Kovalysis desktop client and server (hand-written C++), the Kovalysis web platform (AI-assisted) and a multi-agent software development platform with a live demo." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --ink: #0f172a;
+      --body: #2c3545;
+      --muted: #5a6578;
+      --accent: #1d4e89;
+      --accent-dark: #173f73;
+      --line: #e2e8f0;
+      --border: #dce4ee;
+
+      /* Hand-written C++ vs. AI-assisted, same colours as the CV */
+      --hand: #0f766e;
+      --hand-bg: #e6f7f5;
+      --ai: #4338ca;
+      --ai-bg: #eceeff;
+
+      --mono: 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      overflow-x: clip;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; }
+    code { font-family: var(--mono); font-size: 0.92em; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .brand-name { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .brand-tag { font-size: 14px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 20px; }
+    .top-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+    .top-links a { color: var(--muted); }
+    .top-links a:hover { color: var(--ink); text-decoration: none; }
+
+    .lang-toggle { display: inline-flex; gap: 2px; font-size: 13px; font-weight: 600; }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active { color: var(--ink); background: var(--panel); }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Intro */
+    .intro { padding: 56px 0 0; }
+    .intro h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      max-width: 760px;
+    }
+    .intro-sub { font-size: 17px; max-width: 700px; margin-bottom: 36px; }
+    .intro-sub strong { color: var(--ink); font-weight: 600; }
+
+    /* Labels */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .badge-hand { color: var(--hand); background: var(--hand-bg); }
+    .badge-ai { color: var(--ai); background: var(--ai-bg); }
+
+    /* Project tabs */
+    .project-tabs { display: flex; flex-wrap: wrap; gap: 4px 32px; border-bottom: 1px solid var(--line); }
+    .ptab {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 10px 2px 12px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ptab .badge { font-size: 10.5px; }
+    .ptab:hover { color: var(--ink); }
+    .ptab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    /* Section navigation + content */
+    .workspace-layout { display: flex; align-items: flex-start; gap: 48px; margin: 36px 0 48px; }
+    .section-sidebar { width: 220px; flex-shrink: 0; position: sticky; top: 72px; }
+    .sidebar-proj-name { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .sidebar-proj-date { font-size: 14px; color: var(--muted); margin-top: 2px; margin-bottom: 14px; }
+
+    .sidebar-nav { display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+    .snav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      margin-left: -1px;
+      padding: 7px 0 7px 14px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+    .snav-btn:hover { color: var(--ink); }
+    .snav-btn.active { color: var(--ink); border-left-color: var(--accent); font-weight: 600; }
+
+    .section-stage { flex: 1; min-width: 0; }
+    .project-panel { display: none; }
+    .project-panel.active { display: block; }
+    .sub-section { display: none; }
+    .sub-section.active { display: block; }
+
+    /* Project overview */
+    .banner { border-left: 3px solid var(--accent); padding-left: 18px; margin-bottom: 28px; }
+    .banner.hand { border-left-color: var(--hand); }
+    .banner.ai { border-left-color: var(--ai); }
+    .banner h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 10px 0 8px;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .banner p { font-size: 16px; max-width: 720px; }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-bottom: 18px;
+    }
+    .sec-head h3 { font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .sec-head span { font-size: 14px; color: var(--muted); }
+
+    /* Screenshots */
+    .gallery-grid, .journey-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 24px; margin-bottom: 32px; }
+    .gallery-card { display: flex; flex-direction: column; }
+    .gallery-card.wide { grid-column: 1 / -1; }
+
+    .media-wrap {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+    }
+    .media-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+
+    .media-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .gallery-meta { padding-top: 12px; }
+    .gallery-meta h4 { font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+    .gallery-meta p { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+    .gallery-card.wide .gallery-meta p { max-width: 720px; }
+
+    /* Architecture diagrams */
+    .arch-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .arch-head { margin-bottom: 12px; }
+    .arch-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); }
+    .arch-svg { width: 100%; min-width: 720px; height: auto; display: block; }
+
+    /* Problems and fixes */
+    .trouble-list { margin-bottom: 24px; border-top: 1px solid var(--line); }
+    .trouble-card { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .trouble-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      margin-bottom: 10px;
+    }
+    .trouble-title { font-size: 16.5px; font-weight: 600; color: var(--ink); }
+    .trouble-area { font-size: 13px; color: var(--muted); }
+    .trouble-body { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; }
+    .col-pill {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .trouble-col p { font-size: 15px; line-height: 1.6; }
+    .trouble-col strong { color: var(--ink); font-weight: 600; }
+
+    /* Short feature notes */
+    .spec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px; }
+    .spec-card h4 { font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .spec-card p { font-size: 15px; line-height: 1.6; }
+
+    /* Prompt block */
+    .prompt-box { margin-bottom: 28px; }
+    .prompt-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .prompt-label .pl-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); }
+    .prompt-quote {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    /* Embedded demo */
+    .live-demo-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 20px; }
+    .live-demo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      padding: 16px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .live-demo-bar h3 { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .live-demo-bar p { font-size: 14.5px; color: var(--muted); max-width: 640px; }
+    .demo-frame { width: 100%; height: 760px; border: none; display: block; background: var(--bg); }
+
+    /* Stack line */
+    .stack-strip { margin-bottom: 16px; font-size: 14.5px; }
+    .stack-label { font-weight: 600; color: var(--ink); margin-right: 6px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); color: #ffffff; border-color: var(--accent-dark); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
+    .footer-note { font-size: 15px; color: var(--muted); }
+    .footer-note strong { color: var(--ink); font-weight: 600; }
+    .footer-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.97);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 6px; border: 1px solid var(--border); }
+    .lightbox-cap { color: var(--body); font-size: 14.5px; text-align: center; max-width: 820px; }
+
+    @media (max-width: 920px) {
+      /* stretch, otherwise the scrollable diagram widens the column past the screen */
+      .workspace-layout { flex-direction: column; align-items: stretch; gap: 20px; }
+      .section-sidebar { position: sticky; top: 57px; z-index: 40; width: 100%; background: var(--bg); }
+      .sidebar-proj-date { margin-bottom: 10px; }
+      .sidebar-nav { flex-direction: row; overflow-x: auto; border-left: none; border-bottom: 1px solid var(--line); gap: 4px; scrollbar-width: none; }
+      .sidebar-nav::-webkit-scrollbar { display: none; }
+      .snav-btn {
+        width: auto;
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        padding: 8px 10px;
+      }
+      .snav-btn.active { border-bottom-color: var(--accent); }
+      .gallery-grid, .journey-grid, .spec-grid, .trouble-body { grid-template-columns: 1fr; }
+      .top-links { display: none; }
+      .demo-frame { height: 640px; }
+    }
+    @media (max-width: 560px) {
+      .container, .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      .intro { padding-top: 32px; }
+      .project-tabs { gap: 2px 20px; }
+      .ptab { white-space: normal; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-name">Jesper Lehtinen</span>
+        <span class="brand-tag" data-i18n="brand_tag">Software engineer · Helsinki</span>
+      </div>
+      <div class="top-actions">
+        <div class="top-links">
+          <a href="https://github.com/Jesper-Lehtinen" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/jesper-lehtinen-kova1evy/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:jesperjlehtinen@gmail.com">Email</a>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-fi" onclick="setLang('fi')">FI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- COMPACT INTRO + BUTTON-STYLE PROJECT TABS -->
+    <section class="intro">
+      <h1 data-i18n="intro_h1">Kovalysis and a multi-agent development platform</h1>
+      <p class="intro-sub" data-i18n="intro_sub">This page adds to my CV with screenshots, diagrams and one live demo. The source code is proprietary, so I show how the software works instead of sharing it. Hand-written C++ and AI-assisted work are labeled separately.</p>
+
+      <div class="project-tabs" role="tablist" aria-label="Projects">
+        <button class="ptab active" id="tab-kov-core" onclick="selectProject('kov-core')" role="tab" aria-selected="true">
+          <span class="badge badge-hand" data-i18n="b_hand_short">Hand-written C++</span>
+          <span data-i18n="t1_title">Kovalysis Core</span>
+        </button>
+
+        <button class="ptab" id="tab-kov-web" onclick="selectProject('kov-web')" role="tab" aria-selected="false">
+          <span class="badge badge-ai" data-i18n="b_ai_short">AI-assisted</span>
+          <span data-i18n="t2_title">Kovalysis Web</span>
+        </button>
+
+        <button class="ptab" id="tab-multiagent" onclick="selectProject('multiagent')" role="tab" aria-selected="false">
+          <span class="badge badge-ai" data-i18n="b_ai_short">AI-assisted</span>
+          <span data-i18n="t3_title">Multi-agent development platform</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: STICKY SIDEBAR + ACTIVE CONTENT STAGE -->
+    <div class="workspace-layout" id="workspace-top">
+
+      <!-- STICKY SIDEBAR -->
+      <aside class="section-sidebar" aria-label="Section navigation">
+        <div class="sidebar-header">
+          <div class="sidebar-proj-name" id="sb-proj-name">Kovalysis Core</div>
+          <div class="sidebar-proj-date" id="sb-proj-date">10/2022 – 07/2026</div>
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      </aside>
+
+      <!-- CONTENT STAGE (SHOWS ONLY THE SELECTED SECTION OF THE ACTIVE TAB) -->
+      <div class="section-stage">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: KOVALYSIS HAND-WRITTEN C++ CORE                    -->
+        <!-- ========================================================= -->
+        <section class="project-panel active" id="panel-kov-core" role="tabpanel">
+
+          <!-- 1A: OVERVIEW & ARCHITECTURE -->
+          <div class="sub-section active" id="sec-kov-core-arch">
+            <div class="banner hand">
+              <span class="badge badge-hand"><span data-i18n="b_hand_full">Hand-written C++</span></span>
+              <h2 data-i18n="p1_h2">Kovalysis desktop client and Linux server</h2>
+              <p data-i18n="p1_desc">I started building this in October 2022. It got me the analyst job with FaZe Clan's PUBG team, and after my contract ended I sold it to professional teams internationally. All of it was written by hand, before I used AI tools.</p>
+            </div>
+
+            <div class="arch-box">
+              <div class="arch-head">
+                <span class="arch-title" data-i18n="p1_arch">System architecture</span>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 920 206" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kovalysis Hand-Written C++ Architecture">
+                <!-- Box 1: Desktop Client -->
+                <rect x="8" y="18" width="198" height="164" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="107" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">DESKTOP CLIENT (C++)</text>
+                <text x="107" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">OpenGL / SFML + Custom Lib</text>
+                <line x1="22" y1="70" x2="192" y2="70" stroke="#64748b" stroke-width="1"/>
+                <circle cx="24" cy="90" r="2.2" fill="#1d4e89"/><text x="33" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Interpolated 2D match replay</text>
+                <circle cx="24" cy="112" r="2.2" fill="#1d4e89"/><text x="33" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">CUDA GPU viewshed + CPU fallback</text>
+                <circle cx="24" cy="134" r="2.2" fill="#1d4e89"/><text x="33" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Heatmaps &amp; tactical planner</text>
+                <circle cx="24" cy="156" r="2.2" fill="#1d4e89"/><text x="33" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Local map/mode cache &amp; filter</text>
+
+                <!-- Arrow 1 -->
+                <line x1="206" y1="100" x2="256" y2="100" stroke="#64748b" stroke-width="1.6"/>
+                <polygon points="256,100 248,95 248,105" fill="#64748b"/>
+                <polygon points="206,100 214,95 214,105" fill="#64748b"/>
+                <text x="231" y="86" fill="#1d4e89" font-size="9.2" font-weight="700" text-anchor="middle">Binary TCP</text>
+                <text x="231" y="118" fill="#5a6578" font-size="8.8" text-anchor="middle">Encrypted</text>
+
+                <!-- Box 2: Wire Protocol -->
+                <rect x="259" y="18" width="202" height="164" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="360" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">WIRE PROTOCOL &amp; CRYPTO</text>
+                <text x="360" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">BinaryTelemetry + zlib</text>
+                <line x1="273" y1="70" x2="447" y2="70" stroke="#64748b" stroke-width="1"/>
+                <circle cx="275" cy="90" r="2.2" fill="#1d4e89"/><text x="284" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">X25519 key exchange (libsodium)</text>
+                <circle cx="275" cy="112" r="2.2" fill="#1d4e89"/><text x="284" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Authenticated per-message nonces</text>
+                <circle cx="275" cy="134" r="2.2" fill="#1d4e89"/><text x="284" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Large packet fragmentation</text>
+                <circle cx="275" cy="156" r="2.2" fill="#1d4e89"/><text x="284" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Protocol version negotiation</text>
+
+                <!-- Arrow 2 -->
+                <line x1="461" y1="100" x2="496" y2="100" stroke="#64748b" stroke-width="1.6"/>
+                <polygon points="496,100 488,95 488,105" fill="#64748b"/>
+                <polygon points="461,100 469,95 469,105" fill="#64748b"/>
+
+                <!-- Box 3: Server -->
+                <rect x="499" y="18" width="204" height="164" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="601" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">C++23 LINUX SERVER</text>
+                <text x="601" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Multithreaded Core</text>
+                <line x1="513" y1="70" x2="689" y2="70" stroke="#64748b" stroke-width="1"/>
+                <circle cx="515" cy="90" r="2.2" fill="#1d4e89"/><text x="524" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Per-client fragment reassembly</text>
+                <circle cx="515" cy="112" r="2.2" fill="#1d4e89"/><text x="524" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">TaskPool &amp; match ingestion jobs</text>
+                <circle cx="515" cy="134" r="2.2" fill="#1d4e89"/><text x="524" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Commercial license &amp; RBAC</text>
+                <circle cx="515" cy="156" r="2.2" fill="#1d4e89"/><text x="524" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">-Werror &amp; ASan / UBSan builds</text>
+
+                <!-- Arrows to storage -->
+                <line x1="703" y1="58" x2="736" y2="58" stroke="#64748b" stroke-width="1.4"/>
+                <polygon points="736,58 728,53 728,63" fill="#64748b"/>
+                <line x1="703" y1="140" x2="736" y2="140" stroke="#64748b" stroke-width="1.4"/>
+                <polygon points="736,140 728,135 728,145" fill="#64748b"/>
+
+                <!-- Storage 1 -->
+                <rect x="739" y="18" width="173" height="74" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="825" y="41" fill="#0f172a" font-size="11.6" font-weight="700" text-anchor="middle">Indexed .btlm mmap</text>
+                <line x1="753" y1="50" x2="898" y2="50" stroke="#64748b" stroke-width="1"/>
+                <circle cx="755" cy="66" r="2" fill="#1d4e89"/><text x="763" y="69.5" fill="#5a6578" font-size="9.4" text-anchor="start">147 MB OS page cache</text>
+                <circle cx="755" cy="82" r="2" fill="#1d4e89"/><text x="763" y="85.5" fill="#5a6578" font-size="9.4" text-anchor="start">Zero heap RAM bloat</text>
+
+                <!-- Storage 2 -->
+                <rect x="739" y="108" width="173" height="74" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="825" y="131" fill="#0f172a" font-size="11.6" font-weight="700" text-anchor="middle">SQLite ConnectionPool</text>
+                <line x1="753" y1="140" x2="898" y2="140" stroke="#64748b" stroke-width="1"/>
+                <circle cx="755" cy="156" r="2" fill="#1d4e89"/><text x="763" y="159.5" fill="#5a6578" font-size="9.4" text-anchor="start">NOMUTEX + WAL mode</text>
+                <circle cx="755" cy="172" r="2" fill="#1d4e89"/><text x="763" y="175.5" fill="#5a6578" font-size="9.4" text-anchor="start">Temp-table batch queries</text>
+              </svg>
+            </div>
+
+            <div class="stack-strip">
+              <span class="stack-label" data-i18n="stack_lbl">Stack:</span>C++23, OpenGL/SFML, CUDA, binary TCP, libsodium, mmap, SQLite (WAL), zlib, ASan/UBSan
+            </div>
+          </div>
+
+          <!-- 1B: LIVE GIFS & CAPTURES -->
+          <div class="sub-section" id="sec-kov-core-media">
+            <div class="sec-head">
+              <h3 data-i18n="p1_gal_h">The desktop client</h3>
+              <span data-i18n="click_zoom">Click an image to see it full size.</span>
+            </div>
+
+            <div class="gallery-grid">
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-hand-heatmap.gif', document.getElementById('g1-1').innerText)">
+                  <img loading="lazy" src="assets/kov-hand-heatmap.gif" alt="Hand-written C++ interactive circle and heatmap filter" />
+                  <span class="media-badge" data-i18n="gif_tag">Recording</span>
+                </div>
+                <div class="gallery-meta" id="g1-1">
+                  <h4 data-i18n="g1_1_t">Filtering by zone, locally</h4>
+                  <p data-i18n="g1_1_p">Moving the circle narrows 74 matches down to 17. The filtering runs in the client's memory, so the server is not involved.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-hand-rotations.gif', document.getElementById('g1-2').innerText)">
+                  <img loading="lazy" src="assets/kov-hand-rotations.gif" alt="Hand-written C++ multi-match Erangel rotations and heatmaps" />
+                  <span class="media-badge" data-i18n="gif_tag">Recording</span>
+                </div>
+                <div class="gallery-meta" id="g1-2">
+                  <h4 data-i18n="g1_2_t">Rotations across several matches</h4>
+                  <p data-i18n="g1_2_p">Team rotations, plane paths and heatmaps from tournament matches, drawn with my own OpenGL/SFML renderer.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-hand-zoom-heatmap.jpg', document.getElementById('g1-3').innerText)">
+                  <img loading="lazy" src="assets/kov-hand-zoom-heatmap.jpg" alt="Zoomed high-resolution Pochinki and Rozhok heatmap" />
+                </div>
+                <div class="gallery-meta" id="g1-3">
+                  <h4 data-i18n="g1_3_t">Position heatmaps</h4>
+                  <p data-i18n="g1_3_p">A zoomed-in Erangel heatmap showing which compounds teams held and how densely they played around Pochinki, School and Rozhok.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-hand-stats.jpg', document.getElementById('g1-4').innerText)">
+                  <img loading="lazy" src="assets/kov-hand-stats.jpg" alt="Hand-written C++ tournament team stats table" />
+                </div>
+                <div class="gallery-meta" id="g1-4">
+                  <h4 data-i18n="g1_4_t">Tournament statistics</h4>
+                  <p data-i18n="g1_4_p">Kills, placement points, damage dealt and taken, average rank, travel distance and time of first death, per team.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1C: PRODUCTION TROUBLES & SOLUTIONS -->
+          <div class="sub-section" id="sec-kov-core-log">
+            <div class="sec-head">
+              <h3 data-i18n="p1_log_h">Problems and fixes</h3>
+              <span data-i18n="p1_log_sub">Bottlenecks that showed up while professional teams were using the software</span>
+            </div>
+
+            <div class="trouble-list">
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_1_t">1. One SQLite connection serialized every query</span>
+                  <span class="trouble-area">Concurrency · SQLite</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_1_p">Write-ahead logging was on, but every client thread shared a single connection opened with <strong>SQLITE_OPEN_FULLMUTEX</strong>. One heavy multi-match query blocked logins and reads for every other team on the server.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_1_s">I replaced the shared connection with a <strong>connection pool</strong>: one <strong>SQLITE_OPEN_NOMUTEX</strong> handle per connection, plus batch queries through temporary tables. WAL can now run reads in parallel across cores.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_2_t">2. 22 MB JSON payloads stalled on high-ping connections</span>
+                  <span class="trouble-area">Networking · Wire Protocol</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_2_p">Version 1 sent more than 22 MB of JSON per match and loaded most of it up front. Teams on a high-ping or poor connection saw transfers stall, and a single send took up to <strong>840 ms</strong>.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_2_s">I wrote a binary TCP protocol (<strong>BinaryTelemetry</strong>) with <strong>zlib</strong> compression, which cut a match from 22 MB to 1.16 MB, a reduction of over 90%. Packets are fragmented and reassembled on the other side, maps load only when needed, and the client filters data locally.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_3_t">3. Server memory growth and two leaks</span>
+                  <span class="trouble-area">Memory · Reliability</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_3_p">Telemetry held in RAM grew past 147 MB. Threads of disconnected clients were never joined and stayed in <strong>ClientManager</strong>, and when a client dropped mid-transfer its partial fragments stayed in a global map for good.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_3_s">I moved telemetry into indexed <strong>mmap</strong> files, one per map, so it no longer sits on the heap. Disconnected clients are now reaped and their threads joined, fragment buffers live in per-client structs, and the project builds with <strong>-Werror</strong> and ASan/UBSan.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_4_t">4. Line-of-sight was too slow on the CPU</span>
+                  <span class="trouble-area">GPU · CUDA</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_4_p">Teams wanted exact terrain visibility (viewshed) from any point on the map during tournament prep. Ray-marching full-resolution heightmaps on the CPU was too slow to use interactively.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_4_s">I wrote <strong>CUDA ray-marching kernels</strong> that read the heightmap through the read-only texture cache (<code>__ldg()</code>), use precomputed inverse-distance lookup tables and shared-memory tiling, and fall back to the CPU automatically.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_5_t">5. Securing traffic and match ingestion before selling</span>
+                  <span class="trouble-area">Cryptography · Auth</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_5_p">Before I started selling Kovalysis, raw TCP traffic needed encryption, protection against brute-force attempts, license checks and a safe way for the server to control match ingestion.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_5_s">I implemented <strong>libsodium</strong> X25519 key exchange and XSalsa20-Poly1305 authenticated encryption, using nonces from a CSPRNG. Requests to add a match carry nonces that expire. The server checks roles and licenses, and shuts down safely by interrupting SQLite.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: KOVALYSIS WEB PLATFORM & HTTP/WS GATEWAY           -->
+        <!-- ========================================================= -->
+        <section class="project-panel" id="panel-kov-web" role="tabpanel">
+
+          <!-- 2A: WHY BUILT & GATEWAY ARCHITECTURE -->
+          <div class="sub-section active" id="sec-kov-web-arch">
+            <div class="banner ai">
+              <span class="badge badge-ai"><span data-i18n="b_ai_full">AI-assisted</span></span>
+              <h2 data-i18n="p2_h2">The web app and how it reaches the C++ server</h2>
+              <p data-i18n="p2_desc">Teams wanted to use Kovalysis in a browser without installing anything, review video together in real time and keep playbooks encrypted. Rather than rewrite the C++23 TCP server, I built an HTTP/WebSocket service in C++20 on Drogon that sits in front of it. It keeps a pool of authenticated, encrypted TCP connections to the server, turns REST and WebSocket calls into the binary protocol, and enforces a data budget per user to discourage scraping.</p>
+            </div>
+
+            <div class="arch-box">
+              <div class="arch-head">
+                <span class="arch-title" data-i18n="p2_arch">Architecture</span>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 920 202" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kovalysis HTTP Translator Bridge Architecture">
+                <!-- Box 1: Browser -->
+                <rect x="8" y="18" width="194" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="105" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">WEB CLIENTS (BROWSER)</text>
+                <text x="105" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Replay · Stats · VOD · E2EE</text>
+                <line x1="22" y1="70" x2="188" y2="70" stroke="#64748b" stroke-width="1"/>
+                <circle cx="24" cy="90" r="2.2" fill="#1d4e89"/><text x="33" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">HTTPS REST + WSS realtime</text>
+                <circle cx="24" cy="112" r="2.2" fill="#1d4e89"/><text x="33" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Client-side libsodium E2EE</text>
+                <circle cx="24" cy="134" r="2.2" fill="#1d4e89"/><text x="33" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Synced VOD leader playback</text>
+                <circle cx="24" cy="156" r="2.2" fill="#1d4e89"/><text x="33" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">60 fps canvas optimization</text>
+
+                <!-- Arrow 1 -->
+                <line x1="202" y1="99" x2="258" y2="99" stroke="#64748b" stroke-width="1.6"/>
+                <polygon points="258,99 250,94 250,104" fill="#64748b"/>
+                <polygon points="202,99 210,94 210,104" fill="#64748b"/>
+                <text x="230" y="84" fill="#1d4e89" font-size="9.2" font-weight="700" text-anchor="middle">HTTPS / WSS</text>
+                <text x="230" y="117" fill="#5a6578" font-size="8.8" text-anchor="middle">Nginx TLS</text>
+
+                <!-- Box 2: Translator -->
+                <rect x="261" y="18" width="218" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="370" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">C++20 HTTP/WS TRANSLATOR</text>
+                <text x="370" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Drogon Protocol Bridge</text>
+                <line x1="275" y1="70" x2="465" y2="70" stroke="#64748b" stroke-width="1"/>
+                <circle cx="277" cy="90" r="2.2" fill="#1d4e89"/><text x="286" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Pooled encrypted TCP links</text>
+                <circle cx="277" cy="112" r="2.2" fill="#1d4e89"/><text x="286" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Dedicated WS-to-TCP keepalive</text>
+                <circle cx="277" cy="134" r="2.2" fill="#1d4e89"/><text x="286" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">60s session validation cache</text>
+                <circle cx="277" cy="156" r="2.2" fill="#1d4e89"/><text x="286" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Per-IP rate &amp; WS flood guards</text>
+
+                <!-- Arrow 2 -->
+                <line x1="479" y1="99" x2="533" y2="99" stroke="#64748b" stroke-width="1.6"/>
+                <polygon points="533,99 525,94 525,104" fill="#64748b"/>
+                <polygon points="479,99 487,94 487,104" fill="#64748b"/>
+                <text x="506" y="84" fill="#1d4e89" font-size="9.2" font-weight="700" text-anchor="middle">Binary TCP</text>
+
+                <!-- Box 3: Server -->
+                <rect x="536" y="18" width="194" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="633" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">HARDENED C++23 SERVER</text>
+                <text x="633" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Core Analytics Engine</text>
+                <line x1="550" y1="70" x2="716" y2="70" stroke="#64748b" stroke-width="1"/>
+                <circle cx="552" cy="90" r="2.2" fill="#1d4e89"/><text x="561" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Weighted anti-scraping quotas</text>
+                <circle cx="552" cy="112" r="2.2" fill="#1d4e89"/><text x="561" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">VOD &amp; playbook session mgrs</text>
+                <circle cx="552" cy="134" r="2.2" fill="#1d4e89"/><text x="561" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">100% RAII statement layer</text>
+                <circle cx="552" cy="156" r="2.2" fill="#1d4e89"/><text x="561" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Async-signal-safe SIGTERM</text>
+
+                <!-- Box 4: Local Helper -->
+                <rect x="744" y="18" width="168" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="828" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">LOCAL MEDIA HELPER</text>
+                <text x="828" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">C++20 Companion App</text>
+                <line x1="758" y1="70" x2="898" y2="70" stroke="#64748b" stroke-width="1"/>
+                <circle cx="760" cy="90" r="2.2" fill="#1d4e89"/><text x="769" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Local clip cutting</text>
+                <circle cx="760" cy="112" r="2.2" fill="#1d4e89"/><text x="769" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Windows MSVC &amp; Linux</text>
+                <circle cx="760" cy="134" r="2.2" fill="#1d4e89"/><text x="769" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Custom protocol launch</text>
+                <circle cx="760" cy="156" r="2.2" fill="#1d4e89"/><text x="769" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">3-pass security audit</text>
+              </svg>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-card">
+                <h4 data-i18n="s2_1_t">Translation without touching the core</h4>
+                <p data-i18n="s2_1_p">The C++20 gateway keeps a pool of encrypted TCP connections for REST calls and a separate keepalive connection for each WebSocket room. It forwards the real client IP and request metadata to the server.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s2_4_t">End-to-end encrypted playbooks</h4>
+                <p data-i18n="s2_4_p">Playbook items are encrypted in the browser with libsodium, with keys rotated by epoch, so the server never sees them decrypted. The server only keeps item versions. Around that sit a SQLite migration layer built on RAII, TLS through Nginx, and integration tests with doctest over TCP.</p>
+              </div>
+            </div>
+
+            <div class="stack-strip">
+              <span class="stack-label" data-i18n="stack_lbl2">Stack:</span>C++20, Drogon, REST and WebSockets, libsodium, Nginx (TLS), doctest
+            </div>
+          </div>
+
+          <!-- 2B: LIVE REPLAY & TEAM ANALYSIS -->
+          <div class="sub-section" id="sec-kov-web-replay">
+            <div class="sec-head">
+              <h3 data-i18n="p2_rep_h">Replay and team analysis in the browser</h3>
+              <span data-i18n="click_zoom">Click an image to see it full size.</span>
+            </div>
+
+            <div class="gallery-grid">
+              <div class="gallery-card wide">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-web-replay.gif', document.getElementById('g2-1').innerText)">
+                  <img loading="lazy" src="assets/kov-web-replay.gif" alt="Kovalysis Web live 2D Erangel match replay GIF with team logos" />
+                  <span class="media-badge" data-i18n="gif_tag">Recording</span>
+                </div>
+                <div class="gallery-meta" id="g2-1">
+                  <h4 data-i18n="g2_1_t">2D replay in the browser</h4>
+                  <p data-i18n="g2_1_p">A live replay of phase 3 on Erangel with professional team logos, shot vectors, special zones, a killfeed, layers that can be toggled and a live scoreboard. The telemetry arrives as binary data through the C++ service.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card wide">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-web-team-stats.jpg', document.getElementById('g2-2').innerText)">
+                  <img loading="lazy" src="assets/kov-web-team-stats.jpg" alt="Kovalysis Web Team Analysis dashboard" />
+                </div>
+                <div class="gallery-meta" id="g2-2">
+                  <h4 data-i18n="g2_2_t">Team analysis</h4>
+                  <p data-i18n="g2_2_p">Team and player statistics that can be filtered by stats, fights, splits, rotation, position and distance, with Land%, Prio% and GotPrio% as metrics.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2C: COLLABORATIVE VOD SYNC & ANTI-SCRAPING QUOTAS -->
+          <div class="sub-section" id="sec-kov-web-vod">
+            <div class="sec-head">
+              <h3 data-i18n="p2_vod_h">Video review and usage limits</h3>
+              <span data-i18n="click_zoom">Click an image to see it full size.</span>
+            </div>
+
+            <div class="gallery-grid">
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-web-vod.jpg', document.getElementById('g2-3').innerText)">
+                  <img loading="lazy" src="assets/kov-web-vod.jpg" alt="Kovalysis Real-Time Collaborative In-Sync VOD Review" />
+                </div>
+                <div class="gallery-meta" id="g2-3">
+                  <h4 data-i18n="g2_3_t">Video review in sync</h4>
+                  <p data-i18n="g2_3_p">YouTube recordings are anchored to the match telemetry, either automatically or by hand. Coaches and players watch in sync: one person controls playback and everyone can draw on a shared canvas.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/kov-web-quotas.jpg', document.getElementById('g2-4').innerText)">
+                  <img loading="lazy" src="assets/kov-web-quotas.jpg" alt="Kovalysis Anti-Scraping Usage Limits and Live User Quotas" />
+                </div>
+                <div class="gallery-meta" id="g2-4">
+                  <h4 data-i18n="g2_4_t">Usage limits</h4>
+                  <p data-i18n="g2_4_p">Each user has a weighted budget of 240, 800 and 1600 points per minute, hour and day. An admin view refreshes every two seconds, users who exceed the budget are blocked silently, and each rate-limit incident is logged.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-card">
+                <h4 data-i18n="s2_3_t">Synchronized video review</h4>
+                <p data-i18n="s2_3_p">Each connection has a session ID that tracks who leads the room, so seeking, play/pause and drawings stay in sync for everyone. Guests get read-only links.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s2_2_t">Data budgets and audit events</h4>
+                <p data-i18n="s2_2_p">Expensive telemetry and stats queries cost weighted points against a per-user budget per minute, hour and day. Exceeding it triggers a silent block and a retry window, and the incident is logged for the admin to review.</p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: MULTI-AGENT PLATFORM + LIVE AUTONOMOUS DEMO        -->
+        <!-- ========================================================= -->
+        <section class="project-panel" id="panel-multiagent" role="tabpanel">
+
+          <!-- 3A: PROMPT -> PRODUCT BUILD JOURNEY -->
+          <div class="sub-section active" id="sec-multiagent-journey">
+            <div class="banner ai">
+              <span class="badge badge-ai"><span data-i18n="b_ai_arch">AI-assisted</span></span>
+              <h2 data-i18n="p3_h2">One prompt, run end to end on deepseek-v4.1-flash</h2>
+              <p data-i18n="p3_desc">A shared development environment where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.</p>
+            </div>
+
+            <div class="prompt-box">
+              <div class="prompt-label">
+                <span class="pl-title" data-i18n="p3_prompt_lbl">The prompt</span>
+                <span data-i18n="p3_prompt_meta">Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.12</span>
+              </div>
+              <div class="prompt-quote">
+                "Build a production ready single-file HTML product at index.html: an interactive 2D Pathfinding and Graph Algorithm Visualizer with a sleek dark obsidian and crimson-red UI. Features: interactive grid to draw/erase walls and move start/target nodes, four algorithms (A*, Dijkstra, Breadth-First Search, Greedy Best-First), recursive-division maze generator, animation speed slider, play/pause/step/clear controls, and live telemetry metrics (visited nodes, path length, compute time in ms). Must be self-contained in index.html with zero external dependencies, responsive layout, clean keyboard shortcuts, and automated verification."
+              </div>
+            </div>
+
+            <div class="sec-head">
+              <h3 data-i18n="p3_gal_h">How the run went</h3>
+              <span data-i18n="click_zoom">Click an image to see it full size.</span>
+            </div>
+
+            <div class="journey-grid">
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/ma-planner.jpg', document.getElementById('g3-1').innerText)">
+                  <img loading="lazy" src="assets/ma-planner.jpg" alt="Planner view breaking single prompt into 3 tasks" />
+                </div>
+                <div class="gallery-meta" id="g3-1">
+                  <h4><span data-i18n="g3_1_t">1. The planner splits the prompt into three tasks</span></h4>
+                  <p data-i18n="g3_1_p">The planner split the prompt into three tasks: build the frontend, write the pytest suite and verify the result. Then it dispatched the frontend agent.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/ma-graph.jpg', document.getElementById('g3-2').innerText)">
+                  <img loading="lazy" src="assets/ma-graph.jpg" alt="Live task dependency graph DAG" />
+                </div>
+                <div class="gallery-meta" id="g3-2">
+                  <h4><span data-i18n="g3_2_t">2. The task graph</span></h4>
+                  <p data-i18n="g3_2_p">Dependencies are enforced automatically. The pytest suite (task 2) and the verification (task 3) only unlock after task 1 has finished and merged.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/ma-run.jpg', document.getElementById('g3-3').innerText)">
+                  <img loading="lazy" src="assets/ma-run.jpg" alt="Active worker run page on deepseek-v4.1-flash" />
+                </div>
+                <div class="gallery-meta" id="g3-3">
+                  <h4><span data-i18n="g3_3_t">3. A worker running</span></h4>
+                  <p data-i18n="g3_3_p">The worker runs in its own Git worktree inside a Docker sandbox and streams its reasoning, tool calls, token spend and elapsed time to the workspace.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/ma-task.jpg', document.getElementById('g3-4').innerText)">
+                  <img loading="lazy" src="assets/ma-task.jpg" alt="Completed task dossier with 26 tests passed and gate merged" />
+                </div>
+                <div class="gallery-meta" id="g3-4">
+                  <h4><span data-i18n="g3_4_t">4. The result of task 1</span></h4>
+                  <p data-i18n="g3_4_p">Task 1 delivered a self-contained 43 KB index.html and two pytest suites (26 passed, 0 failed), then merged into main automatically (commit 57deb53).</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/ma-usage.jpg', document.getElementById('g3-5').innerText)">
+                  <img loading="lazy" src="assets/ma-usage.jpg" alt="Token usage and prompt-cache efficiency console" />
+                </div>
+                <div class="gallery-meta" id="g3-5">
+                  <h4><span data-i18n="g3_5_t">5. Cost</span></h4>
+                  <p data-i18n="g3_5_p">The run cost $0.12 in total. 98.3% of prompt tokens came from the cache, 95% of the spend went to work that was merged, and nobody had to step in.</p>
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="media-wrap" onclick="openLightbox('assets/ma-demo-live.gif', document.getElementById('g3-6').innerText)">
+                  <img loading="lazy" src="assets/ma-demo-live.gif" alt="Animated GIF of Pathfinder Studio built autonomously" />
+                </div>
+                <div class="gallery-meta" id="g3-6">
+                  <h4><span data-i18n="g3_6_t">6. What came out: Pathfinder Studio</span></h4>
+                  <p data-i18n="g3_6_p">A* solving a recursive-division maze in 0.40 ms. It visits 102 nodes and finds a shortest path of 32 steps. The page has no external dependencies, and you can try it below.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3B: LIVE INTERACTIVE DEMO -->
+          <div class="sub-section" id="sec-multiagent-demo">
+            <div class="live-demo-card">
+              <div class="live-demo-bar">
+                <div>
+                  <h3 data-i18n="demo_h3">Try Pathfinder Studio</h3>
+                  <p data-i18n="demo_sub">Draw walls, drag the start and target, generate a maze, pick an algorithm (A*, Dijkstra, BFS or greedy best-first) and press Play. The platform built this page in the run above.</p>
+                </div>
+                <a href="demo/index.html" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="demo_open">Open in a new tab</a>
+              </div>
+              <iframe class="demo-frame" src="demo/index.html" title="Pathfinder Studio - Live Autonomous Build Demo" loading="lazy"></iframe>
+            </div>
+          </div>
+
+          <!-- 3C: DISTRIBUTED 4-PROCESS ARCHITECTURE -->
+          <div class="sub-section" id="sec-multiagent-arch">
+            <div class="arch-box">
+              <div class="arch-head">
+                <span class="arch-title" data-i18n="p3_arch">Architecture</span>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 920 264" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-Agent Platform 4-Service Architecture">
+                <!-- Top Row -->
+                <!-- Workspace UI -->
+                <rect x="8" y="14" width="186" height="96" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="101" y="34" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">WORKSPACE UI</text>
+                <line x1="22" y1="43" x2="180" y2="43" stroke="#64748b" stroke-width="1"/>
+                <circle cx="24" cy="60" r="2.1" fill="#1d4e89"/><text x="33" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Planner, DAG &amp; Usage views</text>
+                <circle cx="24" cy="79" r="2.1" fill="#1d4e89"/><text x="33" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Live event stream &amp; diffs</text>
+                <circle cx="24" cy="98" r="2.1" fill="#1d4e89"/><text x="33" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Multi-human + AI presence</text>
+
+                <!-- Arrow UI <-> API -->
+                <line x1="194" y1="62" x2="244" y2="62" stroke="#64748b" stroke-width="1.5"/>
+                <polygon points="244,62 236,57 236,67" fill="#64748b"/>
+                <polygon points="194,62 202,57 202,67" fill="#64748b"/>
+
+                <!-- API & Integration -->
+                <rect x="247" y="14" width="228" height="96" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="361" y="34" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">1. API &amp; INTEGRATION (C++20)</text>
+                <line x1="261" y1="43" x2="461" y2="43" stroke="#64748b" stroke-width="1"/>
+                <circle cx="263" cy="60" r="2.1" fill="#1d4e89"/><text x="272" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Auth, tasks, Git &amp; spec merge gate</text>
+                <circle cx="263" cy="79" r="2.1" fill="#1d4e89"/><text x="272" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Frozen C++/TS contract schemas</text>
+                <circle cx="263" cy="98" r="2.1" fill="#1d4e89"/><text x="272" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Full action &amp; cost audit trail</text>
+
+                <!-- Arrow API <-> Stores -->
+                <line x1="475" y1="62" x2="526" y2="62" stroke="#64748b" stroke-width="1.5"/>
+                <polygon points="526,62 518,57 518,67" fill="#64748b"/>
+                <polygon points="475,62 483,57 483,67" fill="#64748b"/>
+
+                <!-- Postgres -->
+                <rect x="529" y="14" width="188" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="623" y="34" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">POSTGRESQL + PGVECTOR</text>
+                <line x1="543" y1="43" x2="703" y2="43" stroke="#64748b" stroke-width="1"/>
+                <circle cx="545" cy="60" r="2" fill="#1d4e89"/><text x="554" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Task graph &amp; pass logs</text>
+                <circle cx="545" cy="79" r="2" fill="#1d4e89"/><text x="554" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Learned project memory</text>
+                <circle cx="545" cy="98" r="2" fill="#1d4e89"/><text x="554" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Encrypted provider vault</text>
+
+                <!-- Redis -->
+                <rect x="731" y="14" width="181" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <text x="821" y="34" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">REDIS 7</text>
+                <line x1="745" y1="43" x2="898" y2="43" stroke="#64748b" stroke-width="1"/>
+                <circle cx="747" cy="60" r="2" fill="#1d4e89"/><text x="756" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Cross-service event bus</text>
+                <circle cx="747" cy="79" r="2" fill="#1d4e89"/><text x="756" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Worker leases &amp; locks</text>
+                <circle cx="747" cy="98" r="2" fill="#1d4e89"/><text x="756" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Realtime live presence</text>
+
+                <!-- Dashed lines down to daemons -->
+                <line x1="315" y1="110" x2="150" y2="152" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <line x1="361" y1="110" x2="460" y2="152" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <line x1="410" y1="110" x2="770" y2="152" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+                <!-- Bottom Row -->
+                <!-- Planner -->
+                <rect x="8" y="152" width="286" height="98" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="151" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">2. PLANNER DAEMON (C++20)</text>
+                <line x1="24" y1="181" x2="278" y2="181" stroke="#64748b" stroke-width="1"/>
+                <circle cx="26" cy="198" r="2.1" fill="#1d4e89"/><text x="35" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">Schema-constrained task planning</text>
+                <circle cx="26" cy="217" r="2.1" fill="#1d4e89"/><text x="35" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Transitive dependency DAG resolution</text>
+                <circle cx="26" cy="236" r="2.1" fill="#1d4e89"/><text x="35" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Cost budgets &amp; 1h prompt-cache TTL</text>
+
+                <!-- Worker -->
+                <rect x="317" y="152" width="286" height="98" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="460" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">3. WORKER AGENTS (C++20)</text>
+                <line x1="333" y1="181" x2="587" y2="181" stroke="#64748b" stroke-width="1"/>
+                <circle cx="335" cy="198" r="2.1" fill="#1d4e89"/><text x="344" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">Isolated Git worktrees + Docker sandbox</text>
+                <circle cx="335" cy="217" r="2.1" fill="#1d4e89"/><text x="344" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Network allowlist proxy &amp; cgroup caps</text>
+                <circle cx="335" cy="236" r="2.1" fill="#1d4e89"/><text x="344" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Automated tests &amp; parallel review lanes</text>
+
+                <!-- Indexer -->
+                <rect x="626" y="152" width="286" height="98" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="769" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">4. CODE INDEXER (C++20)</text>
+                <line x1="642" y1="181" x2="896" y2="181" stroke="#64748b" stroke-width="1"/>
+                <circle cx="644" cy="198" r="2.1" fill="#1d4e89"/><text x="653" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">In-memory Tree-sitter symbol graph</text>
+                <circle cx="644" cy="217" r="2.1" fill="#1d4e89"/><text x="653" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">10 JSON-RPC MCP navigation tools</text>
+                <circle cx="644" cy="236" r="2.1" fill="#1d4e89"/><text x="653" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Task-scoped live overlay indexing</text>
+              </svg>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-card">
+                <h4 data-i18n="s3_1_t">Four C++20 processes with shared contracts</h4>
+                <p data-i18n="s3_1_p">The API, planner, worker and indexer are separate executables backed by PostgreSQL (pgvector) and Redis event streams. Their C++ and TypeScript contracts are generated from the same schema.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s3_2_t">Sandboxing</h4>
+                <p data-i18n="s3_2_p">Every agent run gets its own Git worktree inside a Docker sandbox with a network allowlist, path rules and resource limits, and cross-compiles for Linux and MinGW.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s3_3_t">Code indexing and MCP</h4>
+                <p data-i18n="s3_3_p">An in-memory symbol and reference graph for several languages, built with Tree-sitter, with overlays scoped to a task. Agents reach it through 10 JSON-RPC tools over MCP to navigate code by structure.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s3_4_t">Project memory, caching and merge gates</h4>
+                <p data-i18n="s3_4_p">Project memory is persistent and checked for provenance and drift. Prompts start with a static prefix that stays cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests run automatically.</p>
+              </div>
+            </div>
+
+            <div class="stack-strip">
+              <span class="stack-label" data-i18n="stack_lbl3">Stack:</span>C++20, Drogon, Trantor, PostgreSQL 16 with pgvector, Redis 7, Docker, Tree-sitter, MCP (JSON-RPC), Git worktrees, Playwright, sanitizers
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-note" data-i18n="ft_note"><strong>Jesper Lehtinen</strong> · Helsinki, Finland</div>
+        <div class="footer-btns">
+          <a href="mailto:jesperjlehtinen@gmail.com" class="btn btn-primary">jesperjlehtinen@gmail.com</a>
+          <a href="https://github.com/Jesper-Lehtinen" target="_blank" rel="noopener" class="btn">GitHub</a>
+          <a href="https://www.linkedin.com/in/jesper-lehtinen-kova1evy/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="Enlarged media" />
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <script>
+    const PROJECT_SECTIONS = {
+      'kov-core': {
+        nameKey: 't1_title',
+        dateKey: 't1_date',
+        sections: [
+          { id: 'arch',  labelKey: 'sb_1_arch' },
+          { id: 'media', labelKey: 'sb_1_media' },
+          { id: 'log',   labelKey: 'sb_1_log' }
+        ]
+      },
+      'kov-web': {
+        nameKey: 't2_title',
+        dateKey: 't2_date',
+        sections: [
+          { id: 'arch',   labelKey: 'sb_2_arch' },
+          { id: 'replay', labelKey: 'sb_2_replay' },
+          { id: 'vod',    labelKey: 'sb_2_vod' }
+        ]
+      },
+      'multiagent': {
+        nameKey: 't3_title',
+        dateKey: 't3_date',
+        sections: [
+          { id: 'journey', labelKey: 'sb_3_journey' },
+          { id: 'demo',    labelKey: 'sb_3_demo' },
+          { id: 'arch',    labelKey: 'sb_3_arch' }
+        ]
+      }
+    };
+
+    let currentLang = 'en';
+    let currentProject = 'kov-core';
+    const activeSectionByProject = {
+      'kov-core': 'arch',
+      'kov-web': 'arch',
+      'multiagent': 'journey'
+    };
+
+    function renderSidebar() {
+      const cfg = PROJECT_SECTIONS[currentProject];
+      const dict = i18n[currentLang];
+      document.getElementById('sb-proj-name').textContent = dict[cfg.nameKey] || '';
+      document.getElementById('sb-proj-date').textContent = dict[cfg.dateKey] || '';
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = '';
+      cfg.sections.forEach((sec) => {
+        const btn = document.createElement('button');
+        btn.className = 'snav-btn' + (activeSectionByProject[currentProject] === sec.id ? ' active' : '');
+        btn.onclick = () => selectSection(currentProject, sec.id);
+        btn.innerHTML = `<span>${dict[sec.labelKey] || sec.id}</span>`;
+        nav.appendChild(btn);
+      });
+    }
+
+    function selectSection(projectId, sectionId) {
+      activeSectionByProject[projectId] = sectionId;
+      const panel = document.getElementById('panel-' + projectId);
+      panel.querySelectorAll('.sub-section').forEach(el => {
+        el.classList.toggle('active', el.id === `sec-${projectId}-${sectionId}`);
+      });
+      renderSidebar();
+      const topEl = document.getElementById('workspace-top');
+      if (topEl && window.scrollY > topEl.offsetTop - 70) {
+        window.scrollTo({ top: Math.max(0, topEl.offsetTop - 74), behavior: 'smooth' });
+      }
+    }
+
+    function selectProject(id, sectionId) {
+      const ids = ['kov-core', 'kov-web', 'multiagent'];
+      if (!ids.includes(id)) return;
+      currentProject = id;
+      ids.forEach((k) => {
+        const t = document.getElementById('tab-' + k);
+        const p = document.getElementById('panel-' + k);
+        const active = (k === id);
+        t.classList.toggle('active', active);
+        p.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const targetSec = sectionId || activeSectionByProject[id];
+      selectSection(id, targetSec);
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    const i18n = {
+      en: {
+        brand_tag: "Software engineer · Helsinki",
+        intro_h1: "Kovalysis and a multi-agent development platform",
+        intro_sub: "This page adds to my CV with screenshots, diagrams and one live demo. The source code is proprietary, so I show how the software works instead of sharing it. Hand-written C++ and AI-assisted work are labeled separately.",
+        b_hand_short: "Hand-written C++",
+        b_ai_short: "AI-assisted",
+        b_hand_full: "Hand-written C++",
+        b_ai_full: "AI-assisted",
+        b_ai_arch: "AI-assisted",
+        t1_title: "Kovalysis Core",
+        t1_date: "10/2022 – 07/2026",
+        t2_title: "Kovalysis Web",
+        t2_date: "07/2026 – 09/2026",
+        t3_title: "Multi-agent development platform",
+        t3_date: "09/2026 – present",
+        sb_1_arch: "Overview and architecture",
+        sb_1_media: "Screenshots and recordings",
+        sb_1_log: "Problems and fixes",
+        sb_2_arch: "Overview and gateway",
+        sb_2_replay: "Replay and team analysis",
+        sb_2_vod: "Video review and usage limits",
+        sb_3_journey: "Example run",
+        sb_3_demo: "Try the demo",
+        sb_3_arch: "Architecture",
+        click_zoom: "Click an image to see it full size.",
+        gif_tag: "Recording",
+        lbl_prob: "Problem",
+        lbl_sol: "Fix",
+        p1_h2: "Kovalysis desktop client and Linux server",
+        p1_desc: "I started building this in October 2022. It got me the analyst job with FaZe Clan's PUBG team, and after my contract ended I sold it to professional teams internationally. All of it was written by hand, before I used AI tools.",
+        p1_arch: "System architecture",
+        p1_gal_h: "The desktop client",
+        g1_1_t: "Filtering by zone, locally",
+        g1_1_p: "Moving the circle narrows 74 matches down to 17. The filtering runs in the client's memory, so the server is not involved.",
+        g1_2_t: "Rotations across several matches",
+        g1_2_p: "Team rotations, plane paths and heatmaps from tournament matches, drawn with my own OpenGL/SFML renderer.",
+        g1_3_t: "Position heatmaps",
+        g1_3_p: "A zoomed-in Erangel heatmap showing which compounds teams held and how densely they played around Pochinki, School and Rozhok.",
+        g1_4_t: "Tournament statistics",
+        g1_4_p: "Kills, placement points, damage dealt and taken, average rank, travel distance and time of first death, per team.",
+        p1_log_h: "Problems and fixes",
+        p1_log_sub: "Bottlenecks that showed up while professional teams were using the software",
+        c1_1_t: "1. One SQLite connection serialized every query",
+        c1_1_p: "Write-ahead logging was on, but every client thread shared a single connection opened with <strong>SQLITE_OPEN_FULLMUTEX</strong>. One heavy multi-match query blocked logins and reads for every other team on the server.",
+        c1_1_s: "I replaced the shared connection with a <strong>connection pool</strong>: one <strong>SQLITE_OPEN_NOMUTEX</strong> handle per connection, plus batch queries through temporary tables. WAL can now run reads in parallel across cores.",
+        c1_2_t: "2. 22 MB JSON payloads stalled on high-ping connections",
+        c1_2_p: "Version 1 sent more than 22 MB of JSON per match and loaded most of it up front. Teams on a high-ping or poor connection saw transfers stall, and a single send took up to <strong>840 ms</strong>.",
+        c1_2_s: "I wrote a binary TCP protocol (<strong>BinaryTelemetry</strong>) with <strong>zlib</strong> compression, which cut a match from 22 MB to 1.16 MB, a reduction of over 90%. Packets are fragmented and reassembled on the other side, maps load only when needed, and the client filters data locally.",
+        c1_3_t: "3. Server memory growth and two leaks",
+        c1_3_p: "Telemetry held in RAM grew past 147 MB. Threads of disconnected clients were never joined and stayed in <strong>ClientManager</strong>, and when a client dropped mid-transfer its partial fragments stayed in a global map for good.",
+        c1_3_s: "I moved telemetry into indexed <strong>mmap</strong> files, one per map, so it no longer sits on the heap. Disconnected clients are now reaped and their threads joined, fragment buffers live in per-client structs, and the project builds with <strong>-Werror</strong> and ASan/UBSan.",
+        c1_4_t: "4. Line-of-sight was too slow on the CPU",
+        c1_4_p: "Teams wanted exact terrain visibility (viewshed) from any point on the map during tournament prep. Ray-marching full-resolution heightmaps on the CPU was too slow to use interactively.",
+        c1_4_s: "I wrote <strong>CUDA ray-marching kernels</strong> that read the heightmap through the read-only texture cache (<code>__ldg()</code>), use precomputed inverse-distance lookup tables and shared-memory tiling, and fall back to the CPU automatically.",
+        c1_5_t: "5. Securing traffic and match ingestion before selling",
+        c1_5_p: "Before I started selling Kovalysis, raw TCP traffic needed encryption, protection against brute-force attempts, license checks and a safe way for the server to control match ingestion.",
+        c1_5_s: "I implemented <strong>libsodium</strong> X25519 key exchange and XSalsa20-Poly1305 authenticated encryption, using nonces from a CSPRNG. Requests to add a match carry nonces that expire. The server checks roles and licenses, and shuts down safely by interrupting SQLite.",
+        stack_lbl: "Stack:",
+        p2_h2: "The web app and how it reaches the C++ server",
+        p2_desc: "Teams wanted to use Kovalysis in a browser without installing anything, review video together in real time and keep playbooks encrypted. Rather than rewrite the C++23 TCP server, I built an HTTP/WebSocket service in C++20 on Drogon that sits in front of it. It keeps a pool of authenticated, encrypted TCP connections to the server, turns REST and WebSocket calls into the binary protocol, and enforces a data budget per user to discourage scraping.",
+        p2_arch: "Architecture",
+        s2_1_t: "Translation without touching the core",
+        s2_1_p: "The C++20 gateway keeps a pool of encrypted TCP connections for REST calls and a separate keepalive connection for each WebSocket room. It forwards the real client IP and request metadata to the server.",
+        s2_4_t: "End-to-end encrypted playbooks",
+        s2_4_p: "Playbook items are encrypted in the browser with libsodium, with keys rotated by epoch, so the server never sees them decrypted. The server only keeps item versions. Around that sit a SQLite migration layer built on RAII, TLS through Nginx, and integration tests with doctest over TCP.",
+        stack_lbl2: "Stack:",
+        p2_rep_h: "Replay and team analysis in the browser",
+        g2_1_t: "2D replay in the browser",
+        g2_1_p: "A live replay of phase 3 on Erangel with professional team logos, shot vectors, special zones, a killfeed, layers that can be toggled and a live scoreboard. The telemetry arrives as binary data through the C++ service.",
+        g2_2_t: "Team analysis",
+        g2_2_p: "Team and player statistics that can be filtered by stats, fights, splits, rotation, position and distance, with Land%, Prio% and GotPrio% as metrics.",
+        p2_vod_h: "Video review and usage limits",
+        g2_3_t: "Video review in sync",
+        g2_3_p: "YouTube recordings are anchored to the match telemetry, either automatically or by hand. Coaches and players watch in sync: one person controls playback and everyone can draw on a shared canvas.",
+        g2_4_t: "Usage limits",
+        g2_4_p: "Each user has a weighted budget of 240, 800 and 1600 points per minute, hour and day. An admin view refreshes every two seconds, users who exceed the budget are blocked silently, and each rate-limit incident is logged.",
+        s2_3_t: "Synchronized video review",
+        s2_3_p: "Each connection has a session ID that tracks who leads the room, so seeking, play/pause and drawings stay in sync for everyone. Guests get read-only links.",
+        s2_2_t: "Data budgets and audit events",
+        s2_2_p: "Expensive telemetry and stats queries cost weighted points against a per-user budget per minute, hour and day. Exceeding it triggers a silent block and a retry window, and the incident is logged for the admin to review.",
+        p3_h2: "One prompt, run end to end on deepseek-v4.1-flash",
+        p3_desc: "A shared development environment where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.",
+        p3_prompt_lbl: "The prompt",
+        p3_prompt_meta: "Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.12",
+        p3_gal_h: "How the run went",
+        g3_1_t: "1. The planner splits the prompt into three tasks",
+        g3_1_p: "The planner split the prompt into three tasks: build the frontend, write the pytest suite and verify the result. Then it dispatched the frontend agent.",
+        g3_2_t: "2. The task graph",
+        g3_2_p: "Dependencies are enforced automatically. The pytest suite (task 2) and the verification (task 3) only unlock after task 1 has finished and merged.",
+        g3_3_t: "3. A worker running",
+        g3_3_p: "The worker runs in its own Git worktree inside a Docker sandbox and streams its reasoning, tool calls, token spend and elapsed time to the workspace.",
+        g3_4_t: "4. The result of task 1",
+        g3_4_p: "Task 1 delivered a self-contained 43 KB index.html and two pytest suites (26 passed, 0 failed), then merged into main automatically (commit 57deb53).",
+        g3_5_t: "5. Cost",
+        g3_5_p: "The run cost $0.12 in total. 98.3% of prompt tokens came from the cache, 95% of the spend went to work that was merged, and nobody had to step in.",
+        g3_6_t: "6. What came out: Pathfinder Studio",
+        g3_6_p: "A* solving a recursive-division maze in 0.40 ms. It visits 102 nodes and finds a shortest path of 32 steps. The page has no external dependencies, and you can try it below.",
+        demo_h3: "Try Pathfinder Studio",
+        demo_sub: "Draw walls, drag the start and target, generate a maze, pick an algorithm (A*, Dijkstra, BFS or greedy best-first) and press Play. The platform built this page in the run above.",
+        demo_open: "Open in a new tab",
+        p3_arch: "Architecture",
+        s3_1_t: "Four C++20 processes with shared contracts",
+        s3_1_p: "The API, planner, worker and indexer are separate executables backed by PostgreSQL (pgvector) and Redis event streams. Their C++ and TypeScript contracts are generated from the same schema.",
+        s3_2_t: "Sandboxing",
+        s3_2_p: "Every agent run gets its own Git worktree inside a Docker sandbox with a network allowlist, path rules and resource limits, and cross-compiles for Linux and MinGW.",
+        s3_3_t: "Code indexing and MCP",
+        s3_3_p: "An in-memory symbol and reference graph for several languages, built with Tree-sitter, with overlays scoped to a task. Agents reach it through 10 JSON-RPC tools over MCP to navigate code by structure.",
+        s3_4_t: "Project memory, caching and merge gates",
+        s3_4_p: "Project memory is persistent and checked for provenance and drift. Prompts start with a static prefix that stays cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests run automatically.",
+        stack_lbl3: "Stack:",
+        ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Finland",
+      },
+      fi: {
+        brand_tag: "Ohjelmistokehittäjä · Helsinki",
+        intro_h1: "Kovalysis ja monen agentin ohjelmistokehitysalusta",
+        intro_sub: "Tämä sivu täydentää CV:tä kuvakaappauksilla, kaavioilla ja yhdellä live-demolla. Lähdekoodi ei ole julkinen, joten näytän sen sijaan, miten ohjelmat toimivat. Itse koodattu C++ ja AI-avusteinen työ on merkitty erikseen.",
+        b_hand_short: "Itse koodattu C++",
+        b_ai_short: "AI-avusteinen",
+        b_hand_full: "Itse koodattu C++",
+        b_ai_full: "AI-avusteinen",
+        b_ai_arch: "AI-avusteinen",
+        t1_title: "Kovalysis Core",
+        t1_date: "10/2022 – 07/2026",
+        t2_title: "Kovalysis Web",
+        t2_date: "07/2026 – 09/2026",
+        t3_title: "Monen agentin kehitysalusta",
+        t3_date: "09/2026 – nykyään",
+        sb_1_arch: "Yleiskatsaus ja arkkitehtuuri",
+        sb_1_media: "Kuvakaappaukset ja tallenteet",
+        sb_1_log: "Ongelmat ja korjaukset",
+        sb_2_arch: "Yleiskatsaus ja gateway",
+        sb_2_replay: "Toisto ja joukkueanalyysi",
+        sb_2_vod: "Videoarviointi ja käyttörajat",
+        sb_3_journey: "Esimerkkiajo",
+        sb_3_demo: "Kokeile demoa",
+        sb_3_arch: "Arkkitehtuuri",
+        click_zoom: "Klikkaa kuvaa nähdäksesi sen isompana.",
+        gif_tag: "Tallenne",
+        lbl_prob: "Ongelma",
+        lbl_sol: "Korjaus",
+        p1_h2: "Kovalysis-työpöytäohjelma ja Linux-palvelin",
+        p1_desc: "Aloin rakentaa tätä lokakuussa 2022. Sen ansiosta pääsin FaZe Clanin PUBG-joukkueen analyytikoksi, ja sopimuksen päätyttyä myin ohjelmaa ammattilaisjoukkueille ympäri maailmaa. Kaiken koodin kirjoitin itse, ennen kuin otin AI-työkalut käyttöön.",
+        p1_arch: "Järjestelmän arkkitehtuuri",
+        p1_gal_h: "Työpöytäohjelma",
+        g1_1_t: "Suodatus alueen mukaan paikallisesti",
+        g1_1_p: "Ympyrän siirtäminen kaventaa 74 ottelusta 17 otteluun. Suodatus tapahtuu asiakasohjelman RAM-muistissa ilman kyselyä palvelimelle.",
+        g1_2_t: "Rotaatiot useiden otteluiden yli",
+        g1_2_p: "Joukkueiden rotaatiot, lentoreitit ja heatmapit turnausotteluista. Piirtäminen on tehty omalla OpenGL/SFML-piirtimellä.",
+        g1_3_t: "Sijainnit heatmapina",
+        g1_3_p: "Lähikuva Erangelin heatmapista Pochinkin, Schoolin ja Rozhokin ympärillä: mitkä alueet joukkueet pitivät hallussaan ja missä pelaajia oli tiheimmin.",
+        g1_4_t: "Turnaustilastot",
+        g1_4_p: "Tapot, sijoituspisteet, tehty ja saatunut vahinko, keskimääräinen sijoitus, kuljettu matka ja ensimmäisen kuoleman ajankohta joukkueittain.",
+        p1_log_h: "Ongelmat ja korjaukset",
+        p1_log_sub: "Pullonkaulat, joita tuli esiin, kun ammattilaisjoukkueet käyttivät ohjelmaa",
+        c1_1_t: "1. Yksi SQLite-yhteys piti kaikki kyselyt peräkkäisinä",
+        c1_1_p: "Write-ahead logging oli päällä, mutta kaikki asiakassäikeet jakoivat yhden yhteyden, joka avattiin lipulla <strong>SQLITE_OPEN_FULLMUTEX</strong>. Yksi raskas, monen ottelun kysely esti kirjautumiset ja haut kaikilta muilta palvelimen joukkueilta.",
+        c1_1_s: "Korvasin jaetun yhteyden <strong>connection poolilla</strong>: jokaista yhteyttä varten oma <strong>SQLITE_OPEN_NOMUTEX</strong>-kahva ja eräkyselyt väliaikaistaulujen kautta. WAL osaa nyt ajaa lukuja rinnakkain useilla suoritinytimillä.",
+        c1_2_t: "2. 22 Mt:n JSON-ayloadat jumittivat hitailla yhteyksillä",
+        c1_2_p: "Versio 1 lähetti yli 22 Mt JSONia ottelua kohti ja latasi suurimman osan heti alkuun. Joukkueilla, joilla ping oli korkea tai yhteys huono, siirrot jumittivat, ja yksi lähetys kesti jopa <strong>840 ms</strong>.",
+        c1_2_s: "Kirjoitin oman binäärisen TCP-protokollan (<strong>BinaryTelemetry</strong>) <strong>zlib</strong>-pakkauksella. Ottelun koko putosi 22 Mt:sta 1,16 Mt:aan, eli yli 90 prosenttia. Paketit pilkotaan ja kootaan vastaanottajalla, kartat ladataan vain silloin, kun niitä tarvitaan, ja asiakasohjelma suodattaa datan paikallisesti.",
+        c1_3_t: "3. Palvelimen muistin kasvu ja kaksi muistivuotoa",
+        c1_3_p: "RAM-muistissa pidetty telemetria kasvoi yli 147 Mt:ksi. Katkaistujen asiakkaiden säikeitä ei koskaan liitetty, vaan ne jäivät <strong>ClientManager</strong>iin. Kun asiakas katkesi kesken siirron, sen keskeneräiset paketit jäivät pysyvästi globaaliin karttaan.",
+        c1_3_s: "Siirsin telemetrian indeksoituihin <strong>mmap</strong>-tiedostoihin, yhtä per kartta, joten se ei ole enää kekomuistissa. Katkenneet asiakkaat siivotaan ja niiden säikeet liitetään, pakettipuskurit ovat nyt asiakaskohtaisissa rakenteissa, ja projekti käännetään <strong>-Werror</strong>illa ja ASan/UBSanilla.",
+        c1_4_t: "4. Line-of-sight-laskenta oli liian hidasta suorittimella",
+        c1_4_p: "Joukkueet halusivat tarkan näkyvyyden (viewshed) mihin tahansa kartan pisteeseen turnausvalmisteluissa. Täyden tarkkuuden korkeusmallin läpikäynti säteittäin suorittimella oli liian hidasta reaaliaikaiseen käyttöön.",
+        c1_4_s: "Kirjoitin <strong>CUDA:lla ray-marching-kernelit</strong>, jotka lukevat korkeusmallin vain luettavasta tekstuurivälimuistista (<code>__ldg()</code>) ja käyttävät valmiiksi laskettuja käänteisetäisyystauluja ja jaetun muistin tiilitystä. Lisäksi on automaattinen varapolku suorittimelle.",
+        c1_5_t: "5. Liikenteen salaus ja ottelunouto ennen myyntiä",
+        c1_5_p: "Ennen kuin aloin myydä Kovalysisia, salaamaton TCP-liikenne tarvitsi salauksen, suojan brute-force-yrityksiä vastaan, lisenssitarkistukset ja turvallisen tavan pitää ottelunouto palvelimen hallinnassa.",
+        c1_5_s: "Toteutin <strong>libsodium</strong>illa X25519-avaintenvaihdon ja XSalsa20-Poly1305-salauksen. Noncet tulevat CSPRNG:stä, ja ottelun lisäyspyynnöissä on vanhenevat noncet. Palvelin tarkistaa roolit ja lisenssit, ja se sammutetaan turvallisesti SQLite:n interrupt-kutsulla.",
+        stack_lbl: "Teknologiat:",
+        p2_h2: "Verkkosovellus ja sen yhteys C++-palvelimeen",
+        p2_desc: "Joukkueet halusivat käyttää Kovalysisia selaimessa asentamatta mitään, katsoa videoita yhdessä reaaliajassa ja pitää pelikirjat salattuina. Sen sijaan että olisin kirjoittanut C++23-TCP-palvelimen uudelleen, rakensin sen eteen C++20-pohjaisen HTTP/WebSocket-palvelun Drogonilla. Se pitää yllä poolia autenkoituja ja salattuja TCP-yhteyksiä palvelimeen, kääntää REST- ja WebSocket-kutsut binääriprotokollaksi ja noudattaa käyttäjäkohtaista databudjettia kaavinnan estämiseksi.",
+        p2_arch: "Arkkitehtuuri",
+        s2_1_t: "Käännös koskematta ydintä",
+        s2_1_p: "C++20-gateway pitää yllä poolia salattuja TCP-yhteyksiä REST-kutsuille ja erillistä keepalive-yhteyttä jokaista WebSocket-huonetta varten. Se välittää palvelimelle asiakkaan oikean IP-osoitteen ja pyynnön lisätiedot.",
+        s2_4_t: "Päästä päähän salatut pelikirjat",
+        s2_4_p: "Pelikirjan sisältö salataan selaimessa libsodiumilla ja avaimia kierrätetään epoch-ajoin, joten palvelin ei koskaan näe niitä avattuina. Palvelin säilyttää vain niiden versiot. Ympärillä ovat RAII-pohjainen SQLite-migraatio, TLS Nginxissä ja doctest-integraatiotestit TCP:n yli.",
+        stack_lbl2: "Teknologiat:",
+        p2_rep_h: "Toisto ja joukkueanalyysi selaimessa",
+        g2_1_t: "2D-toisto selaimessa",
+        g2_1_p: "Live-toisto Erangelin vaiheesta 3 ammattilaisjoukkueiden logoilla, laukausvektoreilla, erikoisvyöhykkeillä, killfeedillä, kerroksilla, jotka voi kytkeä päälle ja pois, ja live-tulostaululla. Telemetria tulee C++-palvelun kautta binäärinä.",
+        g2_2_t: "Joukkueanalyysi",
+        g2_2_p: "Joukkue- ja pelaajatilastoja, joita voi suodattaa tilastojen, taisteluiden, splittien, rotaation, sijainnin ja matkan mukaan. Mittareina Land%, Prio% ja GotPrio%.",
+        p2_vod_h: "Videoarviointi ja käyttörajat",
+        g2_3_t: "Videoarviointi synkassa",
+        g2_3_p: "YouTube-tallenne täsmäytetään ottelun telemetriaan joko automaattisesti tai käsin. Valmentajat ja pelaajat katsovat videota synkassa: toiston ohjaa yksi henkilö, ja kaikki voivat piirtää jaetulle kankaalle.",
+        g2_4_t: "Käyttörajat",
+        g2_4_p: "Jokaisella käyttäjällä on painotettu budjetti: 240, 800 ja 1600 pistettä minuutissa, tunnissa ja päivässä. Ylläpitonäkymä päivittyy kahden sekunnin välein, budjetin ylittänyt käyttäjä estetään hiljaisesti, ja jokainen rajoitustapahtuma kirjataan ylös.",
+        s2_3_t: "Synkronoitu videoarviointi",
+        s2_3_p: "Jokaisella yhteydellä on istuntotunnus, jolla seurataan, kuka johtaa huonetta. Kelaus, toisto ja tauko sekä piirrokset pysyvät synkassa kaikilla. Vieraat pääsevät katsomaan pelkällä katselulinkillä.",
+        s2_2_t: "Databudjetit ja auditointitapahtumat",
+        s2_2_p: "Raskaat telemetria- ja tilastokyselyt kuluttavat painotettuja pisteitä käyttäjän minuutti-, tunti- ja päiväbudjetista. Budjetin ylitys johtaa hiljaiseen estoon ja uudelleenyritysikkunaan, ja tapahtuma kirjataan ylläpidon tarkistettavaksi.",
+        p3_h2: "Yksi kehote ajettuna loppuun asti (deepseek-v4.1-flash)",
+        p3_desc: "Jaettu kehitysympäristö, jossa useat ihmiset ja AI-agentit työskentelevät saman koodikannan, saman task graphin ja saman projektitiedon kanssa. Alla on yksi oikea ajo: yksi kehote menee sisään, ja alusta suunnittelee, rakentaa, testaa ja yhdistää lopputuloksen ilman, että kenenkään tarvitsee puuttua asiaan.",
+        p3_prompt_lbl: "Kehote",
+        p3_prompt_meta: "Malli: deepseek-v4.1-flash · Käytäntö: yhdistä automaattisesti, jos testit menevät läpi · Kustannus: 0,12 $",
+        p3_gal_h: "Miten ajo eteni",
+        g3_1_t: "1. Suunnittelija jakoi kehotteen kolmeen tehtävään",
+        g3_1_p: "Suunnittelija jakoi kehotteen kolmeen tehtävään: rakenna käyttöliittymä, kirjoita pytest-testit ja varmista lopputulos. Sitten se käynnisti käyttöliittymän rakentavan agentin.",
+        g3_2_t: "2. Task graph",
+        g3_2_p: "Riippuvuudet valvotaan automaattisesti. Testit (tehtävä 2) ja varmistus (tehtävä 3) aukeavat vasta, kun tehtävä 1 on valmis ja yhdistetty.",
+        g3_3_t: "3. Työagentti ajossa",
+        g3_3_p: "Agentti ajaa omassa Git-työtilassaan Docker-sandboxissa ja näyttää työtilassa reaaliajassa päättelynsä, työkalukutsunsa, token-kulutuksensa ja käytetyn ajan.",
+        g3_4_t: "4. Tehtävän 1 lopputulos",
+        g3_4_p: "Tehtävä 1 tuotti itse riittävän 43 Kt:n index.html-tiedoston ja kaksi pytest-sarjaa (26 läpi, 0 epäonnistui) ja yhdistettiin automaattisesti mainiin (commit 57deb53).",
+        g3_5_t: "5. Kustannus",
+        g3_5_p: "Ajo maksoi yhteensä 0,12 dollaria. 98,3 % kehotteen tokeneista tuli välimuistista, 95 % kuluista meni koodiin, joka yhdistettiin, eikä kenenkään tarvinnut puuttua asiaan.",
+        g3_6_t: "6. Lopputulos: Pathfinder Studio",
+        g3_6_p: "A* ratkaisee recursive-division-labyrintin 0,40 ms:ssa. Se käy läpi 102 solmua ja löytää 32 askeleen lyhimmän reitin. Sivulla ei ole ulkoisia riippuvuuksia, ja sen voi kokeilla alla.",
+        demo_h3: "Kokeile Pathfinder Studiota",
+        demo_sub: "Piirrä seiniä, siirrä alkua ja maalia, luo labyrintti, valitse algoritmi (A*, Dijkstra, BFS tai ahne best-first) ja paina Play. Alusta rakensi tämän sivun yllä kuvatussa ajossa.",
+        demo_open: "Avaa uuteen välilehteen",
+        p3_arch: "Arkkitehtuuri",
+        s3_1_t: "Neljä C++20-prosessia yhteisillä sopimuksilla",
+        s3_1_p: "API, suunnittelija, työagentit ja indeksoija ovat omia suoritettavia tiedostojaan, ja niiden takana ovat PostgreSQL (pgvector) ja Redisin tapahtumavirrat. Niiden C++- ja TypeScript-sopimukset generoidaan samasta skeemasta.",
+        s3_2_t: "Sandboxaus",
+        s3_2_p: "Jokainen agentin ajo saa oman Git-työtilan Docker-sandboxiin, jossa on verkon sallittujen osoitteiden lista, polkusäännöt ja resurssirajat. Koodi käännetään ristiin Linuxille ja MinGW:lle.",
+        s3_3_t: "Koodin indeksointi ja MCP",
+        s3_3_p: "Muistissa pidettävä symboli- ja viitegraafi useille kielille Tree-sitterillä sekä tehtävään rajatut lisäkerrokset. Agentit pääsevät siihen 10 JSON-RPC-työkalulla MCP:n kautta ja voivat liikkua koodissa rakenteen perusteella.",
+        s3_4_t: "Projektin muisti, välimuisti ja yhdistäminen",
+        s3_4_p: "Projektin muisti on pysyvä, ja sen alkuperä ja muutokset tarkistetaan. Kehotteet alkavat staattisella etuliitteellä, joka pysyy välimuistissa tunnin ajan (98,3 % osumatarkkuus yllä olevassa ajossa). Katselmoinnit ajetaan rinnakkain, ja end-to-end-testit toimivat automaattisesti.",
+        stack_lbl3: "Teknologiat:",
+        ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Suomi",
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-fi').classList.toggle('active', lang === 'fi');
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      renderSidebar();
+    }
+
+    (function initLang() {
+      const lang = new URLSearchParams(window.location.search).get('lang');
+      if (lang === 'fi' || lang === 'en') setLang(lang);
+    })();
+
+    (function init() {
+      const h = window.location.hash.replace('#', '');
+      if (h.includes('/')) {
+        const [proj, sec] = h.split('/');
+        if (PROJECT_SECTIONS[proj]) { selectProject(proj, sec); return; }
+      } else if (PROJECT_SECTIONS[h]) {
+        selectProject(h);
+        return;
+      }
+      renderSidebar();
+    })();
+  </script>
+</body>
+</html>
