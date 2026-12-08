@@ -858,7 +858,7 @@
             <div class="banner ai">
               <span class="badge badge-ai"><span data-i18n="b_ai_arch">AI-assisted</span></span>
               <h2 data-i18n="p3_h2">One prompt, run end to end on deepseek-v4.1-flash</h2>
-              <p data-i18n="p3_desc">A shared development environment where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.</p>
+              <p data-i18n="p3_desc">A multi-agent software factory where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.</p>
             </div>
 
             <div class="prompt-box">
@@ -958,7 +958,7 @@
             <div class="banner ai">
               <span class="badge badge-ai"><span data-i18n="b_ai_arch">AI-assisted</span></span>
               <h2 data-i18n="p3_arch_h2">How the four services work together</h2>
-              <p data-i18n="p3_arch_intro">The platform is split into four C++20 services that work like a small engineering team. A Planner clarifies requirements and breaks prompts into ordered tasks, Worker Agents code and test in parallel inside locked-down sandboxes, a Code Indexer maps the codebase, and an API Server coordinates humans, shared memory, and automated merge gates.</p>
+              <p data-i18n="p3_arch_intro">The software factory is split into four C++20 services that work like a small engineering team. A Planner clarifies requirements and breaks prompts into ordered tasks, Worker Agents code and test in parallel inside locked-down sandboxes, a Code Indexer maps the codebase, and an API Server coordinates humans, shared memory, and automated merge gates.</p>
             </div>
 
             <div class="arch-box">
@@ -1266,7 +1266,7 @@
         s2_2_t: "Data budgets and audit events",
         s2_2_p: "Expensive telemetry and stats queries cost weighted points against a per-user budget per minute, hour and day. Exceeding it triggers a silent block and a retry window, and the incident is logged for the admin to review.",
         p3_h2: "One prompt, run end to end on deepseek-v4.1-flash",
-        p3_desc: "A shared development environment where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.",
+        p3_desc: "A multi-agent software factory where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.",
         p3_prompt_lbl: "The prompt",
         p3_prompt_meta: "Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.12",
         p3_gal_h: "How the run went",
@@ -1287,7 +1287,7 @@
         demo_open: "Open in a new tab",
         p3_arch: "Architecture",
         p3_arch_h2: "How the four services work together",
-        p3_arch_intro: "The platform is split into four C++20 services that work like a small engineering team. A Planner clarifies requirements and breaks prompts into ordered tasks, Worker Agents code and test in parallel inside locked-down sandboxes, a Code Indexer maps the codebase, and an API Server coordinates humans, shared memory, and automated merge gates.",
+        p3_arch_intro: "The software factory is split into four C++20 services that work like a small engineering team. A Planner clarifies requirements and breaks prompts into ordered tasks, Worker Agents code and test in parallel inside locked-down sandboxes, a Code Indexer maps the codebase, and an API Server coordinates humans, shared memory, and automated merge gates.",
         s3_1_t: "Four C++20 processes with shared contracts",
         s3_1_p: "The API, planner, worker and indexer are separate executables backed by PostgreSQL (pgvector) and Redis event streams. Their C++ and TypeScript contracts are generated from the same schema.",
         s3_2_t: "Sandboxing",
@@ -1380,7 +1380,7 @@
         s2_2_t: "Databudjetit ja auditointitapahtumat",
         s2_2_p: "Raskaat telemetria- ja tilastokyselyt kuluttavat painotettuja pisteitä käyttäjän minuutti-, tunti- ja päiväbudjetista. Budjetin ylitys johtaa hiljaiseen estoon ja uudelleenyritysikkunaan, ja tapahtuma kirjataan ylläpidon tarkistettavaksi.",
         p3_h2: "Yksi kehote ajettuna loppuun asti (deepseek-v4.1-flash)",
-        p3_desc: "Jaettu kehitysympäristö, jossa useat ihmiset ja AI-agentit työskentelevät saman koodikannan, saman task graphin ja saman projektitiedon kanssa. Alla on yksi oikea ajo: yksi kehote menee sisään, ja alusta suunnittelee, rakentaa, testaa ja yhdistää lopputuloksen ilman, että kenenkään tarvitsee puuttua asiaan.",
+        p3_desc: "Monen agentin ohjelmistotehdas, jossa useat ihmiset ja AI-agentit työskentelevät saman koodikannan, saman task graphin ja saman projektitiedon kanssa. Alla on yksi oikea ajo: yksi kehote menee sisään, ja alusta suunnittelee, rakentaa, testaa ja yhdistää lopputuloksen ilman, että kenenkään tarvitsee puuttua asiaan.",
         p3_prompt_lbl: "Kehote",
         p3_prompt_meta: "Malli: deepseek-v4.1-flash · Käytäntö: yhdistä automaattisesti, jos testit menevät läpi · Kustannus: 0,12 $",
         p3_gal_h: "Miten ajo eteni",
@@ -1401,7 +1401,7 @@
         demo_open: "Avaa uuteen välilehteen",
         p3_arch: "Arkkitehtuuri",
         p3_arch_h2: "Miten neljä palvelua toimivat yhdessä",
-        p3_arch_intro: "Alusta jakautuu neljään C++20-palveluun, jotka toimivat kuin pieni kehitystiimi. Suunnittelija tarkentaa vaatimukset ja pilkkoo pyynnön järjestyksessä oleviksi tehtäviksi, työagentit koodaavat ja testaavat rinnakkain eristetyissä sandboxeissa, koodi-indeksoija kartoittaa koodikannan, ja API-palvelin hallitsee yhteisen muistin, katselmoinnit ja yhdistämisportit.",
+        p3_arch_intro: "Ohjelmistotehdas jakautuu neljään C++20-palveluun, jotka toimivat kuin pieni kehitystiimi. Suunnittelija tarkentaa vaatimukset ja pilkkoo pyynnön järjestyksessä oleviksi tehtäviksi, työagentit koodaavat ja testaavat rinnakkain eristetyissä sandboxeissa, koodi-indeksoija kartoittaa koodikannan, ja API-palvelin hallitsee yhteisen muistin, katselmoinnit ja yhdistämisportit.",
         s3_1_t: "Neljä C++20-prosessia yhteisillä sopimuksilla",
         s3_1_p: "API, suunnittelija, työagentit ja indeksoija ovat omia suoritettavia tiedostojaan, ja niiden takana ovat PostgreSQL (pgvector) ja Redisin tapahtumavirrat. Niiden C++- ja TypeScript-sopimukset generoidaan samasta skeemasta.",
         s3_2_t: "Sandboxaus",
