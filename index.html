@@ -888,10 +888,10 @@
             <div class="prompt-box">
               <div class="prompt-label">
                 <span class="pl-title" data-i18n="p3_prompt_lbl">The prompt</span>
-                <span data-i18n="p3_prompt_meta">Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.12</span>
+                <span data-i18n="p3_prompt_meta">Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.13 · 13 files (+3,958 lines)</span>
               </div>
               <div class="prompt-quote">
-                "Build a production ready single-file HTML product at index.html: an interactive 2D Pathfinding and Graph Algorithm Visualizer with a sleek dark obsidian and crimson-red UI. Features: interactive grid to draw/erase walls and move start/target nodes, four algorithms (A*, Dijkstra, Breadth-First Search, Greedy Best-First), recursive-division maze generator, animation speed slider, play/pause/step/clear controls, and live telemetry metrics (visited nodes, path length, compute time in ms). Must be self-contained in index.html with zero external dependencies, responsive layout, clean keyboard shortcuts, and automated verification."
+                "Build a production ready, zero-dependency static web app (modular HTML/CSS/JS for GitHub Pages) with a clean, modern light UI (white and soft slate surfaces, crisp borders, deep blue and teal accents): an offline-first team task board with Alice's Laptop and Bob's Laptop side by side. Design a compact, responsive layout so both boards and the animated connection wire fit cleanly without horizontal scrolling in an ~820px-wide embedded frame as well as fullscreen. Let me cut the internet connection between them, simulate lag or dropped packets, make conflicting edits (moving, renaming, voting, adding/deleting cards) while offline, reconnect, and automatically merge changes without losing work. Include a one-click Watch Conflict Demo button, a plain-English Sync Log, an optional Technical Inspector drawer for conflict-free sync internals, an in-browser Run 500 Fuzz Tests button, and automated tests proving both boards always end up identical."
               </div>
             </div>
 
@@ -902,64 +902,68 @@
 
             <div class="journey-grid">
               <div class="gallery-card">
-                <div class="media-wrap" onclick="openLightbox('assets/ma-planner.jpg', document.getElementById('g3-1').innerText)">
-                  <img loading="lazy" src="assets/ma-planner.jpg" alt="Planner view breaking single prompt into 3 tasks" />
+                <div class="media-wrap" onclick="openLightbox('assets/ma-interview.jpg', document.getElementById('g3-1').innerText)">
+                  <img loading="lazy" src="assets/ma-interview.jpg" alt="Planner requirements interview asking 4 architectural questions before coding" />
                 </div>
                 <div class="gallery-meta" id="g3-1">
-                  <h4><span data-i18n="g3_1_t">1. The planner splits the prompt into three tasks</span></h4>
-                  <p data-i18n="g3_1_p">The planner split the prompt into three tasks: build the frontend, write the pytest suite and verify the result. Then it dispatched the frontend agent.</p>
+                  <h4><span data-i18n="g3_1_t">1. Requirements interview before coding</span></h4>
+                  <p data-i18n="g3_1_p">Instead of guessing, the planner paused to ask four architectural questions (merge model, vote semantics, localStorage persistence, and test harness) with recommended picks before dispatching any agent.</p>
                 </div>
               </div>
 
               <div class="gallery-card">
-                <div class="media-wrap" onclick="openLightbox('assets/ma-graph.jpg', document.getElementById('g3-2').innerText)">
-                  <img loading="lazy" src="assets/ma-graph.jpg" alt="Live task dependency graph DAG" />
+                <div class="media-wrap" onclick="openLightbox('assets/ma-run.jpg', document.getElementById('g3-2').innerText)">
+                  <img loading="lazy" src="assets/ma-run.jpg" alt="Active worker agent writing modular JS files and running Node checks live" />
                 </div>
                 <div class="gallery-meta" id="g3-2">
-                  <h4><span data-i18n="g3_2_t">2. The task graph</span></h4>
-                  <p data-i18n="g3_2_p">Dependencies are enforced automatically. The pytest suite (task 2) and the verification (task 3) only unlock after task 1 has finished and merged.</p>
+                  <h4><span data-i18n="g3_2_t">2. Worker building and testing live</span></h4>
+                  <p data-i18n="g3_2_p">Running in its own Git worktree inside a Docker sandbox at 80.7 tok/s, the agent wrote modular engine, board, and fuzz-test files and verified each step with Node commands.</p>
                 </div>
               </div>
 
               <div class="gallery-card">
-                <div class="media-wrap" onclick="openLightbox('assets/ma-run.jpg', document.getElementById('g3-3').innerText)">
-                  <img loading="lazy" src="assets/ma-run.jpg" alt="Active worker run page on deepseek-v4.1-flash" />
+                <div class="media-wrap" onclick="openLightbox('assets/ma-task.jpg', document.getElementById('g3-3').innerText)">
+                  <img loading="lazy" src="assets/ma-task.jpg" alt="Completed task dossier showing 9 tests passed, 13 files changed, and GATE MERGED" />
                 </div>
                 <div class="gallery-meta" id="g3-3">
-                  <h4><span data-i18n="g3_3_t">3. A worker running</span></h4>
-                  <p data-i18n="g3_3_p">The worker runs in its own Git worktree inside a Docker sandbox and streams its reasoning, tool calls, token spend and elapsed time to the workspace.</p>
+                  <h4><span data-i18n="g3_3_t">3. Task dossier and automated merge gate</span></h4>
+                  <p data-i18n="g3_3_p">The run shipped 13 files (+3,958 lines) across modular CSS, JS, and tests. All 9 automated suites passed and the validation gate merged commit b20ea9f0 into main automatically.</p>
                 </div>
               </div>
 
               <div class="gallery-card">
-                <div class="media-wrap" onclick="openLightbox('assets/ma-task.jpg', document.getElementById('g3-4').innerText)">
-                  <img loading="lazy" src="assets/ma-task.jpg" alt="Completed task dossier with 26 tests passed and gate merged" />
+                <div class="media-wrap" onclick="openLightbox('assets/ma-checkin.jpg', document.getElementById('g3-4').innerText)">
+                  <img loading="lazy" src="assets/ma-checkin.jpg" alt="Planner completion check-in asking whether the merged app is ready or needs polish" />
                 </div>
                 <div class="gallery-meta" id="g3-4">
-                  <h4><span data-i18n="g3_4_t">4. The result of task 1</span></h4>
-                  <p data-i18n="g3_4_p">Task 1 delivered a self-contained 43 KB index.html and two pytest suites (26 passed, 0 failed), then merged into main automatically (commit 57deb53).</p>
+                  <h4><span data-i18n="g3_4_t">4. Ready-for-review handoff</span></h4>
+                  <p data-i18n="g3_4_p">Once all tasks merged, the planner reported back with a completion check-in asking you to try the app and confirm whether it is ready or needs another polish pass.</p>
                 </div>
               </div>
 
               <div class="gallery-card">
-                <div class="media-wrap" onclick="openLightbox('assets/ma-usage.jpg', document.getElementById('g3-5').innerText)">
-                  <img loading="lazy" src="assets/ma-usage.jpg" alt="Token usage and prompt-cache efficiency console" />
+                <div class="media-wrap" onclick="openLightbox('assets/ma-memories.jpg', document.getElementById('g3-5').innerText)">
+                  <img loading="lazy" src="assets/ma-memories.jpg" alt="Persistent workspace memory with 5 approved technical lessons extracted from the run" />
                 </div>
                 <div class="gallery-meta" id="g3-5">
-                  <h4><span data-i18n="g3_5_t">5. Cost</span></h4>
-                  <p data-i18n="g3_5_p">The run cost $0.12 in total. 98.3% of prompt tokens came from the cache, 95% of the spend went to work that was merged, and nobody had to step in.</p>
+                  <h4><span data-i18n="g3_5_t">5. Persistent project memory</span></h4>
+                  <p data-i18n="g3_5_p">The workspace automatically extracted 5 approved lessons (failure shields, conventions, and verified workflows) so future tasks in the same repo do not repeat past mistakes.</p>
                 </div>
               </div>
 
               <div class="gallery-card">
-                <div class="media-wrap" onclick="openLightbox('assets/ma-demo-live.gif', document.getElementById('g3-6').innerText)">
-                  <img loading="lazy" src="assets/ma-demo-live.gif" alt="Animated GIF of Pathfinder Studio built autonomously" />
+                <div class="media-wrap" onclick="openLightbox('assets/ma-usage.jpg', document.getElementById('g3-6').innerText)">
+                  <img loading="lazy" src="assets/ma-usage.jpg" alt="Usage console showing $0.13 total cost, 96% merged work, 98.4% cache reads, and 0 interventions" />
                 </div>
                 <div class="gallery-meta" id="g3-6">
-                  <h4><span data-i18n="g3_6_t">6. What came out: Pathfinder Studio</span></h4>
-                  <p data-i18n="g3_6_p">A* solving a recursive-division maze in 0.40 ms. It visits 102 nodes and finds a shortest path of 32 steps. The page has no external dependencies, and you can try it below.</p>
+                  <h4><span data-i18n="g3_6_t">6. Cost and cache efficiency ($0.13 total)</span></h4>
+                  <p data-i18n="g3_6_p">The entire 13-file build cost $0.13 across 101 calls. 98.4% of input tokens hit the prompt cache, 96% of spend went directly to merged work, and 0 human interventions were needed.</p>
                 </div>
               </div>
+            </div>
+
+            <div style="margin-top:4px;">
+              <button class="btn btn-primary" onclick="selectSection('multiagent','demo')" data-i18n="p3_cta_demo">Try the finished Offline Team Board &rarr;</button>
             </div>
           </div>
 
@@ -968,12 +972,12 @@
             <div class="live-demo-card">
               <div class="live-demo-bar">
                 <div>
-                  <h3 data-i18n="demo_h3">Try Pathfinder Studio</h3>
-                  <p data-i18n="demo_sub">Draw walls, drag the start and target, generate a maze, pick an algorithm (A*, Dijkstra, BFS or greedy best-first) and press Play. The platform built this page in the run above.</p>
+                  <h3 data-i18n="demo_h3">Try Offline Team Board</h3>
+                  <p data-i18n="demo_sub">Click "Watch Conflict Demo" to watch Alice and Bob edit offline and auto-merge, cut the wire manually, open the Technical Inspector, or run 500 live fuzz tests. Built autonomously in the run above.</p>
                 </div>
                 <a href="demo/index.html" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="demo_open">Open in a new tab</a>
               </div>
-              <iframe class="demo-frame" src="demo/index.html" title="Pathfinder Studio - Live Autonomous Build Demo" loading="lazy"></iframe>
+              <iframe class="demo-frame" src="demo/index.html" title="Offline Team Board - Live Autonomous Build Demo" loading="lazy"></iframe>
             </div>
           </div>
 
@@ -1080,7 +1084,7 @@
               </div>
               <div class="spec-card">
                 <h4 data-i18n="s3_4_t">Project memory, caching and merge gates</h4>
-                <p data-i18n="s3_4_p">Project memory persists across tasks, tracks where each entry came from, and flags stale notes when code changes. Prompts share a static prefix cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests gate every merge.</p>
+                <p data-i18n="s3_4_p">Project memory persists across tasks, tracks where each entry came from, and flags stale notes when code changes. Prompts share a static prefix cached for an hour (98.4% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests gate every merge.</p>
               </div>
             </div>
 
@@ -1302,22 +1306,23 @@
         p3_h2: "One prompt, run end to end on deepseek-v4.1-flash",
         p3_desc: "While building the Kovalysis web version with AI agents every day, I studied MCPs, tested skills, and built my own, but too much stayed manual: constant reviewing, testing, and juggling parallel worktrees, with everything running locally and no team collaboration. So I built a shared multi-agent software factory where humans and agents work in the same space simultaneously while automating the manual pipeline. Below is one real run from a single prompt to a merged result.",
         p3_prompt_lbl: "The prompt",
-        p3_prompt_meta: "Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.12",
+        p3_prompt_meta: "Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.13 · 13 files (+3,958 lines)",
         p3_gal_h: "How the run went",
-        g3_1_t: "1. The planner splits the prompt into three tasks",
-        g3_1_p: "The planner split the prompt into three tasks: build the frontend, write the pytest suite and verify the result. Then it dispatched the frontend agent.",
-        g3_2_t: "2. The task graph",
-        g3_2_p: "Dependencies are enforced automatically. The pytest suite (task 2) and the verification (task 3) only unlock after task 1 has finished and merged.",
-        g3_3_t: "3. A worker running",
-        g3_3_p: "The worker runs in its own Git worktree inside a Docker sandbox and streams its reasoning, tool calls, token spend and elapsed time to the workspace.",
-        g3_4_t: "4. The result of task 1",
-        g3_4_p: "Task 1 delivered a self-contained 43 KB index.html and two pytest suites (26 passed, 0 failed), then merged into main automatically (commit 57deb53).",
-        g3_5_t: "5. Cost",
-        g3_5_p: "The run cost $0.12 in total. 98.3% of prompt tokens came from the cache, 95% of the spend went to work that was merged, and nobody had to step in.",
-        g3_6_t: "6. What came out: Pathfinder Studio",
-        g3_6_p: "A* solving a recursive-division maze in 0.40 ms. It visits 102 nodes and finds a shortest path of 32 steps. The page has no external dependencies, and you can try it below.",
-        demo_h3: "Try Pathfinder Studio",
-        demo_sub: "Draw walls, drag the start and target, generate a maze, pick an algorithm (A*, Dijkstra, BFS or greedy best-first) and press Play. The platform built this page in the run above.",
+        g3_1_t: "1. Requirements interview before coding",
+        g3_1_p: "Instead of guessing, the planner paused to ask four architectural questions (merge model, vote semantics, localStorage persistence, and test harness) with recommended picks before dispatching any agent.",
+        g3_2_t: "2. Worker building and testing live",
+        g3_2_p: "Running in its own Git worktree inside a Docker sandbox at 80.7 tok/s, the agent wrote modular engine, board, and fuzz-test files and verified each step with Node commands.",
+        g3_3_t: "3. Task dossier and automated merge gate",
+        g3_3_p: "The run shipped 13 files (+3,958 lines) across modular CSS, JS, and tests. All 9 automated suites passed and the validation gate merged commit b20ea9f0 into main automatically.",
+        g3_4_t: "4. Ready-for-review handoff",
+        g3_4_p: "Once all tasks merged, the planner reported back with a completion check-in asking you to try the app and confirm whether it is ready or needs another polish pass.",
+        g3_5_t: "5. Persistent project memory",
+        g3_5_p: "The workspace automatically extracted 5 approved lessons (failure shields, conventions, and verified workflows) so future tasks in the same repo do not repeat past mistakes.",
+        g3_6_t: "6. Cost and cache efficiency ($0.13 total)",
+        g3_6_p: "The entire 13-file build cost $0.13 across 101 calls. 98.4% of input tokens hit the prompt cache, 96% of spend went directly to merged work, and 0 human interventions were needed.",
+        p3_cta_demo: "Try the finished Offline Team Board →",
+        demo_h3: "Try Offline Team Board",
+        demo_sub: "Click \"Watch Conflict Demo\" to watch Alice and Bob edit offline and auto-merge, cut the wire manually, open the Technical Inspector, or run 500 live fuzz tests. Built autonomously in the run above.",
         demo_open: "Open in a new tab",
         p3_arch: "Architecture",
         p3_arch_h2: "How the four services work together",
@@ -1329,7 +1334,7 @@
         s3_3_t: "Code indexing and MCP",
         s3_3_p: "An in-memory symbol and reference graph for several languages, built with Tree-sitter, with overlays scoped to a task. Agents reach it through 10 JSON-RPC tools over MCP to navigate code by structure.",
         s3_4_t: "Project memory, caching and merge gates",
-        s3_4_p: "Project memory persists across tasks, tracks where each entry came from, and flags stale notes when code changes. Prompts share a static prefix cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests gate every merge.",
+        s3_4_p: "Project memory persists across tasks, tracks where each entry came from, and flags stale notes when code changes. Prompts share a static prefix cached for an hour (98.4% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests gate every merge.",
         stack_lbl3: "Stack:",
         ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Finland",
       },
@@ -1426,22 +1431,23 @@
         p3_h2: "Yksi kehote ajettuna loppuun asti (deepseek-v4.1-flash)",
         p3_desc: "Rakentaessani Kovalysiksen verkkoversiota päivittäin AI-agenteilla opiskelin MCP:t, testasin skillejä ja rakensin omia, mutta liian moni vaihe jäi käsin tehtäväksi: jatkuva katselmointi, testaaminen ja rinnakkaisten worktree-työtilojen pyörittäminen paikallisesti ilman tiimityötä. Rakensin siis oman jaetun monen agentin ohjelmistotehtaan, jossa ihmiset ja agentit työskentelevät samassa tilassa samanaikaisesti ja manuaaliset vaiheet on automatisoitu. Alla on yksi oikea ajo yhdestä kehotteesta yhdistettyyn tulokseen.",
         p3_prompt_lbl: "Kehote",
-        p3_prompt_meta: "Malli: deepseek-v4.1-flash · Käytäntö: yhdistä automaattisesti, jos testit menevät läpi · Kustannus: 0,12 $",
+        p3_prompt_meta: "Malli: deepseek-v4.1-flash · Käytäntö: yhdistä automaattisesti, jos testit menevät läpi · Kustannus: 0,13 $ · 13 tiedostoa (+3 958 riviä)",
         p3_gal_h: "Miten ajo eteni",
-        g3_1_t: "1. Suunnittelija jakoi kehotteen kolmeen tehtävään",
-        g3_1_p: "Suunnittelija jakoi kehotteen kolmeen tehtävään: rakenna käyttöliittymä, kirjoita pytest-testit ja varmista lopputulos. Sitten se käynnisti käyttöliittymän rakentavan agentin.",
-        g3_2_t: "2. Task graph",
-        g3_2_p: "Riippuvuudet valvotaan automaattisesti. Testit (tehtävä 2) ja varmistus (tehtävä 3) aukeavat vasta, kun tehtävä 1 on valmis ja yhdistetty.",
-        g3_3_t: "3. Työagentti ajossa",
-        g3_3_p: "Agentti ajaa omassa Git-työtilassaan Docker-sandboxissa ja näyttää työtilassa reaaliajassa päättelynsä, työkalukutsunsa, token-kulutuksensa ja käytetyn ajan.",
-        g3_4_t: "4. Tehtävän 1 lopputulos",
-        g3_4_p: "Tehtävä 1 tuotti itse riittävän 43 Kt:n index.html-tiedoston ja kaksi pytest-sarjaa (26 läpi, 0 epäonnistui) ja yhdistettiin automaattisesti mainiin (commit 57deb53).",
-        g3_5_t: "5. Kustannus",
-        g3_5_p: "Ajo maksoi yhteensä 0,12 dollaria. 98,3 % kehotteen tokeneista tuli välimuistista, 95 % kuluista meni koodiin, joka yhdistettiin, eikä kenenkään tarvinnut puuttua asiaan.",
-        g3_6_t: "6. Lopputulos: Pathfinder Studio",
-        g3_6_p: "A* ratkaisee recursive-division-labyrintin 0,40 ms:ssa. Se käy läpi 102 solmua ja löytää 32 askeleen lyhimmän reitin. Sivulla ei ole ulkoisia riippuvuuksia, ja sen voi kokeilla alla.",
-        demo_h3: "Kokeile Pathfinder Studiota",
-        demo_sub: "Piirrä seiniä, siirrä alkua ja maalia, luo labyrintti, valitse algoritmi (A*, Dijkstra, BFS tai ahne best-first) ja paina Play. Alusta rakensi tämän sivun yllä kuvatussa ajossa.",
+        g3_1_t: "1. Vaatimuskeskustelu ennen koodausta",
+        g3_1_p: "Arvaamisen sijaan suunnittelija kysyi ensin neljä arkkitehtuurikysymystä (yhdistämismalli, äänten käsittely, localStorage-tallennus ja testiajo) suosituksineen ennen agentin käynnistämistä.",
+        g3_2_t: "2. Työagentti rakentaa ja testaa livenä",
+        g3_2_p: "Omassa Git-työtilassaan Docker-sandboxissa (80,7 tok/s) agentti kirjoitti modulaariset engine-, board- ja fuzz-testitiedostot sekä varmisti jokaisen vaiheen Node-komennoilla.",
+        g3_3_t: "3. Tehtäväraportti ja automaattinen merge-portti",
+        g3_3_p: "Ajo tuotti 13 tiedostoa (+3 958 riviä) modulaarista CSS-, JS- ja testikoodia. Kaikki 9 automaattista testiä menivät läpi ja portti yhdisti commitin b20ea9f0 mainiin automaattisesti.",
+        g3_4_t: "4. Valmis katselmointiin -tarkistus",
+        g3_4_p: "Kun kaikki tehtävät oli yhdistetty, suunnittelija palasi yhteenvedolla ja kysyi, onko sovellus valmis vai halutaanko vielä korjauksia tai viimeistelyä.",
+        g3_5_t: "5. Pysyvä projektimuisti",
+        g3_5_p: "Työtila tallensi automaattisesti 5 hyväksyttyä oppia (virhesuojia, käytäntöjä ja varmistettuja työnkulkuja), jotta tulevat tehtävät samassa repossa eivät toista vanhoja virheitä.",
+        g3_6_t: "6. Kustannus ja välimuisti (0,13 $ yhteensä)",
+        g3_6_p: "Koko 13 tiedoston rakennus maksoi 0,13 dollaria 101 kutsulla. 98,4 % syötetokeneista tuli välimuistista, 96 % kuluista meni suoraan yhdistettyyn koodiin ja ihmisen puuttumisia oli 0.",
+        p3_cta_demo: "Kokeile valmista Offline Team Boardia →",
+        demo_h3: "Kokeile Offline Team Boardia",
+        demo_sub: "Klikkaa \"Watch Conflict Demo\" nähdäksesi Alicen ja Bobin muokkaavan offline-tilassa ja synkronoituvan automaattisesti, katkaise yhteys itse, avaa Technical Inspector tai aja 500 fuzz-testiä. Rakennettu autonomisesti yllä olevassa ajossa.",
         demo_open: "Avaa uuteen välilehteen",
         p3_arch: "Arkkitehtuuri",
         p3_arch_h2: "Miten neljä palvelua toimivat yhdessä",
@@ -1453,7 +1459,7 @@
         s3_3_t: "Koodin indeksointi ja MCP",
         s3_3_p: "Muistissa pidettävä symboli- ja viitegraafi useille kielille Tree-sitterillä sekä tehtävään rajatut lisäkerrokset. Agentit pääsevät siihen 10 JSON-RPC-työkalulla MCP:n kautta ja voivat liikkua koodissa rakenteen perusteella.",
         s3_4_t: "Projektin muisti, välimuisti ja yhdistäminen",
-        s3_4_p: "Projektin muisti säilyy tehtävien yli, kirjaa jokaisen muistiinpanon lähteen ja merkitsee vanhentuneet tiedot koodin muuttuessa. Kehotteiden staattinen alkuosa pysyy välimuistissa tunnin ajan (98,3 % osumatarkkuus yllä olevassa ajossa). Katselmoinnit ajetaan rinnakkain, ja automaattiset testit tarkistavat jokaisen yhdistämisen.",
+        s3_4_p: "Projektin muisti säilyy tehtävien yli, kirjaa jokaisen muistiinpanon lähteen ja merkitsee vanhentuneet tiedot koodin muuttuessa. Kehotteiden staattinen alkuosa pysyy välimuistissa tunnin ajan (98,4 % osumatarkkuus yllä olevassa ajossa). Katselmoinnit ajetaan rinnakkain, ja automaattiset testit tarkistavat jokaisen yhdistämisen.",
         stack_lbl3: "Teknologiat:",
         ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Suomi",
       }

@@ -1,0 +1,53 @@
+/* Offline Team Board — design tokens. */
+:root {
+  /* surfaces, layered base < panel < card */
+  --bg: #eaeff6;
+  --bg-deep: #dfe7f2;
+  --panel: #ffffff;
+  --panel-2: #f7f9fc;
+  --panel-3: #eef2f8;
+  --line: #dce3ec;
+  --line-2: #c3cfdd;
+
+  /* ink */
+  --ink: #0e1726;
+  --ink-2: #33415c;
+  --ink-3: #5a6a84;
+  --ink-on-dark: #f4f7ff;
+
+  /* accents */
+  --blue-900: #102a63;
+  --blue-800: #173a80;
+  --blue: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-soft: #e7efff;
+  --teal-800: #0b5c58;
+  --teal: #0f766e;
+  --teal-soft: #d8f3ee;
+  --amber: #96500b;
+  --amber-soft: #fdf1dc;
+  --red: #b42318;
+  --red-soft: #fde8e6;
+  --green: #056244;
+  --green-soft: #d7f3e5;
+
+  /* type */
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* geometry */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --gap: 10px;
+
+  --shadow-1: 0 1px 2px rgba(16, 42, 99, 0.06), 0 1px 1px rgba(16, 42, 99, 0.04);
+  --shadow-2: 0 6px 18px rgba(16, 42, 99, 0.08), 0 1px 2px rgba(16, 42, 99, 0.06);
+  --shadow-3: 0 18px 48px rgba(11, 26, 56, 0.18);
+
+  --ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  --speed: 160ms;
+}
