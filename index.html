@@ -955,6 +955,12 @@
 
           <!-- 3C: DISTRIBUTED 4-PROCESS ARCHITECTURE -->
           <div class="sub-section" id="sec-multiagent-arch">
+            <div class="banner ai">
+              <span class="badge badge-ai"><span data-i18n="b_ai_arch">AI-assisted</span></span>
+              <h2 data-i18n="p3_arch_h2">How the four services work together</h2>
+              <p data-i18n="p3_arch_intro">The platform is split into four C++20 services that work like a small engineering team. A Planner clarifies requirements and breaks prompts into ordered tasks, Worker Agents code and test in parallel inside locked-down sandboxes, a Code Indexer maps the codebase, and an API Server coordinates humans, shared memory, and automated merge gates.</p>
+            </div>
+
             <div class="arch-box">
               <div class="arch-head">
                 <span class="arch-title" data-i18n="p3_arch">Architecture</span>
@@ -979,7 +985,7 @@
                 <text x="361" y="34" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">1. API &amp; INTEGRATION (C++20)</text>
                 <line x1="261" y1="43" x2="461" y2="43" stroke="#64748b" stroke-width="1"/>
                 <circle cx="263" cy="60" r="2.1" fill="#1d4e89"/><text x="272" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Auth, tasks, Git &amp; spec merge gate</text>
-                <circle cx="263" cy="79" r="2.1" fill="#1d4e89"/><text x="272" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Frozen C++/TS contract schemas</text>
+                <circle cx="263" cy="79" r="2.1" fill="#1d4e89"/><text x="272" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Shared C++/TS API schemas</text>
                 <circle cx="263" cy="98" r="2.1" fill="#1d4e89"/><text x="272" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Full action &amp; cost audit trail</text>
 
                 <!-- Arrow API <-> Stores -->
@@ -1013,8 +1019,8 @@
                 <rect x="8" y="152" width="286" height="98" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
                 <text x="151" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">2. PLANNER DAEMON (C++20)</text>
                 <line x1="24" y1="181" x2="278" y2="181" stroke="#64748b" stroke-width="1"/>
-                <circle cx="26" cy="198" r="2.1" fill="#1d4e89"/><text x="35" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">Schema-constrained task planning</text>
-                <circle cx="26" cy="217" r="2.1" fill="#1d4e89"/><text x="35" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Transitive dependency DAG resolution</text>
+                <circle cx="26" cy="198" r="2.1" fill="#1d4e89"/><text x="35" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">Requirements interview &amp; task plans</text>
+                <circle cx="26" cy="217" r="2.1" fill="#1d4e89"/><text x="35" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Automatic task dependency ordering</text>
                 <circle cx="26" cy="236" r="2.1" fill="#1d4e89"/><text x="35" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Cost budgets &amp; 1h prompt-cache TTL</text>
 
                 <!-- Worker -->
@@ -1022,7 +1028,7 @@
                 <text x="460" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">3. WORKER AGENTS (C++20)</text>
                 <line x1="333" y1="181" x2="587" y2="181" stroke="#64748b" stroke-width="1"/>
                 <circle cx="335" cy="198" r="2.1" fill="#1d4e89"/><text x="344" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">Isolated Git worktrees + Docker sandbox</text>
-                <circle cx="335" cy="217" r="2.1" fill="#1d4e89"/><text x="344" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Network allowlist proxy &amp; cgroup caps</text>
+                <circle cx="335" cy="217" r="2.1" fill="#1d4e89"/><text x="344" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Network allowlist &amp; CPU/RAM limits</text>
                 <circle cx="335" cy="236" r="2.1" fill="#1d4e89"/><text x="344" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Automated tests &amp; parallel review lanes</text>
 
                 <!-- Indexer -->
@@ -1031,7 +1037,7 @@
                 <line x1="642" y1="181" x2="896" y2="181" stroke="#64748b" stroke-width="1"/>
                 <circle cx="644" cy="198" r="2.1" fill="#1d4e89"/><text x="653" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">In-memory Tree-sitter symbol graph</text>
                 <circle cx="644" cy="217" r="2.1" fill="#1d4e89"/><text x="653" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">10 JSON-RPC MCP navigation tools</text>
-                <circle cx="644" cy="236" r="2.1" fill="#1d4e89"/><text x="653" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Task-scoped live overlay indexing</text>
+                <circle cx="644" cy="236" r="2.1" fill="#1d4e89"/><text x="653" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Live per-task code indexing</text>
               </svg>
             </div>
 
@@ -1050,7 +1056,7 @@
               </div>
               <div class="spec-card">
                 <h4 data-i18n="s3_4_t">Project memory, caching and merge gates</h4>
-                <p data-i18n="s3_4_p">Project memory is persistent and checked for provenance and drift. Prompts start with a static prefix that stays cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests run automatically.</p>
+                <p data-i18n="s3_4_p">Project memory persists across tasks, tracks where each entry came from, and flags stale notes when code changes. Prompts share a static prefix cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests gate every merge.</p>
               </div>
             </div>
 
@@ -1280,6 +1286,8 @@
         demo_sub: "Draw walls, drag the start and target, generate a maze, pick an algorithm (A*, Dijkstra, BFS or greedy best-first) and press Play. The platform built this page in the run above.",
         demo_open: "Open in a new tab",
         p3_arch: "Architecture",
+        p3_arch_h2: "How the four services work together",
+        p3_arch_intro: "The platform is split into four C++20 services that work like a small engineering team. A Planner clarifies requirements and breaks prompts into ordered tasks, Worker Agents code and test in parallel inside locked-down sandboxes, a Code Indexer maps the codebase, and an API Server coordinates humans, shared memory, and automated merge gates.",
         s3_1_t: "Four C++20 processes with shared contracts",
         s3_1_p: "The API, planner, worker and indexer are separate executables backed by PostgreSQL (pgvector) and Redis event streams. Their C++ and TypeScript contracts are generated from the same schema.",
         s3_2_t: "Sandboxing",
@@ -1287,7 +1295,7 @@
         s3_3_t: "Code indexing and MCP",
         s3_3_p: "An in-memory symbol and reference graph for several languages, built with Tree-sitter, with overlays scoped to a task. Agents reach it through 10 JSON-RPC tools over MCP to navigate code by structure.",
         s3_4_t: "Project memory, caching and merge gates",
-        s3_4_p: "Project memory is persistent and checked for provenance and drift. Prompts start with a static prefix that stays cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests run automatically.",
+        s3_4_p: "Project memory persists across tasks, tracks where each entry came from, and flags stale notes when code changes. Prompts share a static prefix cached for an hour (98.3% cache read rate on the run above). Reviews run in parallel lanes, and end-to-end tests gate every merge.",
         stack_lbl3: "Stack:",
         ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Finland",
       },
@@ -1392,6 +1400,8 @@
         demo_sub: "Piirrä seiniä, siirrä alkua ja maalia, luo labyrintti, valitse algoritmi (A*, Dijkstra, BFS tai ahne best-first) ja paina Play. Alusta rakensi tämän sivun yllä kuvatussa ajossa.",
         demo_open: "Avaa uuteen välilehteen",
         p3_arch: "Arkkitehtuuri",
+        p3_arch_h2: "Miten neljä palvelua toimivat yhdessä",
+        p3_arch_intro: "Alusta jakautuu neljään C++20-palveluun, jotka toimivat kuin pieni kehitystiimi. Suunnittelija tarkentaa vaatimukset ja pilkkoo pyynnön järjestyksessä oleviksi tehtäviksi, työagentit koodaavat ja testaavat rinnakkain eristetyissä sandboxeissa, koodi-indeksoija kartoittaa koodikannan, ja API-palvelin hallitsee yhteisen muistin, katselmoinnit ja yhdistämisportit.",
         s3_1_t: "Neljä C++20-prosessia yhteisillä sopimuksilla",
         s3_1_p: "API, suunnittelija, työagentit ja indeksoija ovat omia suoritettavia tiedostojaan, ja niiden takana ovat PostgreSQL (pgvector) ja Redisin tapahtumavirrat. Niiden C++- ja TypeScript-sopimukset generoidaan samasta skeemasta.",
         s3_2_t: "Sandboxaus",
@@ -1399,7 +1409,7 @@
         s3_3_t: "Koodin indeksointi ja MCP",
         s3_3_p: "Muistissa pidettävä symboli- ja viitegraafi useille kielille Tree-sitterillä sekä tehtävään rajatut lisäkerrokset. Agentit pääsevät siihen 10 JSON-RPC-työkalulla MCP:n kautta ja voivat liikkua koodissa rakenteen perusteella.",
         s3_4_t: "Projektin muisti, välimuisti ja yhdistäminen",
-        s3_4_p: "Projektin muisti on pysyvä, ja sen alkuperä ja muutokset tarkistetaan. Kehotteet alkavat staattisella etuliitteellä, joka pysyy välimuistissa tunnin ajan (98,3 % osumatarkkuus yllä olevassa ajossa). Katselmoinnit ajetaan rinnakkain, ja end-to-end-testit toimivat automaattisesti.",
+        s3_4_p: "Projektin muisti säilyy tehtävien yli, kirjaa jokaisen muistiinpanon lähteen ja merkitsee vanhentuneet tiedot koodin muuttuessa. Kehotteiden staattinen alkuosa pysyy välimuistissa tunnin ajan (98,3 % osumatarkkuus yllä olevassa ajossa). Katselmoinnit ajetaan rinnakkain, ja automaattiset testit tarkistavat jokaisen yhdistämisen.",
         stack_lbl3: "Teknologiat:",
         ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Suomi",
       }
