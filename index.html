@@ -459,7 +459,7 @@
             <div class="banner hand">
               <span class="badge badge-hand"><span data-i18n="b_hand_full">Hand-written C++</span></span>
               <h2 data-i18n="p1_h2">Kovalysis desktop client and Linux server</h2>
-              <p data-i18n="p1_desc">I started building this in October 2022. It got me the analyst job with FaZe Clan's PUBG team, and after my contract ended I sold it to professional teams internationally. All of it was written by hand, before I used AI tools.</p>
+              <p data-i18n="p1_desc">Kovalysis is a private native C++ desktop analytics tool for professional PUBG teams, backed by a custom Linux server. Teams use it to replay matches in detail, study circle patterns and opponents, analyze game mechanics, and track tournament results. I started building it by hand in October 2022 because I wanted to understand the game deeper and no existing site could do this, so I studied the API and built what was missing. FaZe Clan picked me up out of nowhere because they wanted exclusive access to the software, and after my contract ended I sold it to pro teams internationally.</p>
             </div>
 
             <div class="arch-box">
@@ -531,8 +531,32 @@
               </svg>
             </div>
 
+            <div class="spec-grid">
+              <div class="spec-card">
+                <h4 data-i18n="s1_1_t">Native desktop engine &amp; GPU acceleration</h4>
+                <p data-i18n="s1_1_p">Built with my own graphics library on OpenGL/SFML. Filters over 1 million matches per map locally in ~40 ms using KD-trees, renders custom point-weighted heatmaps, and computes terrain line-of-sight on the GPU with CUDA.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s1_2_t">Custom encrypted binary protocol</h4>
+                <p data-i18n="s1_2_p">Replaced 22 MB JSON payloads with a custom binary TCP protocol and zlib compression (cutting match size by over 90%), secured end-to-end with libsodium X25519 key exchange and authenticated per-message nonces.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s1_3_t">Multithreaded Linux server &amp; storage</h4>
+                <p data-i18n="s1_3_p">C++23 server handling concurrent teams via a SQLite WAL connection pool, a background ingestion task pool, and indexed mmap telemetry files that keep over 147 MB of match data out of heap RAM.</p>
+              </div>
+              <div class="spec-card">
+                <h4 data-i18n="s1_4_t">Proven in commercial production</h4>
+                <p data-i18n="s1_4_p">Used daily at FaZe Clan and later sold to international pro teams with commercial license checks and role-based access control. Hardened with strict -Werror, ASan/UBSan builds, and real customer bugfixes.</p>
+              </div>
+            </div>
+
             <div class="stack-strip">
               <span class="stack-label" data-i18n="stack_lbl">Stack:</span>C++23, OpenGL/SFML, CUDA, binary TCP, libsodium, mmap, SQLite (WAL), zlib, ASan/UBSan
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <button class="btn btn-primary" onclick="selectSection('kov-core','media')" data-i18n="p1_cta_media">See recordings and screenshots &rarr;</button>
+              <button class="btn" onclick="selectSection('kov-core','log')" data-i18n="p1_cta_log">Read real C++ problems and fixes &rarr;</button>
             </div>
           </div>
 
@@ -550,8 +574,8 @@
                   <span class="media-badge" data-i18n="gif_tag">Recording</span>
                 </div>
                 <div class="gallery-meta" id="g1-1">
-                  <h4 data-i18n="g1_1_t">Filtering by zone, locally</h4>
-                  <p data-i18n="g1_1_p">Moving the circle narrows 74 matches down to 17. The filtering runs in the client's memory, so the server is not involved.</p>
+                  <h4 data-i18n="g1_1_t">Local zone filtering (~40 ms)</h4>
+                  <p data-i18n="g1_1_p">A database of over 1 million matches per map, filtered locally by circle position in ~40 ms using KD-trees and spatial optimizations.</p>
                 </div>
               </div>
 
@@ -561,8 +585,8 @@
                   <span class="media-badge" data-i18n="gif_tag">Recording</span>
                 </div>
                 <div class="gallery-meta" id="g1-2">
-                  <h4 data-i18n="g1_2_t">Rotations across several matches</h4>
-                  <p data-i18n="g1_2_p">Team rotations, plane paths and heatmaps from tournament matches, drawn with my own OpenGL/SFML renderer.</p>
+                  <h4 data-i18n="g1_2_t">Team and zone filtering</h4>
+                  <p data-i18n="g1_2_p">Type any professional team's name and filter by circle zone to pull only their matching games. Fetched asynchronously from the multithreaded server, then filtered locally by zone.</p>
                 </div>
               </div>
 
@@ -571,8 +595,8 @@
                   <img loading="lazy" src="assets/kov-hand-zoom-heatmap.jpg" alt="Zoomed high-resolution Pochinki and Rozhok heatmap" />
                 </div>
                 <div class="gallery-meta" id="g1-3">
-                  <h4 data-i18n="g1_3_t">Position heatmaps</h4>
-                  <p data-i18n="g1_3_p">A zoomed-in Erangel heatmap showing which compounds teams held and how densely they played around Pochinki, School and Rozhok.</p>
+                  <h4 data-i18n="g1_3_t">Point-weighted position heatmaps</h4>
+                  <p data-i18n="g1_3_p">Custom heatmap algorithm written from scratch, weighting each position by match points to highlight where top-scoring teams actually play.</p>
                 </div>
               </div>
 
@@ -581,8 +605,8 @@
                   <img loading="lazy" src="assets/kov-hand-stats.jpg" alt="Hand-written C++ tournament team stats table" />
                 </div>
                 <div class="gallery-meta" id="g1-4">
-                  <h4 data-i18n="g1_4_t">Tournament statistics</h4>
-                  <p data-i18n="g1_4_p">Kills, placement points, damage dealt and taken, average rank, travel distance and time of first death, per team.</p>
+                  <h4 data-i18n="g1_4_t">Custom graphics library and API pipeline</h4>
+                  <p data-i18n="g1_4_p">Every table, chart, and map overlay is drawn with my own graphics library built on OpenGL/SFML, turning raw game API data directly into tournament insights.</p>
                 </div>
               </div>
             </div>
@@ -858,7 +882,7 @@
             <div class="banner ai">
               <span class="badge badge-ai"><span data-i18n="b_ai_arch">AI-assisted</span></span>
               <h2 data-i18n="p3_h2">One prompt, run end to end on deepseek-v4.1-flash</h2>
-              <p data-i18n="p3_desc">A multi-agent software factory where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.</p>
+              <p data-i18n="p3_desc">While building the Kovalysis web version with AI agents every day, I studied MCPs, tested skills, and built my own, but too much stayed manual: constant reviewing, testing, and juggling parallel worktrees, with everything running locally and no team collaboration. So I built a shared multi-agent software factory where humans and agents work in the same space simultaneously while automating the manual pipeline. Below is one real run from a single prompt to a merged result.</p>
             </div>
 
             <div class="prompt-box">
@@ -1214,17 +1238,27 @@
         lbl_prob: "Problem",
         lbl_sol: "Fix",
         p1_h2: "Kovalysis desktop client and Linux server",
-        p1_desc: "I started building this in October 2022. It got me the analyst job with FaZe Clan's PUBG team, and after my contract ended I sold it to professional teams internationally. All of it was written by hand, before I used AI tools.",
+        p1_desc: "Kovalysis is a private native C++ desktop analytics tool for professional PUBG teams, backed by a custom Linux server. Teams use it to replay matches in detail, study circle patterns and opponents, analyze game mechanics, and track tournament results. I started building it by hand in October 2022 because I wanted to understand the game deeper and no existing site could do this, so I studied the API and built what was missing. FaZe Clan picked me up out of nowhere because they wanted exclusive access to the software, and after my contract ended I sold it to pro teams internationally.",
         p1_arch: "System architecture",
+        s1_1_t: "Native desktop engine & GPU acceleration",
+        s1_1_p: "Built with my own graphics library on OpenGL/SFML. Filters over 1 million matches per map locally in ~40 ms using KD-trees, renders custom point-weighted heatmaps, and computes terrain line-of-sight on the GPU with CUDA.",
+        s1_2_t: "Custom encrypted binary protocol",
+        s1_2_p: "Replaced 22 MB JSON payloads with a custom binary TCP protocol and zlib compression (cutting match size by over 90%), secured end-to-end with libsodium X25519 key exchange and authenticated per-message nonces.",
+        s1_3_t: "Multithreaded Linux server & storage",
+        s1_3_p: "C++23 server handling concurrent teams via a SQLite WAL connection pool, a background ingestion task pool, and indexed mmap telemetry files that keep over 147 MB of match data out of heap RAM.",
+        s1_4_t: "Proven in commercial production",
+        s1_4_p: "Used daily at FaZe Clan and later sold to international pro teams with commercial license checks and role-based access control. Hardened with strict -Werror, ASan/UBSan builds, and real customer bugfixes.",
+        p1_cta_media: "See recordings and screenshots →",
+        p1_cta_log: "Read real C++ problems and fixes →",
         p1_gal_h: "The desktop client",
-        g1_1_t: "Filtering by zone, locally",
-        g1_1_p: "Moving the circle narrows 74 matches down to 17. The filtering runs in the client's memory, so the server is not involved.",
-        g1_2_t: "Rotations across several matches",
-        g1_2_p: "Team rotations, plane paths and heatmaps from tournament matches, drawn with my own OpenGL/SFML renderer.",
-        g1_3_t: "Position heatmaps",
-        g1_3_p: "A zoomed-in Erangel heatmap showing which compounds teams held and how densely they played around Pochinki, School and Rozhok.",
-        g1_4_t: "Tournament statistics",
-        g1_4_p: "Kills, placement points, damage dealt and taken, average rank, travel distance and time of first death, per team.",
+        g1_1_t: "Local zone filtering (~40 ms)",
+        g1_1_p: "A database of over 1 million matches per map, filtered locally by circle position in ~40 ms using KD-trees and spatial optimizations.",
+        g1_2_t: "Team and zone filtering",
+        g1_2_p: "Type any professional team's name and filter by circle zone to pull only their matching games. Fetched asynchronously from the multithreaded server, then filtered locally by zone.",
+        g1_3_t: "Point-weighted position heatmaps",
+        g1_3_p: "Custom heatmap algorithm written from scratch, weighting each position by match points to highlight where top-scoring teams actually play.",
+        g1_4_t: "Custom graphics library and API pipeline",
+        g1_4_p: "Every table, chart, and map overlay is drawn with my own graphics library built on OpenGL/SFML, turning raw game API data directly into tournament insights.",
         p1_log_h: "Problems and fixes",
         p1_log_sub: "Bottlenecks that showed up while professional teams were using the software",
         c1_1_t: "1. One SQLite connection serialized every query",
@@ -1266,7 +1300,7 @@
         s2_2_t: "Data budgets and audit events",
         s2_2_p: "Expensive telemetry and stats queries cost weighted points against a per-user budget per minute, hour and day. Exceeding it triggers a silent block and a retry window, and the incident is logged for the admin to review.",
         p3_h2: "One prompt, run end to end on deepseek-v4.1-flash",
-        p3_desc: "A multi-agent software factory where several people and AI agents work on the same codebase, task graph and project memory. Below is one real run: a single prompt goes in, and the platform plans, builds, tests and merges the result without anyone stepping in.",
+        p3_desc: "While building the Kovalysis web version with AI agents every day, I studied MCPs, tested skills, and built my own, but too much stayed manual: constant reviewing, testing, and juggling parallel worktrees, with everything running locally and no team collaboration. So I built a shared multi-agent software factory where humans and agents work in the same space simultaneously while automating the manual pipeline. Below is one real run from a single prompt to a merged result.",
         p3_prompt_lbl: "The prompt",
         p3_prompt_meta: "Model: deepseek-v4.1-flash · Policy: merge automatically if tests pass · Cost: $0.12",
         p3_gal_h: "How the run went",
@@ -1328,17 +1362,27 @@
         lbl_prob: "Ongelma",
         lbl_sol: "Korjaus",
         p1_h2: "Kovalysis-työpöytäohjelma ja Linux-palvelin",
-        p1_desc: "Aloin rakentaa tätä lokakuussa 2022. Sen ansiosta pääsin FaZe Clanin PUBG-joukkueen analyytikoksi, ja sopimuksen päätyttyä myin ohjelmaa ammattilaisjoukkueille ympäri maailmaa. Kaiken koodin kirjoitin itse, ennen kuin otin AI-työkalut käyttöön.",
+        p1_desc: "Kovalysis on yksityinen, natiivilla C++:lla kirjoitettu työpöytäanalytiikkatyökalu ammattilais-PUBG-joukkueille oman Linux-palvelimen päällä. Joukkueet käyttävät sitä otteluiden yksityiskohtaiseen toistoon, ympyräkuvioiden ja vastustajien tutkimiseen, pelimekaniikkojen analysointiin sekä turnaustulosten seurantaan. Aloin rakentaa sitä käsin lokakuussa 2022, koska halusin oppia pelistä syvemmin eikä mikään olemassa oleva sivusto pystynyt tähän, joten tutkin API:n ja rakensin puuttuvan työkalun. FaZe Clan löysi minut tyhjästä, koska he halusivat yksinoikeuden ohjelmistoon, ja sopimuksen päätyttyä myin sitä ammattilaisjoukkueille ympäri maailmaa.",
         p1_arch: "Järjestelmän arkkitehtuuri",
+        s1_1_t: "Natiivi työpöytämoottori & GPU-kiihdytys",
+        s1_1_p: "Rakennettu omalla OpenGL/SFML-grafiikkakirjastollani. Suodattaa yli miljoona ottelua karttaa kohden paikallisesti ~40 ms:ssa KD-puilla, piirtää pisteillä painotetut heatmapit ja laskee maaston näköyhteydet GPU:lla CUDA:n avulla.",
+        s1_2_t: "Oma salattu binääriprotokolla",
+        s1_2_p: "Korvasin 22 Mt:n JSON-viestit omalla binäärisellä TCP-protokollalla ja zlib-pakkauksella (yli 90 % pienempi data), suojattuna päästä päähän libsodium X25519 -avaintenvaihdolla ja todennetuilla nonceilla.",
+        s1_3_t: "Monisäikeinen Linux-palvelin & tallennus",
+        s1_3_p: "C++23-palvelin palvelee useita joukkueita samanaikaisesti SQLite WAL -yhteyspoolilla, taustanoutojonolla sekä indeksoiduilla mmap-tiedostoilla, jotka pitävät yli 147 Mt telemetriaa pois RAM-muistista.",
+        s1_4_t: "Todistettu kaupallisessa tuotannossa",
+        s1_4_p: "Päivittäisessä käytössä FaZe Clanilla ja myöhemmin myyty kansainvälisille ammattilaisjoukkueille lisenssi- ja roolihallinnalla. Kovennettu -Werror-, ASan/UBSan-käännöksillä ja oikeiden asiakkaiden palautteella.",
+        p1_cta_media: "Katso tallenteet ja kuvakaappaukset →",
+        p1_cta_log: "Lue oikeat C++-ongelmat ja korjaukset →",
         p1_gal_h: "Työpöytäohjelma",
-        g1_1_t: "Suodatus alueen mukaan paikallisesti",
-        g1_1_p: "Ympyrän siirtäminen kaventaa 74 ottelusta 17 otteluun. Suodatus tapahtuu asiakasohjelman RAM-muistissa ilman kyselyä palvelimelle.",
-        g1_2_t: "Rotaatiot useiden otteluiden yli",
-        g1_2_p: "Joukkueiden rotaatiot, lentoreitit ja heatmapit turnausotteluista. Piirtäminen on tehty omalla OpenGL/SFML-piirtimellä.",
-        g1_3_t: "Sijainnit heatmapina",
-        g1_3_p: "Lähikuva Erangelin heatmapista Pochinkin, Schoolin ja Rozhokin ympärillä: mitkä alueet joukkueet pitivät hallussaan ja missä pelaajia oli tiheimmin.",
-        g1_4_t: "Turnaustilastot",
-        g1_4_p: "Tapot, sijoituspisteet, tehty ja saatunut vahinko, keskimääräinen sijoitus, kuljettu matka ja ensimmäisen kuoleman ajankohta joukkueittain.",
+        g1_1_t: "Paikallinen ympyräsuodatus (~40 ms)",
+        g1_1_p: "Yli miljoonan ottelun tietokanta karttaa kohden, suodatettuna paikallisesti ympyrän sijainnin mukaan ~40 ms:ssa KD-puiden ja spatiaalisten optimointien avulla.",
+        g1_2_t: "Joukkue- ja ympyräsuodatus",
+        g1_2_p: "Kirjoita ammattilaisjoukkueen nimi ja suodata ympyrän mukaan, niin vain kyseisen joukkueen vastaavat ottelut tulevat näkyviin. Haetaan asynkronisesti monisäikeiseltä palvelimelta ja suodatetaan paikallisesti.",
+        g1_3_t: "Pisteillä painotetut sijaintiheatmapit",
+        g1_3_p: "Itse kirjoitettu heatmap-algoritmi, joka painottaa jokaisen sijainnin ottelupisteiden mukaan näyttääkseen, missä parhaiten menestyvät joukkueet oikeasti pelaavat.",
+        g1_4_t: "Oma grafiikkakirjasto ja API-putki",
+        g1_4_p: "Kaikki taulukot, kaaviot ja karttakerrokset piirretään omalla OpenGL/SFML-pohjaisella grafiikkakirjastollani, joka muuttaa raa'an peli-API-datan suoraan turnausnäkymiksi.",
         p1_log_h: "Ongelmat ja korjaukset",
         p1_log_sub: "Pullonkaulat, joita tuli esiin, kun ammattilaisjoukkueet käyttivät ohjelmaa",
         c1_1_t: "1. Yksi SQLite-yhteys piti kaikki kyselyt peräkkäisinä",
@@ -1380,7 +1424,7 @@
         s2_2_t: "Databudjetit ja auditointitapahtumat",
         s2_2_p: "Raskaat telemetria- ja tilastokyselyt kuluttavat painotettuja pisteitä käyttäjän minuutti-, tunti- ja päiväbudjetista. Budjetin ylitys johtaa hiljaiseen estoon ja uudelleenyritysikkunaan, ja tapahtuma kirjataan ylläpidon tarkistettavaksi.",
         p3_h2: "Yksi kehote ajettuna loppuun asti (deepseek-v4.1-flash)",
-        p3_desc: "Monen agentin ohjelmistotehdas, jossa useat ihmiset ja AI-agentit työskentelevät saman koodikannan, saman task graphin ja saman projektitiedon kanssa. Alla on yksi oikea ajo: yksi kehote menee sisään, ja alusta suunnittelee, rakentaa, testaa ja yhdistää lopputuloksen ilman, että kenenkään tarvitsee puuttua asiaan.",
+        p3_desc: "Rakentaessani Kovalysiksen verkkoversiota päivittäin AI-agenteilla opiskelin MCP:t, testasin skillejä ja rakensin omia, mutta liian moni vaihe jäi käsin tehtäväksi: jatkuva katselmointi, testaaminen ja rinnakkaisten worktree-työtilojen pyörittäminen paikallisesti ilman tiimityötä. Rakensin siis oman jaetun monen agentin ohjelmistotehtaan, jossa ihmiset ja agentit työskentelevät samassa tilassa samanaikaisesti ja manuaaliset vaiheet on automatisoitu. Alla on yksi oikea ajo yhdestä kehotteesta yhdistettyyn tulokseen.",
         p3_prompt_lbl: "Kehote",
         p3_prompt_meta: "Malli: deepseek-v4.1-flash · Käytäntö: yhdistä automaattisesti, jos testit menevät läpi · Kustannus: 0,12 $",
         p3_gal_h: "Miten ajo eteni",
