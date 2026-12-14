@@ -1,0 +1,1102 @@
+[
+  {
+    "id": 1,
+    "name": "M1",
+    "ngc": "NGC 1952",
+    "raDeg": 83.625,
+    "decDeg": 22.0167,
+    "magnitude": 8.4,
+    "sizeArcmin": 6.0,
+    "type": "supernova-remnant"
+  },
+  {
+    "id": 2,
+    "name": "M2",
+    "ngc": "NGC 7089",
+    "raDeg": 323.375,
+    "decDeg": -0.8167,
+    "magnitude": 6.5,
+    "sizeArcmin": 13.0,
+    "type": "globular"
+  },
+  {
+    "id": 3,
+    "name": "M3",
+    "ngc": "NGC 5272",
+    "raDeg": 205.55,
+    "decDeg": 28.3833,
+    "magnitude": 6.4,
+    "sizeArcmin": 16.0,
+    "type": "globular"
+  },
+  {
+    "id": 4,
+    "name": "M4",
+    "ngc": "NGC 6121",
+    "raDeg": 245.9,
+    "decDeg": -26.5333,
+    "magnitude": 5.9,
+    "sizeArcmin": 26.0,
+    "type": "globular"
+  },
+  {
+    "id": 5,
+    "name": "M5",
+    "ngc": "NGC 5904",
+    "raDeg": 229.65,
+    "decDeg": 2.0833,
+    "magnitude": 5.8,
+    "sizeArcmin": 17.0,
+    "type": "globular"
+  },
+  {
+    "id": 6,
+    "name": "M6",
+    "ngc": "NGC 6405",
+    "raDeg": 265.0249,
+    "decDeg": -32.2167,
+    "magnitude": 4.2,
+    "sizeArcmin": 15.0,
+    "type": "open"
+  },
+  {
+    "id": 7,
+    "name": "M7",
+    "ngc": "NGC 6475",
+    "raDeg": 268.475,
+    "decDeg": -34.8167,
+    "magnitude": 3.3,
+    "sizeArcmin": 80.0,
+    "type": "open"
+  },
+  {
+    "id": 8,
+    "name": "M8",
+    "ngc": "NGC 6523",
+    "raDeg": 270.95,
+    "decDeg": -24.3833,
+    "magnitude": 5.8,
+    "sizeArcmin": 90.0,
+    "type": "nebula"
+  },
+  {
+    "id": 9,
+    "name": "M9",
+    "ngc": "NGC 6333",
+    "raDeg": 259.8,
+    "decDeg": -18.5167,
+    "magnitude": 7.9,
+    "sizeArcmin": 9.0,
+    "type": "globular"
+  },
+  {
+    "id": 10,
+    "name": "M10",
+    "ngc": "NGC 6254",
+    "raDeg": 254.2751,
+    "decDeg": -4.1,
+    "magnitude": 6.6,
+    "sizeArcmin": 15.0,
+    "type": "globular"
+  },
+  {
+    "id": 11,
+    "name": "M11",
+    "ngc": "NGC 6705",
+    "raDeg": 282.775,
+    "decDeg": -6.2667,
+    "magnitude": 5.8,
+    "sizeArcmin": 14.0,
+    "type": "open"
+  },
+  {
+    "id": 12,
+    "name": "M12",
+    "ngc": "NGC 6218",
+    "raDeg": 251.8001,
+    "decDeg": -1.95,
+    "magnitude": 6.6,
+    "sizeArcmin": 14.0,
+    "type": "globular"
+  },
+  {
+    "id": 13,
+    "name": "M13",
+    "ngc": "NGC 6205",
+    "raDeg": 250.425,
+    "decDeg": 36.4667,
+    "magnitude": 5.9,
+    "sizeArcmin": 17.0,
+    "type": "globular"
+  },
+  {
+    "id": 14,
+    "name": "M14",
+    "ngc": "NGC 6402",
+    "raDeg": 264.4001,
+    "decDeg": -3.25,
+    "magnitude": 7.6,
+    "sizeArcmin": 12.0,
+    "type": "globular"
+  },
+  {
+    "id": 15,
+    "name": "M15",
+    "ngc": "NGC 7078",
+    "raDeg": 322.5,
+    "decDeg": 12.1667,
+    "magnitude": 6.4,
+    "sizeArcmin": 12.0,
+    "type": "globular"
+  },
+  {
+    "id": 16,
+    "name": "M16",
+    "ngc": "NGC 6611",
+    "raDeg": 274.7,
+    "decDeg": -13.7833,
+    "magnitude": 6.0,
+    "sizeArcmin": 7.0,
+    "type": "nebula"
+  },
+  {
+    "id": 17,
+    "name": "M17",
+    "ngc": "NGC 6618",
+    "raDeg": 275.2,
+    "decDeg": -16.1833,
+    "magnitude": 7.0,
+    "sizeArcmin": 46.0,
+    "type": "nebula"
+  },
+  {
+    "id": 18,
+    "name": "M18",
+    "ngc": "NGC 6613",
+    "raDeg": 274.9751,
+    "decDeg": -17.1333,
+    "magnitude": 6.9,
+    "sizeArcmin": 9.0,
+    "type": "open"
+  },
+  {
+    "id": 19,
+    "name": "M19",
+    "ngc": "NGC 6273",
+    "raDeg": 255.65,
+    "decDeg": -26.2667,
+    "magnitude": 7.2,
+    "sizeArcmin": 14.0,
+    "type": "globular"
+  },
+  {
+    "id": 20,
+    "name": "M20",
+    "ngc": "NGC 6514",
+    "raDeg": 270.6499,
+    "decDeg": -23.0333,
+    "magnitude": 8.5,
+    "sizeArcmin": 29.0,
+    "type": "nebula"
+  },
+  {
+    "id": 21,
+    "name": "M21",
+    "ngc": "NGC 6531",
+    "raDeg": 271.1501,
+    "decDeg": -22.5,
+    "magnitude": 5.9,
+    "sizeArcmin": 13.0,
+    "type": "open"
+  },
+  {
+    "id": 22,
+    "name": "M22",
+    "ngc": "NGC 6656",
+    "raDeg": 279.1001,
+    "decDeg": -23.9,
+    "magnitude": 5.1,
+    "sizeArcmin": 24.0,
+    "type": "globular"
+  },
+  {
+    "id": 23,
+    "name": "M23",
+    "ngc": "NGC 6494",
+    "raDeg": 269.2001,
+    "decDeg": -19.0167,
+    "magnitude": 5.5,
+    "sizeArcmin": 27.0,
+    "type": "open"
+  },
+  {
+    "id": 24,
+    "name": "M24",
+    "ngc": null,
+    "raDeg": 274.225,
+    "decDeg": -18.4833,
+    "magnitude": 4.5,
+    "sizeArcmin": 90.0,
+    "type": "asterism"
+  },
+  {
+    "id": 25,
+    "name": "M25",
+    "ngc": "IC 4725",
+    "raDeg": 277.9,
+    "decDeg": -19.25,
+    "magnitude": 4.6,
+    "sizeArcmin": 32.0,
+    "type": "open"
+  },
+  {
+    "id": 26,
+    "name": "M26",
+    "ngc": "NGC 6694",
+    "raDeg": 281.2999,
+    "decDeg": -9.4,
+    "magnitude": 8.0,
+    "sizeArcmin": 15.0,
+    "type": "open"
+  },
+  {
+    "id": 27,
+    "name": "M27",
+    "ngc": "NGC 6853",
+    "raDeg": 299.8999,
+    "decDeg": 22.7167,
+    "magnitude": 8.1,
+    "sizeArcmin": 8.0,
+    "type": "planetary"
+  },
+  {
+    "id": 28,
+    "name": "M28",
+    "ngc": "NGC 6626",
+    "raDeg": 276.125,
+    "decDeg": -24.8667,
+    "magnitude": 6.9,
+    "sizeArcmin": 11.0,
+    "type": "globular"
+  },
+  {
+    "id": 29,
+    "name": "M29",
+    "ngc": "NGC 6913",
+    "raDeg": 305.975,
+    "decDeg": 38.5333,
+    "magnitude": 6.6,
+    "sizeArcmin": 7.0,
+    "type": "open"
+  },
+  {
+    "id": 30,
+    "name": "M30",
+    "ngc": "NGC 7099",
+    "raDeg": 325.0999,
+    "decDeg": -23.1833,
+    "magnitude": 7.5,
+    "sizeArcmin": 11.0,
+    "type": "globular"
+  },
+  {
+    "id": 31,
+    "name": "M31",
+    "ngc": "NGC 224",
+    "raDeg": 10.6751,
+    "decDeg": 41.2667,
+    "magnitude": 3.4,
+    "sizeArcmin": 190.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 32,
+    "name": "M32",
+    "ngc": "NGC 221",
+    "raDeg": 10.6751,
+    "decDeg": 40.8667,
+    "magnitude": 8.2,
+    "sizeArcmin": 9.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 33,
+    "name": "M33",
+    "ngc": "NGC 598",
+    "raDeg": 23.475,
+    "decDeg": 30.65,
+    "magnitude": 5.7,
+    "sizeArcmin": 71.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 34,
+    "name": "M34",
+    "ngc": "NGC 1039",
+    "raDeg": 40.5,
+    "decDeg": 42.7833,
+    "magnitude": 5.2,
+    "sizeArcmin": 35.0,
+    "type": "open"
+  },
+  {
+    "id": 35,
+    "name": "M35",
+    "ngc": "NGC 2168",
+    "raDeg": 92.2249,
+    "decDeg": 24.3333,
+    "magnitude": 5.1,
+    "sizeArcmin": 28.0,
+    "type": "open"
+  },
+  {
+    "id": 36,
+    "name": "M36",
+    "ngc": "NGC 1960",
+    "raDeg": 84.0251,
+    "decDeg": 34.1333,
+    "magnitude": 6.0,
+    "sizeArcmin": 12.0,
+    "type": "open"
+  },
+  {
+    "id": 37,
+    "name": "M37",
+    "ngc": "NGC 2099",
+    "raDeg": 88.1,
+    "decDeg": 32.55,
+    "magnitude": 5.6,
+    "sizeArcmin": 24.0,
+    "type": "open"
+  },
+  {
+    "id": 38,
+    "name": "M38",
+    "ngc": "NGC 1912",
+    "raDeg": 82.175,
+    "decDeg": 35.8333,
+    "magnitude": 6.4,
+    "sizeArcmin": 21.0,
+    "type": "open"
+  },
+  {
+    "id": 39,
+    "name": "M39",
+    "ngc": "NGC 7092",
+    "raDeg": 323.0501,
+    "decDeg": 48.4333,
+    "magnitude": 4.6,
+    "sizeArcmin": 32.0,
+    "type": "open"
+  },
+  {
+    "id": 40,
+    "name": "M40",
+    "ngc": null,
+    "raDeg": 185.5999,
+    "decDeg": 58.0833,
+    "magnitude": 8.0,
+    "sizeArcmin": 0.9,
+    "type": "other"
+  },
+  {
+    "id": 41,
+    "name": "M41",
+    "ngc": "NGC 2287",
+    "raDeg": 101.75,
+    "decDeg": -20.7333,
+    "magnitude": 4.5,
+    "sizeArcmin": 38.0,
+    "type": "open"
+  },
+  {
+    "id": 42,
+    "name": "M42",
+    "ngc": "NGC 1976",
+    "raDeg": 83.85,
+    "decDeg": -5.45,
+    "magnitude": 4.0,
+    "sizeArcmin": 66.0,
+    "type": "nebula"
+  },
+  {
+    "id": 43,
+    "name": "M43",
+    "ngc": "NGC 1982",
+    "raDeg": 83.9,
+    "decDeg": -5.2667,
+    "magnitude": 9.0,
+    "sizeArcmin": 20.0,
+    "type": "nebula"
+  },
+  {
+    "id": 44,
+    "name": "M44",
+    "ngc": "NGC 2632",
+    "raDeg": 130.025,
+    "decDeg": 19.9833,
+    "magnitude": 3.1,
+    "sizeArcmin": 95.0,
+    "type": "open"
+  },
+  {
+    "id": 45,
+    "name": "M45",
+    "ngc": null,
+    "raDeg": 56.75,
+    "decDeg": 24.1167,
+    "magnitude": 1.2,
+    "sizeArcmin": 110.0,
+    "type": "open"
+  },
+  {
+    "id": 46,
+    "name": "M46",
+    "ngc": "NGC 2437",
+    "raDeg": 115.4501,
+    "decDeg": -14.8167,
+    "magnitude": 6.1,
+    "sizeArcmin": 27.0,
+    "type": "open"
+  },
+  {
+    "id": 47,
+    "name": "M47",
+    "ngc": "NGC 2422",
+    "raDeg": 114.15,
+    "decDeg": -14.5,
+    "magnitude": 4.4,
+    "sizeArcmin": 30.0,
+    "type": "open"
+  },
+  {
+    "id": 48,
+    "name": "M48",
+    "ngc": "NGC 2548",
+    "raDeg": 123.45,
+    "decDeg": -5.8,
+    "magnitude": 5.8,
+    "sizeArcmin": 54.0,
+    "type": "open"
+  },
+  {
+    "id": 49,
+    "name": "M49",
+    "ngc": "NGC 4472",
+    "raDeg": 187.4501,
+    "decDeg": 8,
+    "magnitude": 8.4,
+    "sizeArcmin": 10.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 50,
+    "name": "M50",
+    "ngc": "NGC 2323",
+    "raDeg": 105.8,
+    "decDeg": -8.3333,
+    "magnitude": 5.9,
+    "sizeArcmin": 16.0,
+    "type": "open"
+  },
+  {
+    "id": 51,
+    "name": "M51",
+    "ngc": "NGC 5194/5",
+    "raDeg": 202.4749,
+    "decDeg": 47.2,
+    "magnitude": 8.1,
+    "sizeArcmin": 11.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 52,
+    "name": "M52",
+    "ngc": "NGC 7654",
+    "raDeg": 351.05,
+    "decDeg": 61.5833,
+    "magnitude": 6.9,
+    "sizeArcmin": 13.0,
+    "type": "open"
+  },
+  {
+    "id": 53,
+    "name": "M53",
+    "ngc": "NGC 5024",
+    "raDeg": 198.225,
+    "decDeg": 18.1667,
+    "magnitude": 7.7,
+    "sizeArcmin": 13.0,
+    "type": "globular"
+  },
+  {
+    "id": 54,
+    "name": "M54",
+    "ngc": "NGC 6715",
+    "raDeg": 283.7749,
+    "decDeg": -30.4833,
+    "magnitude": 7.7,
+    "sizeArcmin": 9.0,
+    "type": "globular"
+  },
+  {
+    "id": 55,
+    "name": "M55",
+    "ngc": "NGC 6809",
+    "raDeg": 295.0,
+    "decDeg": -30.9667,
+    "magnitude": 7.0,
+    "sizeArcmin": 19.0,
+    "type": "globular"
+  },
+  {
+    "id": 56,
+    "name": "M56",
+    "ngc": "NGC 6779",
+    "raDeg": 289.15,
+    "decDeg": 30.1833,
+    "magnitude": 8.2,
+    "sizeArcmin": 7.0,
+    "type": "globular"
+  },
+  {
+    "id": 57,
+    "name": "M57",
+    "ngc": "NGC 6720",
+    "raDeg": 283.3999,
+    "decDeg": 33.0333,
+    "magnitude": 9.0,
+    "sizeArcmin": 1.0,
+    "type": "planetary"
+  },
+  {
+    "id": 58,
+    "name": "M58",
+    "ngc": "NGC 4579",
+    "raDeg": 189.425,
+    "decDeg": 11.8167,
+    "magnitude": 9.8,
+    "sizeArcmin": 6.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 59,
+    "name": "M59",
+    "ngc": "NGC 4621",
+    "raDeg": 190.5,
+    "decDeg": 11.65,
+    "magnitude": 9.8,
+    "sizeArcmin": 5.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 60,
+    "name": "M60",
+    "ngc": "NGC 4649",
+    "raDeg": 190.925,
+    "decDeg": 11.55,
+    "magnitude": 8.8,
+    "sizeArcmin": 7.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 61,
+    "name": "M61",
+    "ngc": "NGC 4303",
+    "raDeg": 185.475,
+    "decDeg": 4.4667,
+    "magnitude": 9.7,
+    "sizeArcmin": 7.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 62,
+    "name": "M62",
+    "ngc": "NGC 6266",
+    "raDeg": 255.3,
+    "decDeg": -30.1167,
+    "magnitude": 6.6,
+    "sizeArcmin": 14.0,
+    "type": "globular"
+  },
+  {
+    "id": 63,
+    "name": "M63",
+    "ngc": "NGC 5055",
+    "raDeg": 198.95,
+    "decDeg": 42.0333,
+    "magnitude": 8.6,
+    "sizeArcmin": 13.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 64,
+    "name": "M64",
+    "ngc": "NGC 4826",
+    "raDeg": 194.175,
+    "decDeg": 21.6833,
+    "magnitude": 8.5,
+    "sizeArcmin": 10.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 65,
+    "name": "M65",
+    "ngc": "NGC 3623",
+    "raDeg": 169.725,
+    "decDeg": 13.0833,
+    "magnitude": 9.3,
+    "sizeArcmin": 10.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 66,
+    "name": "M66",
+    "ngc": "NGC 3627",
+    "raDeg": 170.0501,
+    "decDeg": 12.9833,
+    "magnitude": 9.0,
+    "sizeArcmin": 9.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 67,
+    "name": "M67",
+    "ngc": "NGC 2682",
+    "raDeg": 132.6,
+    "decDeg": 11.8167,
+    "magnitude": 6.9,
+    "sizeArcmin": 30.0,
+    "type": "open"
+  },
+  {
+    "id": 68,
+    "name": "M68",
+    "ngc": "NGC 4590",
+    "raDeg": 189.8749,
+    "decDeg": -26.75,
+    "magnitude": 8.2,
+    "sizeArcmin": 12.0,
+    "type": "globular"
+  },
+  {
+    "id": 69,
+    "name": "M69",
+    "ngc": "NGC 6637",
+    "raDeg": 277.85,
+    "decDeg": -32.35,
+    "magnitude": 7.7,
+    "sizeArcmin": 7.0,
+    "type": "globular"
+  },
+  {
+    "id": 70,
+    "name": "M70",
+    "ngc": "NGC 6681",
+    "raDeg": 280.8,
+    "decDeg": -32.3,
+    "magnitude": 8.1,
+    "sizeArcmin": 8.0,
+    "type": "globular"
+  },
+  {
+    "id": 71,
+    "name": "M71",
+    "ngc": "NGC 6838",
+    "raDeg": 298.4501,
+    "decDeg": 18.7833,
+    "magnitude": 8.3,
+    "sizeArcmin": 7.0,
+    "type": "globular"
+  },
+  {
+    "id": 72,
+    "name": "M72",
+    "ngc": "NGC 6981",
+    "raDeg": 313.3751,
+    "decDeg": -12.5333,
+    "magnitude": 9.4,
+    "sizeArcmin": 6.0,
+    "type": "globular"
+  },
+  {
+    "id": 73,
+    "name": "M73",
+    "ngc": "NGC 6994",
+    "raDeg": 314.7251,
+    "decDeg": -12.6333,
+    "magnitude": 10.0,
+    "sizeArcmin": 2.8,
+    "type": "asterism"
+  },
+  {
+    "id": 74,
+    "name": "M74",
+    "ngc": "NGC 628",
+    "raDeg": 24.1751,
+    "decDeg": 15.7833,
+    "magnitude": 9.2,
+    "sizeArcmin": 11.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 75,
+    "name": "M75",
+    "ngc": "NGC 6864",
+    "raDeg": 301.525,
+    "decDeg": -21.9167,
+    "magnitude": 8.6,
+    "sizeArcmin": 6.0,
+    "type": "globular"
+  },
+  {
+    "id": 76,
+    "name": "M76",
+    "ngc": "NGC 650/1",
+    "raDeg": 25.6001,
+    "decDeg": 51.5667,
+    "magnitude": 11.5,
+    "sizeArcmin": 2.0,
+    "type": "planetary"
+  },
+  {
+    "id": 77,
+    "name": "M77",
+    "ngc": "NGC 1068",
+    "raDeg": 40.6751,
+    "decDeg": -0.0167,
+    "magnitude": 8.8,
+    "sizeArcmin": 7.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 78,
+    "name": "M78",
+    "ngc": "NGC 2068",
+    "raDeg": 86.675,
+    "decDeg": 0.05,
+    "magnitude": 8.0,
+    "sizeArcmin": 8.0,
+    "type": "nebula"
+  },
+  {
+    "id": 79,
+    "name": "M79",
+    "ngc": "NGC 1904",
+    "raDeg": 81.125,
+    "decDeg": -24.55,
+    "magnitude": 8.0,
+    "sizeArcmin": 9.0,
+    "type": "globular"
+  },
+  {
+    "id": 80,
+    "name": "M80",
+    "ngc": "NGC 6093",
+    "raDeg": 244.2499,
+    "decDeg": -22.9833,
+    "magnitude": 7.2,
+    "sizeArcmin": 9.0,
+    "type": "globular"
+  },
+  {
+    "id": 81,
+    "name": "M81",
+    "ngc": "NGC 3031",
+    "raDeg": 148.8996,
+    "decDeg": 69.0667,
+    "magnitude": 6.8,
+    "sizeArcmin": 27.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 82,
+    "name": "M82",
+    "ngc": "NGC 3034",
+    "raDeg": 148.9496,
+    "decDeg": 69.6833,
+    "magnitude": 8.4,
+    "sizeArcmin": 11.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 83,
+    "name": "M83",
+    "ngc": "NGC 5236",
+    "raDeg": 204.25,
+    "decDeg": -29.8667,
+    "magnitude": 7.6,
+    "sizeArcmin": 13.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 84,
+    "name": "M84",
+    "ngc": "NGC 4374",
+    "raDeg": 186.275,
+    "decDeg": 12.8833,
+    "magnitude": 9.3,
+    "sizeArcmin": 7.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 85,
+    "name": "M85",
+    "ngc": "NGC 4382",
+    "raDeg": 186.35,
+    "decDeg": 18.1833,
+    "magnitude": 9.2,
+    "sizeArcmin": 7.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 86,
+    "name": "M86",
+    "ngc": "NGC 4406",
+    "raDeg": 186.5501,
+    "decDeg": 12.95,
+    "magnitude": 9.2,
+    "sizeArcmin": 9.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 87,
+    "name": "M87",
+    "ngc": "NGC 4486",
+    "raDeg": 187.7,
+    "decDeg": 12.4,
+    "magnitude": 8.6,
+    "sizeArcmin": 8.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 88,
+    "name": "M88",
+    "ngc": "NGC 4501",
+    "raDeg": 187.9999,
+    "decDeg": 14.4167,
+    "magnitude": 9.5,
+    "sizeArcmin": 7.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 89,
+    "name": "M89",
+    "ngc": "NGC 4552",
+    "raDeg": 188.925,
+    "decDeg": 12.55,
+    "magnitude": 9.8,
+    "sizeArcmin": 5.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 90,
+    "name": "M90",
+    "ngc": "NGC 4569",
+    "raDeg": 189.2,
+    "decDeg": 13.1667,
+    "magnitude": 9.5,
+    "sizeArcmin": 10.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 91,
+    "name": "M91",
+    "ngc": "NGC 4548",
+    "raDeg": 188.85,
+    "decDeg": 14.5,
+    "magnitude": 10.2,
+    "sizeArcmin": 5.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 92,
+    "name": "M92",
+    "ngc": "NGC 6341",
+    "raDeg": 259.275,
+    "decDeg": 43.1333,
+    "magnitude": 6.5,
+    "sizeArcmin": 11.0,
+    "type": "globular"
+  },
+  {
+    "id": 93,
+    "name": "M93",
+    "ngc": "NGC 2447",
+    "raDeg": 116.15,
+    "decDeg": -23.8667,
+    "magnitude": 6.2,
+    "sizeArcmin": 22.0,
+    "type": "open"
+  },
+  {
+    "id": 94,
+    "name": "M94",
+    "ngc": "NGC 4736",
+    "raDeg": 192.725,
+    "decDeg": 41.1167,
+    "magnitude": 8.1,
+    "sizeArcmin": 11.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 95,
+    "name": "M95",
+    "ngc": "NGC 3351",
+    "raDeg": 161.0,
+    "decDeg": 11.7,
+    "magnitude": 9.7,
+    "sizeArcmin": 3.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 96,
+    "name": "M96",
+    "ngc": "NGC 3368",
+    "raDeg": 161.7,
+    "decDeg": 11.8167,
+    "magnitude": 9.2,
+    "sizeArcmin": 8.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 97,
+    "name": "M97",
+    "ngc": "NGC 3587",
+    "raDeg": 168.7001,
+    "decDeg": 55.0167,
+    "magnitude": 11.2,
+    "sizeArcmin": 3.0,
+    "type": "planetary"
+  },
+  {
+    "id": 98,
+    "name": "M98",
+    "ngc": "NGC 4192",
+    "raDeg": 183.45,
+    "decDeg": 14.9,
+    "magnitude": 10.1,
+    "sizeArcmin": 10.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 99,
+    "name": "M99",
+    "ngc": "NGC 4254",
+    "raDeg": 184.7,
+    "decDeg": 14.4167,
+    "magnitude": 9.8,
+    "sizeArcmin": 5.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 100,
+    "name": "M100",
+    "ngc": "NGC 4321",
+    "raDeg": 185.7251,
+    "decDeg": 15.8167,
+    "magnitude": 9.4,
+    "sizeArcmin": 7.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 101,
+    "name": "M101",
+    "ngc": "NGC 5457",
+    "raDeg": 210.8,
+    "decDeg": 54.35,
+    "magnitude": 7.7,
+    "sizeArcmin": 29.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 102,
+    "name": "M102",
+    "ngc": "NGC 5866",
+    "raDeg": 226.6226,
+    "decDeg": 55.76,
+    "magnitude": 9.9,
+    "sizeArcmin": 5.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 103,
+    "name": "M103",
+    "ngc": "NGC 581",
+    "raDeg": 23.3,
+    "decDeg": 60.7,
+    "magnitude": 7.4,
+    "sizeArcmin": 6.0,
+    "type": "open"
+  },
+  {
+    "id": 104,
+    "name": "M104",
+    "ngc": "NGC 4594",
+    "raDeg": 190.0,
+    "decDeg": -11.6167,
+    "magnitude": 8.3,
+    "sizeArcmin": 9.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 105,
+    "name": "M105",
+    "ngc": "NGC 3379",
+    "raDeg": 161.9501,
+    "decDeg": 12.5833,
+    "magnitude": 9.3,
+    "sizeArcmin": 5.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 106,
+    "name": "M106",
+    "ngc": "NGC 4258",
+    "raDeg": 184.7501,
+    "decDeg": 47.3,
+    "magnitude": 8.3,
+    "sizeArcmin": 19.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 107,
+    "name": "M107",
+    "ngc": "NGC 6171",
+    "raDeg": 248.125,
+    "decDeg": -13.05,
+    "magnitude": 8.1,
+    "sizeArcmin": 10.0,
+    "type": "globular"
+  },
+  {
+    "id": 108,
+    "name": "M108",
+    "ngc": "NGC 3556",
+    "raDeg": 167.8751,
+    "decDeg": 55.6667,
+    "magnitude": 10.0,
+    "sizeArcmin": 9.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 109,
+    "name": "M109",
+    "ngc": "NGC 3992",
+    "raDeg": 179.4,
+    "decDeg": 53.3833,
+    "magnitude": 9.8,
+    "sizeArcmin": 8.0,
+    "type": "galaxy"
+  },
+  {
+    "id": 110,
+    "name": "M110",
+    "ngc": "NGC 205",
+    "raDeg": 10.1,
+    "decDeg": 41.6833,
+    "magnitude": 8.0,
+    "sizeArcmin": 22.0,
+    "type": "galaxy"
+  }
+]

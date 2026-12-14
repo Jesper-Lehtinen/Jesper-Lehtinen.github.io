@@ -1,0 +1,42 @@
+{
+  "generatedUtc": "2026-12-13T03:24:14Z",
+  "sources": {
+    "stars": "HYG Database v4.1 (astronexus/HYG-Database commit c7f7f88, hyg/CURRENT/hygdata_v41.csv, licence CC BY-SA 4.0): Hipparcos-numbered stars, magnitude cut < = 6.0 (<= 6.0), every source row with a hip id kept (the 30 brighter rows without a HIP identifier cannot carry the required hip field), sorted by hip",
+    "constellations": "d3-celestial (ofrohn/d3-celestial commit 7e720a3, data/constellations.lines.json + data/constellations.json, licence BSD-3-Clause): the 88 IAU figures at J2000.0, longitudes normalised to [0, 360), Serpens Caput and Cauda merged into Ser",
+    "messier": "d3-celestial (ofrohn/d3-celestial commit 7e720a3, data/messier.json, licence BSD-3-Clause): all 110 Messier objects at J2000.0; M40 and M73 sizes filled from published catalogues because d3-celestial leaves dim empty",
+    "locations": "Curated presets and validation limits pinned verbatim by R-DATA-06 of specs/night-sky-observatory.md",
+    "planets": "JPL/Standish approximate planetary elements 1800-2050, Table 1 (a, e, I, L, long.peri., long.node.) and Table 2b (b, c, s, f), promoted verbatim in specs/references/jpl-approximate-positions.md; earth uses the EM Bary row",
+    "moon": "Meeus, Astronomical Algorithms (2nd ed.) Tables 47.A and 47.B periodic terms and mean arguments, transcribed in github.com/soniakeys/meeus v3/moonposition/moonposition.go (commit bfbd9ac, licence MIT)",
+    "tle": "Archived NORAD 25544 GP element set (epoch field 24015.13521884) from the github.com/OndroNR/tle-archive snapshot committed 2024-01-15T04:09:00Z"
+  },
+  "files": {
+    "stars.json": {
+      "sha256": "c50e9bec1ffd53c18e724872e7ed49e14f625e5a95afcbd19a0059d42022270e",
+      "records": 5041
+    },
+    "constellations.json": {
+      "sha256": "f3ba043e62665eaf17e956c1b56f4232b2a76fe9871bcb3af84b6e639e9ecda3",
+      "records": 88
+    },
+    "messier.json": {
+      "sha256": "1a09d09a00bac41770f5f1fd8a03eb6039fc990b5a78f240f15e5e044489d6d4",
+      "records": 110
+    },
+    "locations.json": {
+      "sha256": "9813a0a93e47352ad8b5fc7eec3f415082494abbef8ceb98aeb00bda2c964d53",
+      "records": 4
+    },
+    "planets.json": {
+      "sha256": "82a31cdad7c3ddf8c61fbea6fb7c2b52a6b5167d5f0f7a83d6e82724bc63f7b6",
+      "records": 8
+    },
+    "moon.json": {
+      "sha256": "22ffac93ae0a31e7e418a17597d6e4793171c12a71e99e45fdf130d11aaaada5",
+      "records": 120
+    },
+    "tle.json": {
+      "sha256": "cc955160fc99172b703a7f53290aad1cb1cc7d3dc72ac026988fc9d9f362fec7",
+      "records": 1
+    }
+  }
+}

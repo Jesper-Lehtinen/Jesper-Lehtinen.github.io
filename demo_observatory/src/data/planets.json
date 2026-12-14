@@ -1,0 +1,229 @@
+{
+  "epoch": "J2000.0",
+  "bodies": {
+    "mercury": {
+      "aAu": {
+        "value": 0.38709927,
+        "ratePerCentury": 0.00000037
+      },
+      "e": {
+        "value": 0.20563593,
+        "ratePerCentury": 0.00001906
+      },
+      "iDeg": {
+        "value": 7.00497902,
+        "ratePerCentury": -0.00594749
+      },
+      "LDeg": {
+        "value": 252.2503235,
+        "ratePerCentury": 149472.67411175
+      },
+      "longPeriDeg": {
+        "value": 77.45779628,
+        "ratePerCentury": 0.16047689
+      },
+      "longNodeDeg": {
+        "value": 48.33076593,
+        "ratePerCentury": -0.12534081
+      }
+    },
+    "venus": {
+      "aAu": {
+        "value": 0.72333566,
+        "ratePerCentury": 0.0000039
+      },
+      "e": {
+        "value": 0.00677672,
+        "ratePerCentury": -0.00004107
+      },
+      "iDeg": {
+        "value": 3.39467605,
+        "ratePerCentury": -0.0007889
+      },
+      "LDeg": {
+        "value": 181.9790995,
+        "ratePerCentury": 58517.81538729
+      },
+      "longPeriDeg": {
+        "value": 131.60246718,
+        "ratePerCentury": 0.00268329
+      },
+      "longNodeDeg": {
+        "value": 76.67984255,
+        "ratePerCentury": -0.27769418
+      }
+    },
+    "earth": {
+      "aAu": {
+        "value": 1.00000261,
+        "ratePerCentury": 0.00000562
+      },
+      "e": {
+        "value": 0.01671123,
+        "ratePerCentury": -0.00004392
+      },
+      "iDeg": {
+        "value": -0.00001531,
+        "ratePerCentury": -0.01294668
+      },
+      "LDeg": {
+        "value": 100.46457166,
+        "ratePerCentury": 35999.37244981
+      },
+      "longPeriDeg": {
+        "value": 102.93768193,
+        "ratePerCentury": 0.32327364
+      },
+      "longNodeDeg": {
+        "value": 0.0,
+        "ratePerCentury": 0.0
+      }
+    },
+    "mars": {
+      "aAu": {
+        "value": 1.52371034,
+        "ratePerCentury": 0.00001847
+      },
+      "e": {
+        "value": 0.0933941,
+        "ratePerCentury": 0.00007882
+      },
+      "iDeg": {
+        "value": 1.84969142,
+        "ratePerCentury": -0.00813131
+      },
+      "LDeg": {
+        "value": -4.55343205,
+        "ratePerCentury": 19140.30268499
+      },
+      "longPeriDeg": {
+        "value": -23.94362959,
+        "ratePerCentury": 0.44441088
+      },
+      "longNodeDeg": {
+        "value": 49.55953891,
+        "ratePerCentury": -0.29257343
+      }
+    },
+    "jupiter": {
+      "aAu": {
+        "value": 5.202887,
+        "ratePerCentury": -0.00011607
+      },
+      "e": {
+        "value": 0.04838624,
+        "ratePerCentury": -0.00013253
+      },
+      "iDeg": {
+        "value": 1.30439695,
+        "ratePerCentury": -0.00183714
+      },
+      "LDeg": {
+        "value": 34.39644051,
+        "ratePerCentury": 3034.74612775
+      },
+      "longPeriDeg": {
+        "value": 14.72847983,
+        "ratePerCentury": 0.21252668
+      },
+      "longNodeDeg": {
+        "value": 100.47390909,
+        "ratePerCentury": 0.20469106
+      },
+      "bDeg": -0.00012452,
+      "cDeg": 0.0606406,
+      "sDeg": -0.35635438,
+      "fDeg": 38.35125
+    },
+    "saturn": {
+      "aAu": {
+        "value": 9.53667594,
+        "ratePerCentury": -0.0012506
+      },
+      "e": {
+        "value": 0.05386179,
+        "ratePerCentury": -0.00050991
+      },
+      "iDeg": {
+        "value": 2.48599187,
+        "ratePerCentury": 0.00193609
+      },
+      "LDeg": {
+        "value": 49.95424423,
+        "ratePerCentury": 1222.49362201
+      },
+      "longPeriDeg": {
+        "value": 92.59887831,
+        "ratePerCentury": -0.41897216
+      },
+      "longNodeDeg": {
+        "value": 113.66242448,
+        "ratePerCentury": -0.28867794
+      },
+      "bDeg": 0.00025899,
+      "cDeg": -0.13434469,
+      "sDeg": 0.87320147,
+      "fDeg": 38.35125
+    },
+    "uranus": {
+      "aAu": {
+        "value": 19.18916464,
+        "ratePerCentury": -0.00196176
+      },
+      "e": {
+        "value": 0.04725744,
+        "ratePerCentury": -0.00004397
+      },
+      "iDeg": {
+        "value": 0.77263783,
+        "ratePerCentury": -0.00242939
+      },
+      "LDeg": {
+        "value": 313.23810451,
+        "ratePerCentury": 428.48202785
+      },
+      "longPeriDeg": {
+        "value": 170.9542763,
+        "ratePerCentury": 0.40805281
+      },
+      "longNodeDeg": {
+        "value": 74.01692503,
+        "ratePerCentury": 0.04240589
+      },
+      "bDeg": 0.00058331,
+      "cDeg": -0.97731848,
+      "sDeg": 0.17689245,
+      "fDeg": 7.67025
+    },
+    "neptune": {
+      "aAu": {
+        "value": 30.06992276,
+        "ratePerCentury": 0.00026291
+      },
+      "e": {
+        "value": 0.00859048,
+        "ratePerCentury": 0.00005105
+      },
+      "iDeg": {
+        "value": 1.77004347,
+        "ratePerCentury": 0.00035372
+      },
+      "LDeg": {
+        "value": -55.12002969,
+        "ratePerCentury": 218.45945325
+      },
+      "longPeriDeg": {
+        "value": 44.96476227,
+        "ratePerCentury": -0.32241464
+      },
+      "longNodeDeg": {
+        "value": 131.78422574,
+        "ratePerCentury": -0.00508664
+      },
+      "bDeg": -0.00041348,
+      "cDeg": 0.68346318,
+      "sDeg": -0.10162547,
+      "fDeg": 7.67025
+    }
+  }
+}

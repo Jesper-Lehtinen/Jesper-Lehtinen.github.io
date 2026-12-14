@@ -1,0 +1,11 @@
+{
+  "name": "ISS (ZARYA)",
+  "noradId": 25544,
+  "line1": "1 25544U 98067A   24015.13521884  .00017764  00000+0  32513-3 0  9995",
+  "line2": "2 25544  51.6428 358.6659 0004918  92.9079 344.3189 15.49408344434665",
+  "epochUtc": "2024-01-15T03:14:43Z",
+  "capturedUtc": "2024-01-15T04:09:00Z",
+  "maxAgeDays": 14,
+  "staleAfterDays": 7,
+  "source": "Archived NORAD 25544 GP element set (epoch field 24015.13521884) from the github.com/OndroNR/tle-archive snapshot committed 2024-01-15T04:09:00Z"
+}

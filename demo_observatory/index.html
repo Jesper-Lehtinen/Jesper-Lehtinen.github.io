@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'self'">
+    <title>Night Sky Observatory — observing planner</title>
+    <meta name="description" content="Three synchronised views of one night: a sky dome, an orrery and an observing planner. All astronomy is computed locally from the bundled catalogues.">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAhUlEQVR42r2TQQrAIAwEFcSDiIiXFL/g7/q//qp3G2ELRaQUoj0MSNhdEo3Kxa1KUEsCzmPXjGEsaGf9KQBixwQmgoCaeQ2A2TOJISYDQs33Iapr20HYTIWpoKCWoNGjAINWqTM/QwgaMwqwmDcPzDcZGrskQDyC7BLFzzhlkaas8u+/8QI1bsAo1jQSdgAAAABJRU5ErkJggg==">
+    <link rel="stylesheet" href="styles/app.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="masthead">
+        <div class="masthead__identity">
+          <span class="masthead__glyph" aria-hidden="true"></span>
+          <div>
+            <h1 class="masthead__title">Night Sky Observatory</h1>
+            <p class="masthead__context" id="masthead-context">Helsinki · 19:30 local · Bortle 4</p>
+          </div>
+        </div>
+        <nav class="views" role="tablist" aria-label="Observatory views">
+          <button type="button" class="views__tab" data-view="dome" id="tab-dome" role="tab" aria-selected="true" aria-controls="view-dome">Sky dome</button>
+          <button type="button" class="views__tab" data-view="orrery" id="tab-orrery" role="tab" aria-selected="false" aria-controls="view-orrery">Orrery</button>
+          <button type="button" class="views__tab" data-view="planner" id="tab-planner" role="tab" aria-selected="false" aria-controls="view-planner">Planner</button>
+        </nav>
+      </header>
+
+      <section class="console" id="console-bar" aria-label="Place, time and sky conditions">
+        <div class="field">
+          <label class="field__label" for="location-preset">Place</label>
+          <select class="field__control" id="location-preset"></select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="lat-input">Latitude °N</label>
+          <input class="field__control" id="lat-input" type="number" step="0.0001" min="-90" max="90" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__label" for="lon-input">Longitude °E</label>
+          <input class="field__control" id="lon-input" type="number" step="0.0001" min="-180" max="180" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__label" for="height-input">Height m</label>
+          <input class="field__control" id="height-input" type="number" step="10" min="-500" max="9000" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="field field--tz">
+          <label class="field__label" for="tz-input">Time zone</label>
+          <input class="field__control" id="tz-input" type="text" list="tz-presets" spellcheck="false" autocomplete="off">
+          <datalist id="tz-presets">
+            <option value="Europe/Helsinki"></option>
+            <option value="Asia/Tokyo"></option>
+            <option value="America/New_York"></option>
+            <option value="Australia/Sydney"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label class="field__label" for="date-input">Night of</label>
+          <input class="field__control" id="date-input" type="date" min="1900-01-01" max="2100-12-31">
+        </div>
+        <div class="field field--wide">
+          <label class="field__label" for="time-slider">Local time <output class="field__value" id="time-readout" for="time-slider">19:30</output></label>
+          <input class="field__control field__control--range" id="time-slider" type="range" min="0" max="1439" step="1">
+        </div>
+        <div class="field field--wide">
+          <label class="field__label" for="bortle-slider">Light pollution <output class="field__value" id="bortle-readout" for="bortle-slider">Bortle 4 · LM 6.0</output></label>
+          <input class="field__control field__control--range" id="bortle-slider" type="range" min="1" max="9" step="1">
+        </div>
+        <div class="field field--check">
+          <label class="field__label" for="overlay-toggle">Overlay</label>
+          <label class="toggle"><input id="overlay-toggle" type="checkbox" checked> <span>Constellations</span></label>
+        </div>
+      </section>
+
+      <p class="status" id="status-line" role="status" aria-live="polite">One clock drives all three views. Scrub the night to move it.</p>
+
+      <main class="stage">
+        <section class="view" id="view-dome" data-panel="dome" role="tabpanel" aria-labelledby="tab-dome">
+          <div class="canvas-frame canvas-frame--sky" id="dome-slot">
+            <canvas id="dome-canvas" width="800" height="800" aria-label="Sky dome: stars, constellations, planets and the Moon above the horizon"></canvas>
+          </div>
+          <dl class="readouts" id="dome-readouts"></dl>
+        </section>
+
+        <section class="view" id="view-orrery" data-panel="orrery" role="tabpanel" aria-labelledby="tab-orrery" hidden>
+          <div class="canvas-frame canvas-frame--sky" id="orrery-slot">
+            <span class="canvas-hint" id="orrery-hint">Click a planet to focus its sightline</span>
+          </div>
+          <div class="orrery-bar">
+            <label class="field field--inline" for="planet-select">
+              <span class="field__label">Focus planet</span>
+              <select class="field__control" id="planet-select"></select>
+            </label>
+            <dl class="readouts" id="orrery-readouts"></dl>
+          </div>
+        </section>
+
+        <section class="view view--planner" id="view-planner" data-panel="planner" role="tabpanel" aria-labelledby="tab-planner" hidden>
+          <div class="planner">
+            <div class="planner__left">
+              <section class="card card--chart">
+                <header class="card__head">
+                  <h2 class="card__title">Altitude over the night</h2>
+                  <p class="card__meta" id="chart-meta">Sun and the ten best targets, 5-minute samples</p>
+                </header>
+                <div class="canvas-frame canvas-frame--chart" id="chart-slot"></div>
+                <p class="legend" id="chart-legend"></p>
+              </section>
+              <section class="card card--iss">
+                <header class="card__head">
+                  <h2 class="card__title">ISS passes</h2>
+                  <p class="card__meta" id="iss-status">Bundled element set</p>
+                </header>
+                <p class="notice" id="iss-stale-warning" hidden></p>
+                <table class="table" id="iss-table">
+                  <thead>
+                    <tr><th scope="col">Rise</th><th scope="col">Peak</th><th scope="col">Set</th><th scope="col">Culmination</th><th scope="col">Sky</th></tr>
+                  </thead>
+                  <tbody id="iss-rows"></tbody>
+                </table>
+              </section>
+            </div>
+            <section class="card card--targets">
+              <header class="card__head">
+                <h2 class="card__title">Tonight's targets</h2>
+                <p class="card__meta" id="targets-meta">Ranked Messier objects</p>
+              </header>
+              <ol class="target-list" id="target-rows"></ol>
+              <footer class="card__foot">
+                <button class="button" id="export-ics" type="button">Export the night (.ics)</button>
+                <p class="card__note" id="export-status">Calendar file with every pass and the ranked targets.</p>
+              </footer>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="layout-probe" id="layout-probe" hidden></div>
+    <script type="module" src="src/boot.js"></script>
+  </body>
+</html>
