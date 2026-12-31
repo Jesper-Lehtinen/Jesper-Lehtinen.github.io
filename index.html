@@ -313,54 +313,52 @@
     .arch-svg { width: 100%; min-width: 720px; height: auto; display: block; }
 
 
-    /* Request flow */
-    .flow-box { padding-bottom: 18px; }
-    .flow-list { list-style: none; margin: 6px 0 0; position: relative; }
-    .flow-list::before {
-      content: "";
-      position: absolute;
-      left: 15px;
-      top: 15px;
-      bottom: 15px;
-      width: 1px;
-      background: var(--border);
-    }
-    .flow-row {
-      position: relative;
+    /* Request flow (compact 2-column grid) */
+    .flow-box { padding: 14px 16px; margin-bottom: 24px; }
+    .flow-box .arch-head { margin-bottom: 10px; }
+    .flow-list {
+      list-style: none;
+      margin: 0;
       display: grid;
-      grid-template-columns: 31px minmax(0, 1fr);
-      gap: 14px;
-      padding-bottom: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    .flow-row:last-child { padding-bottom: 0; }
-    .flow-marker {
-      position: relative;
-      z-index: 1;
-      width: 22px;
-      height: 22px;
-      margin: 2px 0 0 4px;
-      border-radius: 50%;
+    .flow-row { display: flex; }
+    .flow-card {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: var(--bg);
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .flow-row.human .flow-card { background: var(--panel); }
+    .flow-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .flow-marker {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       background: var(--bg);
       border: 1px solid var(--accent);
       color: var(--accent);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
     }
     .flow-row.human .flow-marker { background: var(--accent); color: #ffffff; }
-    .flow-card {
-      min-width: 0;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 11px 14px;
-      background: var(--bg);
-    }
-    .flow-card.you { background: var(--panel); }
     .flow-actor {
       display: inline-block;
-      margin-bottom: 5px;
       padding: 1px 5px;
       border: 1px solid var(--border);
       border-radius: 3px;
@@ -369,36 +367,49 @@
       font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
     }
-    .flow-card.you .flow-actor { color: var(--accent); border-color: #c7d6ea; }
-    .flow-card h4 { font-size: 14.5px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-    .flow-card p { font-size: 13.5px; line-height: 1.55; color: var(--muted); max-width: 660px; }
+    .flow-row.human .flow-actor,
+    .flow-sub-you .flow-actor { color: var(--accent); border-color: #c7d6ea; }
+    .flow-card h4 { font-size: 13.8px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .flow-card p { font-size: 13px; line-height: 1.45; color: var(--muted); }
     .flow-loop {
       display: inline-block;
-      margin-top: 7px;
-      padding: 2px 7px;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 1px 7px;
       border: 1px dashed var(--border);
       border-radius: 4px;
       background: var(--panel);
       color: var(--accent);
-      font-size: 11.5px;
+      font-size: 11px;
     }
     .flow-loop::before { content: "\21BA  "; }
     .flow-side {
       display: block;
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 2px;
+      font-size: 11.8px;
+      line-height: 1.4;
       color: var(--muted);
     }
     .flow-side::before { content: "\00B7  "; color: var(--accent); }
-    .flow-pair { display: flex; gap: 10px; align-items: stretch; }
-    .flow-pair .flow-card { flex: 1; }
-    .flow-join { align-self: center; color: var(--muted); font-size: 13px; }
-    .flow-foot { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+    .flow-sub-you {
+      margin-top: 6px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .flow-sub-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .flow-sub-head .flow-join { color: var(--accent); font-size: 12px; font-weight: 700; }
+    .flow-foot { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
     @media (max-width: 680px) {
-      .flow-pair { flex-direction: column; }
-      .flow-join { align-self: flex-start; margin-left: 16px; transform: rotate(90deg); }
+      .flow-list { grid-template-columns: 1fr; }
     }
 
     /* Problems and fixes */
@@ -433,17 +444,17 @@
     .spec-card p { font-size: 15px; line-height: 1.6; }
 
     /* Control-plane vs harness comparison */
+    .compare-head { margin: 28px 0 14px; }
+    .compare-head h4 { font-size: 19px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 6px; }
+    .compare-head p { font-size: 15.5px; color: var(--body); line-height: 1.6; max-width: 740px; }
     .compare-box {
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 18px 20px;
+      padding: 14px 20px;
       margin-bottom: 24px;
       background: var(--bg);
       overflow-x: auto;
     }
-    .compare-head { margin-bottom: 12px; }
-    .compare-head h4 { font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-    .compare-head p { font-size: 14px; color: var(--muted); line-height: 1.55; max-width: 760px; }
     .compare-table {
       width: 100%;
       border-collapse: collapse;
@@ -536,6 +547,46 @@
     .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-dark); color: #ffffff; border-color: var(--accent-dark); }
 
+    /* Next sub-page / project navigation */
+    .next-page-bar {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .next-page-bar[hidden] { display: none; }
+    .next-page-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      padding: 12px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+      text-align: right;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .next-page-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+    .next-page-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .next-page-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
     /* Footer */
     footer { border-top: 1px solid var(--line); padding: 32px 0 48px; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
@@ -617,6 +668,8 @@
       .banner p { font-size: 15px; line-height: 1.58; }
       .project-tabs { gap: 2px 16px; }
       .ptab { white-space: normal; font-size: 14px; gap: 7px; }
+      .next-page-bar { margin-top: 40px; padding-top: 20px; }
+      .next-page-btn { width: 100%; align-items: flex-start; text-align: left; }
     }
   </style>
 </head>
@@ -649,7 +702,7 @@
     <!-- COMPACT INTRO + BUTTON-STYLE PROJECT TABS -->
     <section class="intro">
       <h1 data-i18n="intro_h1">C++ systems engineer building low-latency software and AI agent tooling</h1>
-      <p class="intro-sub" data-i18n="intro_sub">I built a commercial C++ analytics platform from scratch, was <strong>hired by FaZe Clan</strong> for exclusive access to it, and later sold access to pro teams internationally. It cut initial load by ~98% and searches 1M+ matches in under 0.2 ms. Now I build a software factory: four C++20 services where AI agents plan, code, test and review each other's work. Source is private; screenshots, architecture and a demo are below.</p>
+      <p class="intro-sub" data-i18n="intro_sub">I'm a C++ developer who likes building real software from the ground up. Starting in 2022, I wrote a commercial desktop and server analytics platform by hand, got <strong>hired by FaZe Clan</strong> for exclusive access to it, and later sold access to pro teams around the world. Today I'm building a multi-agent software factory in C++20 where AI agents plan, code, test, and review each other's work. The source code is private, so screenshots, architecture, and a live demo are below.</p>
       <div class="hero-stack" aria-label="Core stack">
         <span class="hero-stack-lbl" data-i18n="hero_stack_lbl">Core stack</span>
         <span class="stack-chip">C++20/23</span>
@@ -710,7 +763,7 @@
             <div class="banner hand">
               <span class="badge badge-hand"><span data-i18n="b_hand_full">Hand-written C++</span></span>
               <h2 data-i18n="p1_h2">Kovalysis desktop client and Linux server</h2>
-              <p data-i18n="p1_desc">Kovalysis is a private native C++ desktop tool for professional PUBG teams, backed by a custom Linux server. Teams replay matches, study opponents and zone patterns, and track tournament results. I started it by hand in October 2022 to understand the game deeper; no existing site could answer the questions I had. <strong>FaZe Clan</strong> hired me for exclusive access; after the contract ended I sold access to pro teams internationally.</p>
+              <p data-i18n="p1_desc">Kovalysis is a native C++ desktop app and custom Linux server built for professional PUBG teams. Teams use it to replay matches, study opponents and zone patterns, and track tournament stats. I started writing it by hand in October 2022 because I wanted to understand the game deeper and no existing site could answer the questions I had. <strong>FaZe Clan</strong> hired me for exclusive access to the tool. After my contract ended, I cleaned it up, secured it, and sold access to pro teams around the world.</p>
               <div class="impact-strip">
                 <span class="impact-pill" data-i18n="imp_1_1">147 MB → ~2.4 MB initial load (-98%)</span>
                 <span class="impact-pill" data-i18n="imp_1_2">&lt;0.2 ms KD-tree search (1M+ matches)</span>
@@ -722,97 +775,77 @@
               <div class="arch-head">
                 <span class="arch-title" data-i18n="p1_arch">System architecture</span>
               </div>
-              <svg class="arch-svg" viewBox="0 0 920 206" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kovalysis Hand-Written C++ Architecture">
-                <!-- Box 1: Desktop Client -->
-                <rect x="8" y="18" width="198" height="164" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="107" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">DESKTOP CLIENT (C++)</text>
-                <text x="107" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">OpenGL / SFML + Custom Lib</text>
-                <line x1="22" y1="70" x2="192" y2="70" stroke="#64748b" stroke-width="1"/>
-                <circle cx="24" cy="90" r="2.2" fill="#1d4e89"/><text x="33" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Interpolated 2D match replay</text>
-                <circle cx="24" cy="112" r="2.2" fill="#1d4e89"/><text x="33" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">CUDA GPU viewshed + CPU fallback</text>
-                <circle cx="24" cy="134" r="2.2" fill="#1d4e89"/><text x="33" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Heatmaps &amp; tactical planner</text>
-                <circle cx="24" cy="156" r="2.2" fill="#1d4e89"/><text x="33" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Local map/mode cache &amp; filter</text>
+              <svg class="arch-svg" viewBox="0 0 920 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kovalysis Hand-Written C++ Architecture">
+                <!-- Box 1: Desktop App -->
+                <rect x="8" y="34" width="224" height="142" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="120" y="60" fill="#0f766e" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">DESKTOP APP (C++)</text>
+                <text x="120" y="79" fill="#0f172a" font-size="13" font-weight="600" text-anchor="middle">What pro teams use</text>
+                <line x1="28" y1="92" x2="212" y2="92" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="120" y="114" fill="#334155" font-size="11.5" text-anchor="middle">2D match replay, heatmaps &amp; stats</text>
+                <text x="120" y="135" fill="#334155" font-size="11.5" text-anchor="middle">Local zone search &amp; GPU viewshed</text>
+                <text x="120" y="156" fill="#64748b" font-size="10.5" text-anchor="middle">OpenGL / SFML · CUDA · local cache</text>
 
-                <!-- Arrow 1 -->
-                <line x1="206" y1="100" x2="256" y2="100" stroke="#64748b" stroke-width="1.6"/>
-                <polygon points="256,100 248,95 248,105" fill="#64748b"/>
-                <polygon points="206,100 214,95 214,105" fill="#64748b"/>
-                <text x="231" y="86" fill="#1d4e89" font-size="9.2" font-weight="700" text-anchor="middle">Binary TCP</text>
-                <text x="231" y="118" fill="#5a6578" font-size="8.8" text-anchor="middle">Encrypted</text>
+                <!-- Arrow 1: Client <-> Server -->
+                <line x1="232" y1="105" x2="348" y2="105" stroke="#475569" stroke-width="1.8"/>
+                <polygon points="348,105 339,100 339,110" fill="#475569"/>
+                <polygon points="232,105 241,100 241,110" fill="#475569"/>
+                <rect x="242" y="74" width="96" height="22" rx="4" fill="#eef4fb" stroke="#c7d6ea" stroke-width="1"/>
+                <text x="290" y="88.5" fill="#1d4e89" font-size="10" font-weight="700" text-anchor="middle">Encrypted TCP</text>
+                <text x="290" y="123" fill="#64748b" font-size="10" text-anchor="middle">libsodium + zlib</text>
 
-                <!-- Box 2: Wire Protocol -->
-                <rect x="259" y="18" width="202" height="164" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="360" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">WIRE PROTOCOL &amp; CRYPTO</text>
-                <text x="360" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Binary telemetry + zlib</text>
-                <line x1="273" y1="70" x2="447" y2="70" stroke="#64748b" stroke-width="1"/>
-                <circle cx="275" cy="90" r="2.2" fill="#1d4e89"/><text x="284" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">X25519 key exchange (libsodium)</text>
-                <circle cx="275" cy="112" r="2.2" fill="#1d4e89"/><text x="284" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Authenticated per-message nonces</text>
-                <circle cx="275" cy="134" r="2.2" fill="#1d4e89"/><text x="284" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Packet fragmentation</text>
-                <circle cx="275" cy="156" r="2.2" fill="#1d4e89"/><text x="284" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Versioned protocol</text>
+                <!-- Box 2: Linux Server -->
+                <rect x="351" y="34" width="234" height="142" rx="10" fill="#eef4fb" stroke="#1d4e89" stroke-width="1.8"/>
+                <text x="468" y="60" fill="#1d4e89" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">LINUX SERVER (C++23)</text>
+                <text x="468" y="79" fill="#0f172a" font-size="13" font-weight="600" text-anchor="middle">Auth, data &amp; security</text>
+                <line x1="371" y1="92" x2="565" y2="92" stroke="#bfd2ea" stroke-width="1"/>
+                <text x="468" y="114" fill="#1e293b" font-size="11.5" text-anchor="middle">User login, roles &amp; license checks</text>
+                <text x="468" y="135" fill="#1e293b" font-size="11.5" text-anchor="middle">PUBG API ingestion &amp; scheduled jobs</text>
+                <text x="468" y="156" fill="#475569" font-size="10.5" text-anchor="middle">Custom packet protocol · audit logs</text>
 
-                <!-- Arrow 2 -->
-                <line x1="461" y1="100" x2="496" y2="100" stroke="#64748b" stroke-width="1.6"/>
-                <polygon points="496,100 488,95 488,105" fill="#64748b"/>
-                <polygon points="461,100 469,95 469,105" fill="#64748b"/>
+                <!-- Orthogonal branches: Server -> Storage -->
+                <path d="M 585 105 L 626 105 L 626 58 L 674 58" stroke="#475569" stroke-width="1.6" fill="none"/>
+                <polygon points="674,58 665,53 665,63" fill="#475569"/>
+                <text x="650" y="49" fill="#64748b" font-size="9.8" font-weight="600" text-anchor="middle">mmap</text>
 
-                <!-- Box 3: Server -->
-                <rect x="499" y="18" width="204" height="164" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="601" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">C++23 LINUX SERVER</text>
-                <text x="601" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Multithreaded Core</text>
-                <line x1="513" y1="70" x2="689" y2="70" stroke="#64748b" stroke-width="1"/>
-                <circle cx="515" cy="90" r="2.2" fill="#1d4e89"/><text x="524" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Fragment reassembly</text>
-                <circle cx="515" cy="112" r="2.2" fill="#1d4e89"/><text x="524" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Background match ingestion</text>
-                <circle cx="515" cy="134" r="2.2" fill="#1d4e89"/><text x="524" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Licenses &amp; role-based access</text>
-                <circle cx="515" cy="156" r="2.2" fill="#1d4e89"/><text x="524" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">-Werror &amp; ASan / UBSan builds</text>
+                <path d="M 626 105 L 626 152 L 674 152" stroke="#475569" stroke-width="1.6" fill="none"/>
+                <polygon points="674,152 665,147 665,157" fill="#475569"/>
+                <text x="650" y="143" fill="#64748b" font-size="9.8" font-weight="600" text-anchor="middle">SQL</text>
 
-                <!-- Arrows to storage -->
-                <line x1="703" y1="58" x2="736" y2="58" stroke="#64748b" stroke-width="1.4"/>
-                <polygon points="736,58 728,53 728,63" fill="#64748b"/>
-                <line x1="703" y1="140" x2="736" y2="140" stroke="#64748b" stroke-width="1.4"/>
-                <polygon points="736,140 728,135 728,145" fill="#64748b"/>
+                <!-- Storage 1: Map Cache -->
+                <rect x="677" y="18" width="235" height="80" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="794" y="43" fill="#0f172a" font-size="12.5" font-weight="700" text-anchor="middle">Map Cache Files</text>
+                <text x="794" y="63" fill="#334155" font-size="11" text-anchor="middle">Split by map &amp; data section</text>
+                <text x="794" y="81" fill="#0f766e" font-size="10.5" font-weight="600" text-anchor="middle">147 MB → ~2.4 MB initial load</text>
 
-                <!-- Storage 1 -->
-                <rect x="739" y="18" width="173" height="74" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="825" y="41" fill="#0f172a" font-size="11.6" font-weight="700" text-anchor="middle">Indexed mmap telemetry</text>
-                <line x1="753" y1="50" x2="898" y2="50" stroke="#64748b" stroke-width="1"/>
-                <circle cx="755" cy="66" r="2" fill="#1d4e89"/><text x="763" y="69.5" fill="#5a6578" font-size="9.4" text-anchor="start">147 MB OS page cache</text>
-                <circle cx="755" cy="82" r="2" fill="#1d4e89"/><text x="763" y="85.5" fill="#5a6578" font-size="9.4" text-anchor="start">Zero heap RAM bloat</text>
-
-                <!-- Storage 2 -->
-                <rect x="739" y="108" width="173" height="74" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="825" y="131" fill="#0f172a" font-size="11.6" font-weight="700" text-anchor="middle">SQLite ConnectionPool</text>
-                <line x1="753" y1="140" x2="898" y2="140" stroke="#64748b" stroke-width="1"/>
-                <circle cx="755" cy="156" r="2" fill="#1d4e89"/><text x="763" y="159.5" fill="#5a6578" font-size="9.4" text-anchor="start">WAL mode</text>
-                <circle cx="755" cy="172" r="2" fill="#1d4e89"/><text x="763" y="175.5" fill="#5a6578" font-size="9.4" text-anchor="start">Batched queries</text>
+                <!-- Storage 2: SQLite -->
+                <rect x="677" y="112" width="235" height="80" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="794" y="137" fill="#0f172a" font-size="12.5" font-weight="700" text-anchor="middle">SQLite Database</text>
+                <text x="794" y="157" fill="#334155" font-size="11" text-anchor="middle">Accounts, match stats &amp; admin logs</text>
+                <text x="794" y="175" fill="#64748b" font-size="10.5" text-anchor="middle">WAL mode · parallel connection pool</text>
               </svg>
             </div>
 
             <div class="spec-grid">
               <div class="spec-card">
-                <h4 data-i18n="s1_1_t">Hand-written desktop engine &amp; GPU viewshed</h4>
-                <p data-i18n="s1_1_p">Native OpenGL/SFML desktop app built on my own graphics library: interpolated 2D match replay, killfeed, shot vectors, KD-tree zone queries (&lt;0.2 ms over 1M+ matches/map), point-weighted heatmaps, and CUDA terrain viewshed (8160 × 8160 in ~40 ms).</p>
+                <h4 data-i18n="s1_1_t">The desktop client (built from scratch)</h4>
+                <p data-i18n="s1_1_p">Written by hand using only SFML, libsodium, and libcurl. It handles match visualization, 2D replay, heatmaps, zone and team filtering, and CUDA viewshed on my own graphics library, along with client-side caching, multithreading, and local logic.</p>
               </div>
               <div class="spec-card">
-                <h4 data-i18n="s1_2_t">Authoritative C++23 server built from scratch</h4>
-                <p data-i18n="s1_2_p">Written top to bottom by hand with no server framework or ORM (using SFML only for TCP packet I/O). Layered into ServerApp, ClientManager, MatchRepository, AccountRepository, a custom SQLite WAL ConnectionPool, and mmap telemetry storage.</p>
+                <h4 data-i18n="s1_2_t">The Linux server, networking &amp; auth</h4>
+                <p data-i18n="s1_2_p">The server is the real product, written from top to bottom in C++ with SFML used only to send TCP packets. I built the entire packet protocol, public/private/shared-key encryption and decryption, password hashing and salting, expiring nonces, and role-based permissions.</p>
               </div>
               <div class="spec-card">
-                <h4 data-i18n="s1_3_t">Automated PUBG API ingestion &amp; job scheduler</h4>
-                <p data-i18n="s1_3_p">Custom TaskPool, TaskScheduler, and JobManager that poll the PUBG API via libcurl, parse raw match and telemetry JSON (fights, sprays, zones, positions) into SQLite, and automatically refresh thread-safe mmap caches.</p>
+                <h4 data-i18n="s1_3_t">Database, API parsing &amp; scheduled jobs</h4>
+                <p data-i18n="s1_3_p">Large SQLite database layer with connection pooling, automated PUBG API fetching and JSON parsing, scheduled background tasks, and mmap caching. All telemetry, stats, user data, and admin audit logs are saved and served directly from the server.</p>
               </div>
               <div class="spec-card">
-                <h4 data-i18n="s1_4_t">Custom crypto, auth, RBAC &amp; admin auditing</h4>
-                <p data-i18n="s1_4_p">Full hand-written libsodium X25519 encryption/decryption, packet fragmentation, brute-force protection (LoginAttemptTracker), admin/moderator/user roles, commercial license checks, server-issued expiring nonces, and user/IP audit logs.</p>
+                <h4 data-i18n="s1_4_t">Error handling, debugging &amp; production use</h4>
+                <p data-i18n="s1_4_p">An unhandled error crashes the whole server for every team, so the codebase has defensive error handling, logging, and profiling throughout. Used daily at FaZe Clan and later licensed to international pro teams, with in-app admin and moderator tools.</p>
               </div>
             </div>
 
             <div class="stack-strip">
               <span class="stack-label" data-i18n="stack_lbl">Stack:</span>C++23, OpenGL/SFML, CUDA, binary TCP, libsodium, mmap, SQLite (WAL), zlib, ASan/UBSan
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-              <button class="btn btn-primary" onclick="selectSection('kov-core','media')" data-i18n="p1_cta_media">See recordings and screenshots &rarr;</button>
-              <button class="btn" onclick="selectSection('kov-core','log')" data-i18n="p1_cta_log">Read the C++ problems and fixes →</button>
             </div>
           </div>
 
@@ -872,7 +905,7 @@
                 </div>
                 <div class="gallery-meta" id="g1-5">
                   <h4 data-i18n="g1_5_t">CUDA GPU terrain viewshed (~40 ms render)</h4>
-                  <p data-i18n="g1_5_p">Ray-marched line-of-sight from any point across an 8160 × 8160 heightmap on the GPU with CUDA; a full render pass takes ~40 ms.</p>
+                  <p data-i18n="g1_5_p">Ray-marched line-of-sight from any point across an 8160 × 8160 heightmap on the GPU with CUDA. A full render pass takes ~40 ms.</p>
                 </div>
               </div>
             </div>
@@ -888,85 +921,85 @@
             <div class="trouble-list">
               <div class="trouble-card">
                 <div class="trouble-head">
-                  <span class="trouble-title" data-i18n="c1_1_t">1. Heavy telemetry transfers &amp; 147 MB server RAM growth</span>
+                  <span class="trouble-title" data-i18n="c1_1_t">1. Heavy telemetry transfers and 147 MB server RAM growth</span>
                   <span class="trouble-area">Networking · Memory</span>
                 </div>
                 <div class="trouble-body">
                   <div class="trouble-col problem">
                     <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
-                    <p data-i18n="c1_1_p">Kovalysis started as a local app, so networking was not a concern. Moving it to a server meant holding a 147 MB gzip cache in RAM and sending it up front. That worked for EU teammates, but stalled on high-ping, lossy links and choked TCP on large packets.</p>
+                    <p data-i18n="c1_1_p">Kovalysis started as a local app, so network speed did not matter at first. When I moved it to a server, version 1 kept a 147 MB compressed cache in RAM and sent the entire file to every user on startup. That worked fine for EU teammates on fast connections, but stalled for international teams on high-ping, lossy networks.</p>
                   </div>
                   <div class="trouble-col solution">
                     <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
-                    <p data-i18n="c1_1_s">I moved telemetry out of heap RAM into mmap page-cached files, added TCP packet fragmentation and reassembly, and split the cache into per-map indexed binary sections streamed on demand, cutting initial loads from 147 MB to ~2.4 MB (-98%).</p>
+                    <p data-i18n="c1_1_s">I moved the cache out of heap memory into memory-mapped (mmap) files on disk, split large TCP packets into fragments that reassemble on the client, and divided the data into per-map binary sections. The server now sends only the sections the user asks for, dropping initial load from 147 MB to ~2.4 MB (-98%).</p>
                   </div>
                 </div>
               </div>
 
               <div class="trouble-card">
                 <div class="trouble-head">
-                  <span class="trouble-title" data-i18n="c1_2_t">2. Monolithic 3,400-line SQLite layer, query stalls &amp; hung shutdowns</span>
-                  <span class="trouble-area">Architecture · SQLite</span>
-                </div>
-                <div class="trouble-body">
-                  <div class="trouble-col problem">
-                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
-                    <p data-i18n="c1_2_p">Early database logic grew into a 3,400-line Database.cpp behind global sqlite3 handles and a single mutex. Heavy multi-match queries blocked other teams, and shutting down during an active query hung the server.</p>
-                  </div>
-                  <div class="trouble-col solution">
-                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
-                    <p data-i18n="c1_2_s">I split it into AccountRepository, MatchRepository, and a custom WAL ConnectionPool for parallel reads, batched multi-match queries through SQLite temporary tables, and wired sqlite3_interrupt() into shutdown for clean exits.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="trouble-card">
-                <div class="trouble-head">
-                  <span class="trouble-title" data-i18n="c1_3_t">3. Desktop frame drops &amp; client multithreading crashes</span>
-                  <span class="trouble-area">Rendering · Concurrency</span>
-                </div>
-                <div class="trouble-body">
-                  <div class="trouble-col problem">
-                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
-                    <p data-i18n="c1_3_p">Redrawing thousands of map and telemetry objects every frame made the desktop UI sluggish, and async server requests sharing raw pointers across threads caused crashes during live match filtering.</p>
-                  </div>
-                  <div class="trouble-col solution">
-                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
-                    <p data-i18n="c1_3_s">I switched to offscreen render-to-texture caching (redrawing only when data changes) with move semantics, replaced raw pointers with smart pointers, and added a thread-safe packet queue.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="trouble-card">
-                <div class="trouble-head">
-                  <span class="trouble-title" data-i18n="c1_4_t">4. Terrain line-of-sight was too slow on the CPU</span>
-                  <span class="trouble-area">GPU · CUDA</span>
-                </div>
-                <div class="trouble-body">
-                  <div class="trouble-col problem">
-                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
-                    <p data-i18n="c1_4_p">Teams wanted exact terrain visibility (viewshed) from any point during tournament prep, but ray-marching the 8160 × 8160 heightmap on the CPU was too slow to use interactively.</p>
-                  </div>
-                  <div class="trouble-col solution">
-                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
-                    <p data-i18n="c1_4_s">I wrote CUDA ray-marching kernels using the read-only texture cache (__ldg()), precomputed inverse-distance lookup tables, and shared-memory tiling (~40 ms per render pass), with an automatic CPU fallback.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="trouble-card">
-                <div class="trouble-head">
-                  <span class="trouble-title" data-i18n="c1_5_t">5. Securing traffic &amp; moving ingestion trust to the server</span>
+                  <span class="trouble-title" data-i18n="c1_2_t">2. Securing traffic and moving match ingestion to the server</span>
                   <span class="trouble-area">Security · Build Hygiene</span>
                 </div>
                 <div class="trouble-body">
                   <div class="trouble-col problem">
                     <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
-                    <p data-i18n="c1_5_p">Before selling Kovalysis commercially, raw TCP traffic needed encryption, and match ingestion trusted the client to decide when to add games.</p>
+                    <p data-i18n="c1_2_p">Before selling Kovalysis commercially, raw TCP traffic was unencrypted and the desktop client was trusted to decide when to add new matches to the database.</p>
                   </div>
                   <div class="trouble-col solution">
                     <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
-                    <p data-i18n="c1_5_s">I added libsodium X25519 key exchange and authenticated encryption, moved ingestion authority to the server with expiring nonces, enforced role/license checks, and enabled strict -Werror across shared client/server code.</p>
+                    <p data-i18n="c1_2_s">I built full libsodium encryption and decryption using public, private, and shared keys, along with password hashing and salting, brute-force protection, and role/license checks. I also made the server authoritative over match ingestion using expiring nonces, and turned on strict -Werror builds across shared code.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_3_t">3. Desktop frame drops and client multithreading crashes</span>
+                  <span class="trouble-area">Rendering · Concurrency</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_3_p">Redrawing thousands of map markers and telemetry points every single frame made the desktop UI feel sluggish. On top of that, async server requests shared raw pointers across threads, which caused random crashes during live match filtering.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_3_s">I switched to drawing map layers onto an offscreen texture that only updates when data changes, used move semantics to cut unnecessary copies, replaced raw pointers with smart pointers, and routed incoming packets through a thread-safe queue.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_4_t">4. A 3,400-line SQLite file, blocked queries, and hung shutdowns</span>
+                  <span class="trouble-area">Architecture · SQLite</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_4_p">Early database code grew into a single 3,400-line Database.cpp file using global SQLite handles behind one mutex. One heavy multi-match query blocked logins and reads for every other team, and shutting down the server while a long query was running made it hang.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_4_s">I split the file into separate account and match repositories backed by a custom SQLite WAL connection pool so reads run in parallel across cores. I also batched heavy queries through temporary tables and added sqlite3_interrupt() to the shutdown path so the server exits cleanly.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="trouble-card">
+                <div class="trouble-head">
+                  <span class="trouble-title" data-i18n="c1_5_t">5. Terrain line-of-sight was too slow on the CPU</span>
+                  <span class="trouble-area">GPU · CUDA</span>
+                </div>
+                <div class="trouble-body">
+                  <div class="trouble-col problem">
+                    <span class="col-pill prob" data-i18n="lbl_prob">Problem</span>
+                    <p data-i18n="c1_5_p">During tournament prep, teams wanted to click any spot on the map and see exact terrain visibility (viewshed) around it. Checking line-of-sight across an 8160 × 8160 heightmap on the CPU was far too slow to use interactively.</p>
+                  </div>
+                  <div class="trouble-col solution">
+                    <span class="col-pill sol" data-i18n="lbl_sol">Fix</span>
+                    <p data-i18n="c1_5_s">I wrote CUDA ray-marching kernels on the GPU using the read-only texture cache, precomputed distance tables, and shared memory tiling. A full render pass now takes ~40 ms, with an automatic CPU fallback for PCs without an NVIDIA GPU.</p>
                   </div>
                 </div>
               </div>
@@ -997,59 +1030,99 @@
               <div class="arch-head">
                 <span class="arch-title" data-i18n="p2_arch">Architecture</span>
               </div>
-              <svg class="arch-svg" viewBox="0 0 920 202" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kovalysis HTTP Translator Bridge Architecture">
-                <!-- Box 1: Browser -->
-                <rect x="8" y="18" width="194" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="105" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">WEB CLIENTS (BROWSER)</text>
-                <text x="105" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Replay · Stats · VOD · E2EE</text>
-                <line x1="22" y1="70" x2="188" y2="70" stroke="#64748b" stroke-width="1"/>
-                <circle cx="24" cy="90" r="2.2" fill="#1d4e89"/><text x="33" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">HTTPS REST + WSS realtime</text>
-                <circle cx="24" cy="112" r="2.2" fill="#1d4e89"/><text x="33" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Client-side libsodium E2EE</text>
-                <circle cx="24" cy="134" r="2.2" fill="#1d4e89"/><text x="33" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Synced VOD leader playback</text>
-                <circle cx="24" cy="156" r="2.2" fill="#1d4e89"/><text x="33" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">60 fps canvas</text>
+              <svg class="arch-svg" viewBox="0 0 920 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kovalysis Web Gateway and Desktop Architecture">
+                <!-- Background group frames (drawn first so arrows render cleanly on top) -->
+                <rect x="6" y="8" width="516" height="222" rx="12" fill="#fafbff" stroke="#c7d2fe" stroke-width="1.4" stroke-dasharray="5 4"/>
+                <text x="20" y="25" fill="#4338ca" font-size="10" font-weight="700" letter-spacing="0.7" text-anchor="start">NEW WEB LAYER</text>
 
-                <!-- Arrow 1 -->
-                <line x1="202" y1="99" x2="258" y2="99" stroke="#64748b" stroke-width="1.6"/>
-                <polygon points="258,99 250,94 250,104" fill="#64748b"/>
-                <polygon points="202,99 210,94 210,104" fill="#64748b"/>
-                <text x="230" y="84" fill="#1d4e89" font-size="9.2" font-weight="700" text-anchor="middle">HTTPS / WSS</text>
-                <text x="230" y="117" fill="#5a6578" font-size="8.8" text-anchor="middle">Nginx TLS</text>
+                <rect x="614" y="8" width="300" height="310" rx="12" fill="#f6fcfb" stroke="#99d5ce" stroke-width="1.4" stroke-dasharray="5 4"/>
+                <text x="628" y="25" fill="#0f766e" font-size="10" font-weight="700" letter-spacing="0.7" text-anchor="start">EXISTING KOVALYSIS CORE (REUSED)</text>
 
-                <!-- Box 2: Translator -->
-                <rect x="261" y="18" width="218" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="370" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">C++20 HTTP/WS TRANSLATOR</text>
-                <text x="370" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Drogon Protocol Bridge</text>
-                <line x1="275" y1="70" x2="465" y2="70" stroke="#64748b" stroke-width="1"/>
-                <circle cx="277" cy="90" r="2.2" fill="#1d4e89"/><text x="286" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Pooled encrypted TCP links</text>
-                <circle cx="277" cy="112" r="2.2" fill="#1d4e89"/><text x="286" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">WebSocket keepalive</text>
-                <circle cx="277" cy="134" r="2.2" fill="#1d4e89"/><text x="286" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">Session validation cache</text>
-                <circle cx="277" cy="156" r="2.2" fill="#1d4e89"/><text x="286" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Per-IP &amp; WebSocket flood guards</text>
+                <!-- Col 1 Top: Web Browser -->
+                <rect x="20" y="36" width="204" height="96" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="122" y="57" fill="#4338ca" font-size="10.8" font-weight="700" letter-spacing="0.4" text-anchor="middle">WEB BROWSER</text>
+                <text x="122" y="75" fill="#0f172a" font-size="12.2" font-weight="600" text-anchor="middle">Zero-install client</text>
+                <line x1="36" y1="85" x2="208" y2="85" stroke="#e2e8f0" stroke-width="1"/>
+                <text x="122" y="103" fill="#334155" font-size="10.6" text-anchor="middle">2D replay, stats &amp; synced VOD</text>
+                <text x="122" y="120" fill="#64748b" font-size="10" text-anchor="middle">Playbooks encrypted in browser</text>
 
-                <!-- Arrow 2 -->
-                <line x1="479" y1="99" x2="533" y2="99" stroke="#64748b" stroke-width="1.6"/>
-                <polygon points="533,99 525,94 525,104" fill="#64748b"/>
-                <polygon points="479,99 487,94 487,104" fill="#64748b"/>
-                <text x="506" y="84" fill="#1d4e89" font-size="9.2" font-weight="700" text-anchor="middle">Binary TCP</text>
+                <!-- Vertical Arrow: Browser <-> Local Media Helper -->
+                <line x1="122" y1="132" x2="122" y2="160" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <polygon points="122,160 117,152 127,152" fill="#64748b"/>
+                <polygon points="122,132 117,140 127,140" fill="#64748b"/>
+                <text x="134" y="150" fill="#64748b" font-size="9.6" font-weight="600" text-anchor="start">Optional local clip cutting</text>
 
-                <!-- Box 3: Server -->
-                <rect x="536" y="18" width="194" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="633" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">HARDENED C++23 SERVER</text>
-                <text x="633" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Core Analytics Engine</text>
-                <line x1="550" y1="70" x2="716" y2="70" stroke="#64748b" stroke-width="1"/>
-                <circle cx="552" cy="90" r="2.2" fill="#1d4e89"/><text x="561" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Weighted anti-scraping quotas</text>
-                <circle cx="552" cy="112" r="2.2" fill="#1d4e89"/><text x="561" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">VOD &amp; playbook sessions</text>
-                <circle cx="552" cy="134" r="2.2" fill="#1d4e89"/><text x="561" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">RAII statement layer</text>
-                <circle cx="552" cy="156" r="2.2" fill="#1d4e89"/><text x="561" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Clean shutdown</text>
+                <!-- Col 1 Bottom: Local Media Helper -->
+                <rect x="20" y="162" width="204" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="122" y="184" fill="#0f172a" font-size="11.3" font-weight="700" text-anchor="middle">Local Media Helper (C++20)</text>
+                <text x="122" y="202" fill="#475569" font-size="10.1" text-anchor="middle">Cuts VOD clips on Windows &amp; Linux</text>
 
-                <!-- Box 4: Local Helper -->
-                <rect x="744" y="18" width="168" height="162" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="828" y="40" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">LOCAL MEDIA HELPER</text>
-                <text x="828" y="59" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">C++20 Companion App</text>
-                <line x1="758" y1="70" x2="898" y2="70" stroke="#64748b" stroke-width="1"/>
-                <circle cx="760" cy="90" r="2.2" fill="#1d4e89"/><text x="769" y="93.5" fill="#2c3545" font-size="10.6" text-anchor="start">Local clip cutting</text>
-                <circle cx="760" cy="112" r="2.2" fill="#1d4e89"/><text x="769" y="115.5" fill="#2c3545" font-size="10.6" text-anchor="start">Windows &amp; Linux</text>
-                <circle cx="760" cy="134" r="2.2" fill="#1d4e89"/><text x="769" y="137.5" fill="#2c3545" font-size="10.6" text-anchor="start">One-click launch</text>
-                <circle cx="760" cy="156" r="2.2" fill="#1d4e89"/><text x="769" y="159.5" fill="#2c3545" font-size="10.6" text-anchor="start">Security audit</text>
+                <!-- Arrow 1: Browser <-> Gateway -->
+                <line x1="224" y1="84" x2="305" y2="84" stroke="#475569" stroke-width="1.8"/>
+                <polygon points="305,84 296,79 296,89" fill="#475569"/>
+                <polygon points="224,84 233,79 233,89" fill="#475569"/>
+                <rect x="229" y="54" width="72" height="21" rx="4" fill="#eef4fb" stroke="#c7d6ea" stroke-width="1"/>
+                <text x="265" y="68" fill="#1d4e89" font-size="9.5" font-weight="700" text-anchor="middle">HTTPS / WSS</text>
+                <text x="265" y="101" fill="#64748b" font-size="9.5" text-anchor="middle">Nginx TLS</text>
+
+                <!-- Col 2: C++20 Gateway -->
+                <rect x="308" y="36" width="200" height="96" rx="10" fill="#eef4fb" stroke="#1d4e89" stroke-width="1.8"/>
+                <text x="408" y="57" fill="#1d4e89" font-size="10.8" font-weight="700" letter-spacing="0.4" text-anchor="middle">WEB GATEWAY (C++20)</text>
+                <text x="408" y="75" fill="#0f172a" font-size="12.2" font-weight="600" text-anchor="middle">Translator (Drogon)</text>
+                <line x1="324" y1="85" x2="492" y2="85" stroke="#bfd2ea" stroke-width="1"/>
+                <text x="408" y="103" fill="#1e293b" font-size="10.6" text-anchor="middle">Web calls → binary TCP</text>
+                <text x="408" y="120" fill="#475569" font-size="10" text-anchor="middle">Pooled links · flood guards</text>
+
+                <!-- Below New Web Layer: Existing Desktop App (C++) -->
+                <rect x="6" y="244" width="516" height="74" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="264" y="268" fill="#0f766e" font-size="10.8" font-weight="700" letter-spacing="0.5" text-anchor="middle">DESKTOP APP (C++) · ORIGINAL NATIVE CLIENT</text>
+                <text x="264" y="288" fill="#0f172a" font-size="11.8" font-weight="600" text-anchor="middle">2D replay, heatmaps, local zone search &amp; GPU viewshed</text>
+                <text x="264" y="305" fill="#64748b" font-size="10.2" text-anchor="middle">Connects straight to the same server over the same encrypted binary protocol</text>
+
+                <!-- Bridge Arrow 1: Gateway <-> Existing Core Server -->
+                <line x1="508" y1="84" x2="625" y2="84" stroke="#0f766e" stroke-width="1.9"/>
+                <polygon points="625,84 616,79 616,89" fill="#0f766e"/>
+                <polygon points="508,84 517,79 517,89" fill="#0f766e"/>
+                <rect x="526" y="54" width="84" height="21" rx="4" fill="#e6f7f5" stroke="#99d5ce" stroke-width="1"/>
+                <text x="568" y="68" fill="#0f766e" font-size="9.5" font-weight="700" text-anchor="middle">Encrypted TCP</text>
+                <text x="568" y="101" fill="#64748b" font-size="9.5" text-anchor="middle">Same protocol</text>
+
+                <!-- Bridge Arrow 2: Desktop App <-> Existing Core Server -->
+                <path d="M 522 281 L 568 281 L 568 136 L 625 136" stroke="#0f766e" stroke-width="1.8" fill="none"/>
+                <polygon points="625,136 616,131 616,141" fill="#0f766e"/>
+                <polygon points="522,281 531,276 531,286" fill="#0f766e"/>
+                <rect x="526" y="196" width="84" height="21" rx="4" fill="#e6f7f5" stroke="#99d5ce" stroke-width="1"/>
+                <text x="568" y="210" fill="#0f766e" font-size="9.5" font-weight="700" text-anchor="middle">Encrypted TCP</text>
+
+                <!-- Core Server -->
+                <rect x="628" y="36" width="272" height="130" rx="10" fill="#e6f7f5" stroke="#0f766e" stroke-width="1.8"/>
+                <text x="764" y="61" fill="#0f766e" font-size="10.8" font-weight="700" letter-spacing="0.4" text-anchor="middle">LINUX SERVER (C++23)</text>
+                <text x="764" y="81" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Core backend, shared by both</text>
+                <line x1="644" y1="93" x2="884" y2="93" stroke="#99d5ce" stroke-width="1"/>
+                <text x="764" y="114" fill="#1e293b" font-size="10.8" text-anchor="middle">Auth, match engine &amp; VOD rooms</text>
+                <text x="764" y="134" fill="#475569" font-size="10.4" text-anchor="middle">Per-user anti-scraping quotas</text>
+                <text x="764" y="152" fill="#64748b" font-size="10" text-anchor="middle">PUBG API ingestion &amp; audit logs</text>
+
+                <!-- Arrows down to Core storage -->
+                <line x1="693" y1="166" x2="693" y2="215" stroke="#475569" stroke-width="1.5"/>
+                <polygon points="693,215 688,207 698,207" fill="#475569"/>
+                <text x="702" y="195" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="start">mmap</text>
+
+                <line x1="835" y1="166" x2="835" y2="215" stroke="#475569" stroke-width="1.5"/>
+                <polygon points="835,215 830,207 840,207" fill="#475569"/>
+                <text x="844" y="195" fill="#64748b" font-size="9.5" font-weight="600" text-anchor="start">SQL</text>
+
+                <!-- Core Storage 1: Map Cache -->
+                <rect x="628" y="218" width="130" height="84" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="693" y="246" fill="#0f172a" font-size="11.2" font-weight="700" text-anchor="middle">Map Cache Files</text>
+                <text x="693" y="266" fill="#475569" font-size="10" text-anchor="middle">Per-map binary data</text>
+                <text x="693" y="284" fill="#0f766e" font-size="9.8" font-weight="600" text-anchor="middle">~2.4 MB initial load</text>
+
+                <!-- Core Storage 2: SQLite -->
+                <rect x="770" y="218" width="130" height="84" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+                <text x="835" y="246" fill="#0f172a" font-size="11.2" font-weight="700" text-anchor="middle">SQLite Database</text>
+                <text x="835" y="266" fill="#475569" font-size="10" text-anchor="middle">Accounts, stats &amp; logs</text>
+                <text x="835" y="284" fill="#64748b" font-size="9.8" text-anchor="middle">WAL connection pool</text>
               </svg>
             </div>
 
@@ -1084,7 +1157,7 @@
                 </div>
                 <div class="gallery-meta" id="g2-1">
                   <h4 data-i18n="g2_1_t">2D replay in the browser</h4>
-                  <p data-i18n="g2_1_p">A live replay of phase 3 on Erangel: team logos, shot vectors, zones, a killfeed, toggleable layers and a live scoreboard.</p>
+                  <p data-i18n="g2_1_p">A live replay of phase 3 on Erangel with team logos, shot vectors, zones, a killfeed, toggleable layers, and a live scoreboard.</p>
                 </div>
               </div>
 
@@ -1114,7 +1187,7 @@
                 </div>
                 <div class="gallery-meta" id="g2-3">
                   <h4 data-i18n="g2_3_t">Video review in sync</h4>
-                  <p data-i18n="g2_3_p">YouTube recordings are anchored to match telemetry. Coaches and players watch in sync: one person controls playback, everyone draws on a shared canvas.</p>
+                  <p data-i18n="g2_3_p">YouTube recordings are anchored to match telemetry. Coaches and players watch in sync, with one person controlling playback while everyone draws on a shared canvas.</p>
                 </div>
               </div>
 
@@ -1124,7 +1197,7 @@
                 </div>
                 <div class="gallery-meta" id="g2-4">
                   <h4 data-i18n="g2_4_t">Usage limits</h4>
-                  <p data-i18n="g2_4_p">Each user has a weighted budget per minute, hour and day. The admin view shows live usage; exceeding the budget means a silent block and a logged incident.</p>
+                  <p data-i18n="g2_4_p">Each user has a weighted budget per minute, hour, and day. The admin view shows live usage, and exceeding the budget triggers a silent block and logs the incident.</p>
                 </div>
               </div>
             </div>
@@ -1153,7 +1226,7 @@
             <div class="banner ai">
               <span class="badge badge-ai"><span data-i18n="b_ai_arch">AI-assisted</span></span>
               <h2 data-i18n="p3_run_h2">One prompt, one run, no interventions</h2>
-              <p data-i18n="p3_run_desc">I gave the factory one prompt: a static, zero-dependency night-sky observatory. It came back with 69 files and 62,775 lines. Its specification was rejected twice by the platform's own review and rewritten until it passed. Four implementation tasks followed, and their agents opened Chromium to check their own work. The suite closed at 195 passing tests. Cost: $2.31. My interventions: none, beyond answering the planner's five questions at the start.</p>
+              <p data-i18n="p3_run_desc">I gave the factory one prompt to build a static, zero-dependency night-sky observatory. It came back with 69 files and 62,775 lines. The platform's own review rejected the specification twice and had it rewritten until it passed. Four implementation tasks followed, and the agents opened Chromium to check their own work. The suite finished with 195 passing tests for $2.31 total, with zero interventions from me beyond answering the planner's five questions at the start.</p>
               <div class="impact-strip">
                 <span class="impact-pill" data-i18n="imp_3_1">69 files (+62,775 lines) from 1 prompt</span>
                 <span class="impact-pill" data-i18n="imp_3_2">$2.31 total run cost</span>
@@ -1165,7 +1238,7 @@
             <div class="prompt-box">
               <div class="prompt-label">
                 <span class="pl-title" data-i18n="p3_prompt_lbl">The prompt</span>
-                <span data-i18n="p3_prompt_meta">Model: deepseek-v4.1-flash · Policy: spec-first, blocking review, auto-merge · Environment: browser</span>
+                <span data-i18n="p3_prompt_meta">Model: deepseek-v4.1-flash-1017 · Policy: spec-first, blocking review, auto-merge · Environment: browser</span>
               </div>
               <div class="prompt-quote">Build a static, zero-dependency night sky observatory and observing planner for any date, time, and city (including Helsinki, Tokyo, New York, and Sydney) that works cleanly on mobile, inside an ~820px embedded portfolio frame, and in fullscreen. Include three synchronized views driven by one time scrubber: an interactive sky dome (stars, constellations, planets, Moon phase, and a light-pollution slider), a linked solar system orrery showing live Earth-to-planet sightlines, and an observation planner that predicts ISS passes, ranks tonight's best deep-sky targets with an altitude chart, and exports the schedule. Compute all astronomy and orbital math locally, verified with automated benchmark tests.</div>
             </div>
@@ -1182,7 +1255,7 @@
                 </div>
                 <div class="gallery-meta" id="g3-1">
                   <h4><span data-i18n="g3_1_t">1. The planner interviews the client first</span></h4>
-                  <p data-i18n="g3_1_p">Before planning, the planner asked five questions; my answers became the spec's constraints.</p>
+                  <p data-i18n="g3_1_p">Before planning, the planner asked five questions, and my answers became the constraints for the specification.</p>
                 </div>
               </div>
               <div class="gallery-card">
@@ -1191,7 +1264,7 @@
                 </div>
                 <div class="gallery-meta" id="g3-2">
                   <h4><span data-i18n="g3_2_t">2. The review rejects the specification twice</span></h4>
-                  <p data-i18n="g3_2_p">Both the first specification and its revision were refused by the independent review: 10 blocking findings, then 4, each a real contradiction in the document. The policy declined both merges; the planner wrote a corrective task each time, and the third revision passed clean.</p>
+                  <p data-i18n="g3_2_p">Both the first specification and its revision were refused by the independent review, first with 10 blocking findings and then with 4, each a real contradiction in the document. The policy declined both merges, the planner created a corrective task each time, and the third revision passed cleanly.</p>
                 </div>
               </div>
               <div class="gallery-card">
@@ -1200,7 +1273,7 @@
                 </div>
                 <div class="gallery-meta" id="g3-3">
                   <h4><span data-i18n="g3_3_t">3. One plan, four code tasks</span></h4>
-                  <p data-i18n="g3_3_p">After the spec merged, the planner wrote the implementation plan itself: four tasks in a chain, from the data layer through computation and presentation to the final integration. The task list keeps every rejection and merge on one graph.</p>
+                  <p data-i18n="g3_3_p">After the spec merged, the planner broke the build into four ordered tasks, from the data layer through computation and UI to final integration. The task list keeps every rejection and merge on one graph.</p>
                 </div>
               </div>
               <div class="gallery-card">
@@ -1209,7 +1282,7 @@
                 </div>
                 <div class="gallery-meta" id="g3-4">
                   <h4><span data-i18n="g3_4_t">4. The frontend agent checks its own work in Chromium</span></h4>
-                  <p data-i18n="g3_4_p">The presentation agent ran its own browser 24 times: it served the app locally, captured screenshots at every state, and when a check failed it read the error, corrected the check and re-ran it.</p>
+                  <p data-i18n="g3_4_p">The frontend agent ran Chromium 24 times, serving the app locally and taking screenshots at every state. Whenever a check failed, it read the error, fixed the issue, and ran the check again.</p>
                 </div>
               </div>
               <div class="gallery-card">
@@ -1218,7 +1291,7 @@
                 </div>
                 <div class="gallery-meta" id="g3-6">
                   <h4><span data-i18n="g3_6_t">5. 21 failed tests, 125 passing, three real bugs</span></h4>
-                  <p data-i18n="g3_6_p">The computation layer's first full test run failed 21 of its own tests; the agent fixed them in two more passes and closed at 125 passing. Cross-checking against independent implementations found three genuine bugs.</p>
+                  <p data-i18n="g3_6_p">The computation layer's first full test run failed 21 of its own tests. The agent fixed them in two more passes and finished at 125 passing. Cross-checking against independent implementations also caught three real bugs.</p>
                 </div>
               </div>
               <div class="gallery-card">
@@ -1227,7 +1300,7 @@
                 </div>
                 <div class="gallery-meta" id="g3-7">
                   <h4><span data-i18n="g3_7_t">6. What the run taught the workspace</span></h4>
-                  <p data-i18n="g3_7_p">41 memories, 18 approved. The run wrote its own lessons from the failures above; task-scoped lessons reach that task's agents, and approved workspace lessons reach every later task.</p>
+                  <p data-i18n="g3_7_p">41 memories recorded, 18 approved. The run extracted lessons from its own failures. Task-scoped notes go to that task's agents, and approved workspace lessons carry over to every later task.</p>
                 </div>
               </div>
               <div class="gallery-card">
@@ -1245,13 +1318,9 @@
                 </div>
                 <div class="gallery-meta" id="g3-9">
                   <h4><span data-i18n="g3_9_t">8. The closing question, left for the human</span></h4>
-                  <p data-i18n="g3_9_p">When every task had merged, the planner posted its completion summary and one question: is it ready to mark as done? It is still waiting. The run had zero interventions, and this last decision is mine.</p>
+                  <p data-i18n="g3_9_p">Once every task had merged, the planner posted its completion summary and asked if the work is ready to mark as done. It is still waiting. The run needed zero interventions, and this final decision is left to me.</p>
                 </div>
               </div>
-            </div>
-
-            <div style="margin-top:4px;">
-              <button class="btn btn-primary" onclick="selectSection('multiagent','demo')" data-i18n="p3_cta_demo">Try the finished Night Sky Observatory →</button>
             </div>
           </div>
 
@@ -1269,8 +1338,8 @@
             </div>
           </div>
 
-          <!-- 3C: WHAT IT IS AND HOW IT WORKS -->
-          <div class="sub-section active" id="sec-multiagent-arch">
+          <!-- 3C: OVERVIEW -->
+          <div class="sub-section active" id="sec-multiagent-overview">
             <div class="banner ai">
               <span class="badge badge-ai"><span data-i18n="b_ai_arch">AI-assisted</span></span>
               <h2 data-i18n="p3_h2">A C++20 control plane for concurrent AI agents</h2>
@@ -1284,83 +1353,11 @@
               <p data-i18n="p3_arch_outro">A team of people and a team of agents can work in one workspace at once because the isolation and the limits are enforced by the system, not requested in a prompt.</p>
             </div>
 
-            <div class="sec-head">
-              <h3 data-i18n="p3_flow_h">What happens after you press send</h3>
-              <span data-i18n="p3_flow_sub">Six steps from one prompt to the planner's closing summary. The middle three need nothing from you.</span>
+            <div class="compare-head">
+              <h4 data-i18n="cmp_h4">Why build this instead of using a local CLI agent?</h4>
+              <p data-i18n="cmp_sub">Local CLI tools like Claude Code work well when I'm sitting there watching a single session, but telling an agent in a prompt to "use a worktree and don't touch main" doesn't actually guarantee anything. I wanted to automate the parts of working with agents that mattered most to me. That meant an environment that enforces isolation and limits on its own, and a workflow that consistently produces good code (always reviewing and testing before merging) without me having to babysit the agent the whole time.</p>
             </div>
-            <div class="arch-box flow-box">
-              <div class="arch-head">
-                <span class="arch-title" data-i18n="p3_flow">Request flow</span>
-              </div>
-              <ol class="flow-list">
-                <li class="flow-row human">
-                  <div class="flow-marker">1</div>
-                  <div class="flow-card">
-                    <span class="flow-actor" data-i18n="flow_you">You</span>
-                    <h4 data-i18n="flow_1_t">Type the prompt</h4>
-                    <p data-i18n="flow_1_p">One plain-English request: the goal, who it is for, and any constraint you already know.</p>
-                  </div>
-                </li>
-                <li class="flow-row human">
-                  <div class="flow-marker">2</div>
-                  <div class="flow-card">
-                    <span class="flow-actor" data-i18n="flow_you">You</span>
-                    <h4 data-i18n="flow_2_t">Answer the planner's questions</h4>
-                    <p data-i18n="flow_2_p">The planner asks only what it cannot infer: five questions in the run below. Your answers become the constraints for the specification.</p>
-                  </div>
-                </li>
-                <li class="flow-row">
-                  <div class="flow-marker">3</div>
-                  <div class="flow-card">
-                    <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
-                    <h4 data-i18n="flow_3_t">The specification is written, then reviewed</h4>
-                    <p data-i18n="flow_3_p">A separate reviewer checks the spec against your request. Blocking findings send it back; the planner revises until the review is clean, then the spec merges.</p>
-                    <span class="flow-loop" data-i18n="flow_3_loop">Rejected → revised → reviewed again</span>
-                  </div>
-                </li>
-                <li class="flow-row">
-                  <div class="flow-marker">4</div>
-                  <div class="flow-card">
-                    <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
-                    <h4 data-i18n="flow_4_t">The plan becomes a task graph</h4>
-                    <p data-i18n="flow_4_p">The planner splits the spec into ordered tasks with dependencies. Each task carries its scope, the checks it must pass, and the review it gets.</p>
-                  </div>
-                </li>
-                <li class="flow-row">
-                  <div class="flow-marker">5</div>
-                  <div class="flow-card">
-                    <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
-                    <h4 data-i18n="flow_5_t">Agents build, verify and merge</h4>
-                    <p data-i18n="flow_5_p">Each task runs in its own Git worktree inside a Docker sandbox, with tests and browser checks. Reviews run in parallel; passing work merges one task at a time, and a failed check goes back to the same agent.</p>
-                    <span class="flow-loop" data-i18n="flow_5_loop">Failed check → fixed in the same task</span>
-                    <span class="flow-side" data-i18n="flow_5_note">Every merge records cost and writes lessons into project memory; later tasks read them.</span>
-                  </div>
-                </li>
-                <li class="flow-row">
-                  <div class="flow-marker">6</div>
-                  <div class="flow-pair">
-                    <div class="flow-card">
-                      <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
-                      <h4 data-i18n="flow_6_t">The completion summary</h4>
-                      <p data-i18n="flow_6_p">What merged, what it cost, what the run learned, and one question: is it ready to be marked done?</p>
-                    </div>
-                    <span class="flow-join" aria-hidden="true">→</span>
-                    <div class="flow-card you">
-                      <span class="flow-actor" data-i18n="flow_you">You</span>
-                      <h4 data-i18n="flow_7_t">You decide</h4>
-                      <p data-i18n="flow_7_p">The run stays open until you answer. This is the only other input it needs from you.</p>
-                    </div>
-                  </div>
-                </li>
-              </ol>
-              <p class="flow-foot" data-i18n="flow_foot">In the example run below, that middle stretch took zero human interventions.</p>
-            </div>
-
             <div class="compare-box">
-              <div class="compare-head">
-                <h4 data-i18n="cmp_h4">Why a control plane instead of a local agent harness</h4>
-                <p data-i18n="cmp_sub">Prompting a local CLI agent to "use a worktree and don't touch main" works for one developer babysitting a session. Making concurrent humans and agents reliable requires enforced system guarantees, not polite instructions.</p>
-              </div>
               <table class="compare-table">
                 <thead>
                   <tr>
@@ -1372,28 +1369,31 @@
                 <tbody>
                   <tr>
                     <td class="col-topic" data-i18n="cmp_r1_k">Isolation &amp; merges</td>
-                    <td class="col-harness" data-label="Local harness" data-i18n="cmp_r1_h">1 human and 1 agent mutating a shared checkout, relying on prompt rules not to collide.</td>
-                    <td class="col-plat" data-i18n="cmp_r1_p"><strong>Enforced isolation:</strong> humans work on a versioned workspace; agents work in their own Git worktrees in Docker sandboxes. Changes arrive as proposals and merge through a serialized queue.</td>
+                    <td class="col-harness" data-label="Local harness" data-i18n="cmp_r1_h">A human and agents mutating a shared checkout, relying on prompt rules not to collide.</td>
+                    <td class="col-plat" data-i18n="cmp_r1_p">Humans work on a versioned workspace while agents work in isolated Git worktrees inside Docker sandboxes. Changes arrive as proposals and merge through a serialized queue.</td>
                   </tr>
                   <tr>
                     <td class="col-topic" data-i18n="cmp_r2_k">Failure &amp; liveness</td>
-                    <td class="col-harness" data-label="Local harness" data-i18n="cmp_r2_h">Orchestration lives inside one LLM loop; crashes leave stray branches or trigger unsafe blind retries.</td>
-                    <td class="col-plat" data-i18n="cmp_r2_p"><strong>Deterministic supervision:</strong> the LLM planner is separate from the C++ task engine and liveness checks; an unverified run stays <code>unknown</code> instead of retrying blindly.</td>
+                    <td class="col-harness" data-label="Local harness" data-i18n="cmp_r2_h">Everything runs inside one LLM loop. Crashes leave stray branches or trigger unsafe blind retries.</td>
+                    <td class="col-plat" data-i18n="cmp_r2_p">The C++ backend tracks task state and container health separately from the AI. If an agent hangs or crashes, the system pauses and flags the run instead of blindly retrying or leaving messy branches behind.</td>
                   </tr>
                   <tr>
                     <td class="col-topic" data-i18n="cmp_r3_k">Governance &amp; budgets</td>
                     <td class="col-harness" data-label="Local harness" data-i18n="cmp_r3_h">Runs on the user's local shell and personal API key with soft client-side limits.</td>
-                    <td class="col-plat" data-i18n="cmp_r3_p"><strong>Server-side enforcement:</strong> multi-principal auth, hard pre-call cost/token/run budgets, sandbox egress allowlists, and full action/cost audit trails in PostgreSQL.</td>
+                    <td class="col-plat" data-i18n="cmp_r3_p">Server-side auth, hard pre-call cost and token budgets, sandbox network allowlists, and full action and cost audit logs in PostgreSQL.</td>
                   </tr>
                   <tr>
                     <td class="col-topic" data-i18n="cmp_r4_k">Shared context</td>
                     <td class="col-harness" data-label="Local harness" data-i18n="cmp_r4_h">Each session re-discovers the repository from scratch with local grep or RAG.</td>
-                    <td class="col-plat" data-i18n="cmp_r4_p"><strong>Shared structural memory:</strong> a continuously updated Tree-sitter symbol graph served over MCP, plus persistent project memory shared across all agents and humans.</td>
+                    <td class="col-plat" data-i18n="cmp_r4_p">A continuously updated Tree-sitter symbol graph served over MCP, plus persistent project memory shared across all agents and humans.</td>
                   </tr>
                 </tbody>
               </table>
             </div>
+          </div>
 
+          <!-- 3D: ARCHITECTURE -->
+          <div class="sub-section" id="sec-multiagent-arch">
             <div class="sec-head">
               <h3 data-i18n="p3_arch_h2">How the four services work together</h3>
             </div>
@@ -1401,111 +1401,200 @@
               <div class="arch-head">
                 <span class="arch-title" data-i18n="p3_arch">Architecture</span>
               </div>
-              <svg class="arch-svg" viewBox="0 0 920 264" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Software factory four-service architecture">
-                <!-- Top Row -->
-                <!-- Workspace UI -->
-                <rect x="8" y="14" width="186" height="96" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="101" y="34" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">WORKSPACE UI</text>
-                <line x1="22" y1="43" x2="180" y2="43" stroke="#64748b" stroke-width="1"/>
-                <circle cx="24" cy="60" r="2.1" fill="#1d4e89"/><text x="33" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Planner, DAG &amp; Usage views</text>
-                <circle cx="24" cy="79" r="2.1" fill="#1d4e89"/><text x="33" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Live event stream &amp; diffs</text>
-                <circle cx="24" cy="98" r="2.1" fill="#1d4e89"/><text x="33" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Multi-human + AI presence</text>
+              <svg class="arch-svg" viewBox="0 0 920 286" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Software factory four-service architecture">
+                <!-- TOP ROW: User -> API Server -> Shared State -->
+                <!-- Web UI -->
+                <rect x="8" y="16" width="198" height="92" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="107" y="40" fill="#4338ca" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">WEB UI</text>
+                <text x="107" y="61" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Where humans work</text>
+                <text x="107" y="81" fill="#475569" font-size="11" text-anchor="middle">Prompts, live progress &amp; diffs</text>
+                <text x="107" y="97" fill="#64748b" font-size="10.2" text-anchor="middle">Cost &amp; task review</text>
 
-                <!-- Arrow UI <-> API -->
-                <line x1="194" y1="62" x2="244" y2="62" stroke="#64748b" stroke-width="1.5"/>
-                <polygon points="244,62 236,57 236,67" fill="#64748b"/>
-                <polygon points="194,62 202,57 202,67" fill="#64748b"/>
+                <!-- Arrow: UI <-> API -->
+                <line x1="206" y1="62" x2="294" y2="62" stroke="#475569" stroke-width="1.8"/>
+                <polygon points="294,62 285,57 285,67" fill="#475569"/>
+                <polygon points="206,62 215,57 215,67" fill="#475569"/>
+                <text x="250" y="52" fill="#1d4e89" font-size="10" font-weight="700" text-anchor="middle">HTTPS / Live</text>
 
-                <!-- API & Integration -->
-                <rect x="247" y="14" width="228" height="96" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="361" y="34" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">1. API &amp; INTEGRATION (C++20)</text>
-                <line x1="261" y1="43" x2="461" y2="43" stroke="#64748b" stroke-width="1"/>
-                <circle cx="263" cy="60" r="2.1" fill="#1d4e89"/><text x="272" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Auth, tasks, Git &amp; spec merge gate</text>
-                <circle cx="263" cy="79" r="2.1" fill="#1d4e89"/><text x="272" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Shared C++/TS API schemas</text>
-                <circle cx="263" cy="98" r="2.1" fill="#1d4e89"/><text x="272" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Full action &amp; cost audit trail</text>
+                <!-- 1. API Server -->
+                <rect x="297" y="16" width="246" height="92" rx="10" fill="#eef4fb" stroke="#1d4e89" stroke-width="1.8"/>
+                <text x="420" y="40" fill="#1d4e89" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">1. API SERVER (C++20)</text>
+                <text x="420" y="61" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Central control &amp; merge gate</text>
+                <text x="420" y="81" fill="#334155" font-size="11" text-anchor="middle">Auth, cost budgets &amp; audit log</text>
+                <text x="420" y="97" fill="#475569" font-size="10.2" text-anchor="middle">Merges passing code one task at a time</text>
 
-                <!-- Arrow API <-> Stores -->
-                <line x1="475" y1="62" x2="526" y2="62" stroke="#64748b" stroke-width="1.5"/>
-                <polygon points="526,62 518,57 518,67" fill="#64748b"/>
-                <polygon points="475,62 483,57 483,67" fill="#64748b"/>
+                <!-- Arrow: API <-> Shared State -->
+                <line x1="543" y1="62" x2="629" y2="62" stroke="#475569" stroke-width="1.8"/>
+                <polygon points="629,62 620,57 620,67" fill="#475569"/>
+                <polygon points="543,62 552,57 552,67" fill="#475569"/>
+                <text x="586" y="52" fill="#64748b" font-size="10" font-weight="600" text-anchor="middle">State &amp; events</text>
 
-                <!-- Postgres -->
-                <rect x="529" y="14" width="188" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="623" y="34" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">POSTGRESQL + PGVECTOR</text>
-                <line x1="543" y1="43" x2="703" y2="43" stroke="#64748b" stroke-width="1"/>
-                <circle cx="545" cy="60" r="2" fill="#1d4e89"/><text x="554" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Task graph &amp; pass logs</text>
-                <circle cx="545" cy="79" r="2" fill="#1d4e89"/><text x="554" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Learned project memory</text>
-                <circle cx="545" cy="98" r="2" fill="#1d4e89"/><text x="554" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Encrypted provider vault</text>
+                <!-- Shared State: Postgres + Redis -->
+                <rect x="632" y="16" width="280" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="772" y="40" fill="#0f172a" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">POSTGRESQL + REDIS</text>
+                <text x="772" y="61" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Shared storage &amp; event bus</text>
+                <text x="772" y="81" fill="#475569" font-size="11" text-anchor="middle">Tasks, project memory &amp; cost logs</text>
+                <text x="772" y="97" fill="#64748b" font-size="10.2" text-anchor="middle">Coordinates work across all services</text>
 
-                <!-- Redis -->
-                <rect x="731" y="14" width="181" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                <text x="821" y="34" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">REDIS 7</text>
-                <line x1="745" y1="43" x2="898" y2="43" stroke="#64748b" stroke-width="1"/>
-                <circle cx="747" cy="60" r="2" fill="#1d4e89"/><text x="756" y="63.5" fill="#2c3545" font-size="10.6" text-anchor="start">Cross-service event bus</text>
-                <circle cx="747" cy="79" r="2" fill="#1d4e89"/><text x="756" y="82.5" fill="#2c3545" font-size="10.6" text-anchor="start">Worker leases &amp; locks</text>
-                <circle cx="747" cy="98" r="2" fill="#1d4e89"/><text x="756" y="101.5" fill="#2c3545" font-size="10.6" text-anchor="start">Realtime live presence</text>
+                <!-- ORTHOGONAL EVENT BUS connecting API + Postgres/Redis down to the 3 background services -->
+                <line x1="420" y1="108" x2="420" y2="140" stroke="#475569" stroke-width="1.6"/>
+                <line x1="772" y1="108" x2="772" y2="140" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <line x1="138" y1="140" x2="772" y2="140" stroke="#475569" stroke-width="1.6"/>
+                <!-- Bus label pill -->
+                <rect x="200" y="129" width="160" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="280" y="143.5" fill="#475569" font-size="10" font-weight="600" text-anchor="middle">Tasks, events &amp; job queue</text>
 
-                <!-- Dashed lines down to daemons -->
-                <line x1="315" y1="110" x2="150" y2="152" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-                <line x1="361" y1="110" x2="460" y2="152" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-                <line x1="410" y1="110" x2="770" y2="152" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <!-- Downward arrows to 2, 3, 4 -->
+                <line x1="138" y1="140" x2="138" y2="174" stroke="#475569" stroke-width="1.6"/>
+                <polygon points="138,174 133,165 143,165" fill="#475569"/>
 
-                <!-- Bottom Row -->
-                <!-- Planner -->
-                <rect x="8" y="152" width="286" height="98" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="151" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">2. PLANNER DAEMON (C++20)</text>
-                <line x1="24" y1="181" x2="278" y2="181" stroke="#64748b" stroke-width="1"/>
-                <circle cx="26" cy="198" r="2.1" fill="#1d4e89"/><text x="35" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">Requirements interview &amp; task plans</text>
-                <circle cx="26" cy="217" r="2.1" fill="#1d4e89"/><text x="35" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Automatic task dependency ordering</text>
-                <circle cx="26" cy="236" r="2.1" fill="#1d4e89"/><text x="35" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Cost budgets &amp; prompt cache</text>
+                <line x1="450" y1="140" x2="450" y2="174" stroke="#475569" stroke-width="1.6"/>
+                <polygon points="450,174 445,165 455,165" fill="#475569"/>
 
-                <!-- Worker -->
-                <rect x="317" y="152" width="286" height="98" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="460" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">3. WORKER AGENTS (C++20)</text>
-                <line x1="333" y1="181" x2="587" y2="181" stroke="#64748b" stroke-width="1"/>
-                <circle cx="335" cy="198" r="2.1" fill="#1d4e89"/><text x="344" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">Isolated Git worktrees + Docker sandbox</text>
-                <circle cx="335" cy="217" r="2.1" fill="#1d4e89"/><text x="344" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">Network allowlist &amp; CPU/RAM limits</text>
-                <circle cx="335" cy="236" r="2.1" fill="#1d4e89"/><text x="344" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Automated tests &amp; parallel review lanes</text>
+                <line x1="782" y1="140" x2="782" y2="174" stroke="#475569" stroke-width="1.6"/>
+                <polygon points="782,174 777,165 787,165" fill="#475569"/>
 
-                <!-- Indexer -->
-                <rect x="626" y="152" width="286" height="98" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-                <text x="769" y="172" fill="#1d4e89" font-size="11" font-weight="700" text-anchor="middle">4. CODE INDEXER (C++20)</text>
-                <line x1="642" y1="181" x2="896" y2="181" stroke="#64748b" stroke-width="1"/>
-                <circle cx="644" cy="198" r="2.1" fill="#1d4e89"/><text x="653" y="201.5" fill="#2c3545" font-size="10.6" text-anchor="start">In-memory Tree-sitter symbol graph</text>
-                <circle cx="644" cy="217" r="2.1" fill="#1d4e89"/><text x="653" y="220.5" fill="#2c3545" font-size="10.6" text-anchor="start">10 JSON-RPC MCP navigation tools</text>
-                <circle cx="644" cy="236" r="2.1" fill="#1d4e89"/><text x="653" y="239.5" fill="#2c3545" font-size="10.6" text-anchor="start">Live per-task code indexing</text>
+                <!-- BOTTOM ROW: The 3 Background C++20 Services -->
+                <!-- 2. Planner -->
+                <rect x="8" y="177" width="260" height="94" rx="10" fill="#eef4fb" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="138" y="201" fill="#1d4e89" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">2. PLANNER (C++20)</text>
+                <text x="138" y="222" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Turns prompts into plans</text>
+                <text x="138" y="242" fill="#334155" font-size="11" text-anchor="middle">Asks clarifying questions first</text>
+                <text x="138" y="258" fill="#64748b" font-size="10.2" text-anchor="middle">Writes spec &amp; ordered task list</text>
+
+                <!-- 3. Worker Agents -->
+                <rect x="304" y="177" width="292" height="94" rx="10" fill="#eef4fb" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="450" y="201" fill="#1d4e89" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">3. WORKER AGENTS (C++20)</text>
+                <text x="450" y="222" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Code, test &amp; review in parallel</text>
+                <text x="450" y="242" fill="#334155" font-size="11" text-anchor="middle">Isolated Git worktree + Docker sandbox</text>
+                <text x="450" y="258" fill="#64748b" font-size="10.2" text-anchor="middle">Network allowlist · CPU &amp; RAM caps</text>
+
+                <!-- Arrow: Workers <-> Indexer (MCP) -->
+                <line x1="596" y1="224" x2="649" y2="224" stroke="#475569" stroke-width="1.8"/>
+                <polygon points="649,224 640,219 640,229" fill="#475569"/>
+                <polygon points="596,224 605,219 605,229" fill="#475569"/>
+                <text x="622" y="213" fill="#1d4e89" font-size="10" font-weight="700" text-anchor="middle">MCP</text>
+
+                <!-- 4. Code Indexer -->
+                <rect x="652" y="177" width="260" height="94" rx="10" fill="#eef4fb" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="782" y="201" fill="#1d4e89" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">4. CODE INDEXER (C++20)</text>
+                <text x="782" y="222" fill="#0f172a" font-size="12.5" font-weight="600" text-anchor="middle">Maps the codebase structure</text>
+                <text x="782" y="242" fill="#334155" font-size="11" text-anchor="middle">Tree-sitter symbol &amp; reference graph</text>
+                <text x="782" y="258" fill="#64748b" font-size="10.2" text-anchor="middle">Keeps agents from grepping blindly</text>
               </svg>
             </div>
 
             <div class="spec-grid">
               <div class="spec-card">
-                <h4 data-i18n="s3_1_t">Four C++20 processes with shared contracts</h4>
-                <p data-i18n="s3_1_p">The API, planner, worker and indexer are separate executables backed by PostgreSQL (pgvector) and Redis event streams. Their C++ and TypeScript contracts are generated from the same schema.</p>
+                <h4 data-i18n="s3_1_t">Four separate C++20 services</h4>
+                <p data-i18n="s3_1_p">The API, planner, worker and indexer run as separate processes on PostgreSQL and Redis. Their C++ and TypeScript API types are generated from one shared schema.</p>
               </div>
               <div class="spec-card">
                 <h4 data-i18n="s3_2_t">A sandbox per run</h4>
-                <p data-i18n="s3_2_p">Each run gets its own Git worktree inside a Docker sandbox with a network allowlist, path rules and resource limits.</p>
+                <p data-i18n="s3_2_p">Each task runs in its own Git worktree inside a Docker sandbox with a network allowlist, path restrictions and CPU/RAM limits.</p>
               </div>
               <div class="spec-card">
-                <h4 data-i18n="s3_3_t">Code indexing and MCP</h4>
-                <p data-i18n="s3_3_p">An in-memory symbol and reference graph for several languages, built with Tree-sitter. Agents reach it through 10 JSON-RPC tools over MCP to navigate code by structure.</p>
+                <h4 data-i18n="s3_3_t">Structured code navigation (MCP)</h4>
+                <p data-i18n="s3_3_p">A Tree-sitter index maps symbols and references across languages. Agents query it over MCP to jump straight to definitions instead of searching files blindly.</p>
               </div>
               <div class="spec-card">
-                <h4 data-i18n="s3_4_t">Project memory, caching and merge gates</h4>
-                <p data-i18n="s3_4_p">Project memory persists across tasks and feeds the next ones. A static prompt prefix stays cached, and end-to-end tests gate every merge.</p>
+                <h4 data-i18n="s3_4_t">Shared memory and merge gates</h4>
+                <p data-i18n="s3_4_p">Lessons learned from past tasks carry over to future runs, prompt caching keeps LLM costs low, and automated tests plus review gate every merge.</p>
               </div>
+            </div>
+
+            <div class="sec-head">
+              <h3 data-i18n="p3_flow_h">What happens after you press send</h3>
+              <span data-i18n="p3_flow_sub">Six steps from one prompt to the planner's closing summary. The middle three need nothing from you.</span>
+            </div>
+            <div class="arch-box flow-box">
+              <div class="arch-head">
+                <span class="arch-title" data-i18n="p3_flow">Request flow</span>
+              </div>
+              <ol class="flow-list">
+                <li class="flow-row human">
+                  <div class="flow-card">
+                    <div class="flow-top">
+                      <span class="flow-marker">1</span>
+                      <span class="flow-actor" data-i18n="flow_you">You</span>
+                      <h4 data-i18n="flow_1_t">Type the prompt</h4>
+                    </div>
+                    <p data-i18n="flow_1_p">Write a plain-English request with the goal, who it is for, and any constraints you already know.</p>
+                  </div>
+                </li>
+                <li class="flow-row human">
+                  <div class="flow-card">
+                    <div class="flow-top">
+                      <span class="flow-marker">2</span>
+                      <span class="flow-actor" data-i18n="flow_you">You</span>
+                      <h4 data-i18n="flow_2_t">Answer the planner's questions</h4>
+                    </div>
+                    <p data-i18n="flow_2_p">The planner asks only what it cannot infer. Your answers become the constraints for the specification.</p>
+                  </div>
+                </li>
+                <li class="flow-row">
+                  <div class="flow-card">
+                    <div class="flow-top">
+                      <span class="flow-marker">3</span>
+                      <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
+                      <h4 data-i18n="flow_3_t">The specification is written, then reviewed</h4>
+                    </div>
+                    <p data-i18n="flow_3_p">A separate reviewer checks the spec against your request. Blocking findings send it back, and the planner revises it until the review is clean and the spec merges.</p>
+                    <span class="flow-loop" data-i18n="flow_3_loop">Rejected → revised → reviewed again</span>
+                  </div>
+                </li>
+                <li class="flow-row">
+                  <div class="flow-card">
+                    <div class="flow-top">
+                      <span class="flow-marker">4</span>
+                      <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
+                      <h4 data-i18n="flow_4_t">The plan becomes a task graph</h4>
+                    </div>
+                    <p data-i18n="flow_4_p">The planner splits the spec into ordered tasks with dependencies. Each task carries its scope, the checks it must pass, and the review it gets.</p>
+                  </div>
+                </li>
+                <li class="flow-row">
+                  <div class="flow-card">
+                    <div class="flow-top">
+                      <span class="flow-marker">5</span>
+                      <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
+                      <h4 data-i18n="flow_5_t">Agents build, verify and merge</h4>
+                    </div>
+                    <p data-i18n="flow_5_p">Each task runs in its own Git worktree inside a Docker sandbox, with tests and browser checks. Reviews run in parallel. Passing work merges one task at a time, and a failed check goes back to the same agent.</p>
+                    <span class="flow-loop" data-i18n="flow_5_loop">Failed check → fixed in the same task</span>
+                    <span class="flow-side" data-i18n="flow_5_note">Every merge records cost and writes lessons into project memory so later tasks can use them.</span>
+                  </div>
+                </li>
+                <li class="flow-row">
+                  <div class="flow-card">
+                    <div class="flow-top">
+                      <span class="flow-marker">6</span>
+                      <span class="flow-actor" data-i18n="flow_factory">Software factory</span>
+                      <h4 data-i18n="flow_6_t">The completion summary</h4>
+                    </div>
+                    <p data-i18n="flow_6_p">A summary of what merged, what it cost, what the run learned, and whether it is ready to be marked done.</p>
+                    <div class="flow-sub-you">
+                      <div class="flow-sub-head">
+                        <span class="flow-join" aria-hidden="true">→</span>
+                        <span class="flow-actor" data-i18n="flow_you">You</span>
+                        <h4 data-i18n="flow_7_t">You decide</h4>
+                      </div>
+                      <p data-i18n="flow_7_p">The run stays open until you answer. This is the only other input it needs from you.</p>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+              <p class="flow-foot" data-i18n="flow_foot">In the example run, that middle stretch took zero human interventions.</p>
             </div>
 
             <div class="stack-strip">
               <span class="stack-label" data-i18n="stack_lbl3">Stack:</span>C++20, Drogon, Trantor, PostgreSQL 16 with pgvector, Redis 7, Docker, Tree-sitter, MCP (JSON-RPC), Git worktrees, Playwright, sanitizers
             </div>
-
-            <div style="margin-top:4px;">
-              <button class="btn btn-primary" onclick="selectSection('multiagent','journey')" data-i18n="p3_cta_journey">See one run from prompt to merge →</button>
-            </div>
           </div>
 
         </section>
+
+        <nav class="next-page-bar" id="next-page-bar" aria-label="Next section"></nav>
 
       </div>
     </div>
@@ -1557,9 +1646,10 @@
         nameKey: 't3_title',
         dateKey: 't3_date',
         sections: [
-          { id: 'arch',    labelKey: 'sb_3_arch' },
-          { id: 'journey', labelKey: 'sb_3_journey' },
-          { id: 'demo',    labelKey: 'sb_3_demo' }
+          { id: 'overview', labelKey: 'sb_3_overview' },
+          { id: 'arch',     labelKey: 'sb_3_arch' },
+          { id: 'journey',  labelKey: 'sb_3_journey' },
+          { id: 'demo',     labelKey: 'sb_3_demo' }
         ]
       }
     };
@@ -1569,8 +1659,61 @@
     const activeSectionByProject = {
       'kov-core': 'arch',
       'kov-web': 'arch',
-      'multiagent': 'arch'
+      'multiagent': 'overview'
     };
+
+    const PROJECT_ORDER = ['kov-core', 'kov-web', 'multiagent'];
+
+    function renderNextPageLink() {
+      const bar = document.getElementById('next-page-bar');
+      if (!bar) return;
+      const dict = i18n[currentLang];
+      const cfg = PROJECT_SECTIONS[currentProject];
+      const curSec = activeSectionByProject[currentProject];
+      const secIdx = cfg.sections.findIndex(s => s.id === curSec);
+
+      let nextProj = currentProject;
+      let nextSec = null;
+      let isNextProject = false;
+
+      if (secIdx >= 0 && secIdx < cfg.sections.length - 1) {
+        nextSec = cfg.sections[secIdx + 1];
+      } else {
+        const projIdx = PROJECT_ORDER.indexOf(currentProject);
+        if (projIdx >= 0 && projIdx < PROJECT_ORDER.length - 1) {
+          nextProj = PROJECT_ORDER[projIdx + 1];
+          nextSec = PROJECT_SECTIONS[nextProj].sections[0];
+          isNextProject = true;
+        }
+      }
+
+      if (!nextSec) {
+        bar.hidden = true;
+        bar.innerHTML = '';
+        return;
+      }
+
+      bar.hidden = false;
+      const kicker = isNextProject ? (dict.next_project_lbl || 'Next project') : (dict.next_page_lbl || 'Next');
+      const secTitle = dict[nextSec.labelKey] || nextSec.id;
+      const label = isNextProject
+        ? `${dict[PROJECT_SECTIONS[nextProj].nameKey] || nextProj} · ${secTitle}`
+        : secTitle;
+
+      const btn = document.createElement('button');
+      btn.className = 'next-page-btn';
+      btn.type = 'button';
+      btn.onclick = () => {
+        if (isNextProject) {
+          selectProject(nextProj, nextSec.id);
+        } else {
+          selectSection(currentProject, nextSec.id);
+        }
+      };
+      btn.innerHTML = `<span class="next-page-kicker">${kicker}</span><span class="next-page-title">${label} &rarr;</span>`;
+      bar.innerHTML = '';
+      bar.appendChild(btn);
+    }
 
     function renderSidebar() {
       const cfg = PROJECT_SECTIONS[currentProject];
@@ -1586,6 +1729,7 @@
         btn.innerHTML = `<span>${dict[sec.labelKey] || sec.id}</span>`;
         nav.appendChild(btn);
       });
+      renderNextPageLink();
     }
 
     function selectSection(projectId, sectionId) {
@@ -1630,7 +1774,7 @@
         brand_tag: "Software engineer · Helsinki",
         hero_stack_lbl: "Core stack",
         intro_h1: "C++ systems engineer building low-latency software and AI agent tooling",
-        intro_sub: "I built a commercial C++ analytics platform from scratch, was <strong>hired by FaZe Clan</strong> for exclusive access to it, and later sold access to pro teams internationally. It cut initial load by ~98% and searches 1M+ matches in under 0.2 ms. Now I build a software factory: four C++20 services where AI agents plan, code, test and review each other's work. Source is private; screenshots, architecture and a demo are below.",
+        intro_sub: "I'm a C++ developer who likes building real software from the ground up. Starting in 2022, I wrote a commercial desktop and server analytics platform by hand, got <strong>hired by FaZe Clan</strong> for exclusive access to it, and later sold access to pro teams around the world. Today I'm building a multi-agent software factory in C++20 where AI agents plan, code, test, and review each other's work. The source code is private, so screenshots, architecture, and a live demo are below.",
         imp_1_1: "147 MB → ~2.4 MB initial load (-98%)",
         imp_1_2: "&lt;0.2 ms KD-tree search (1M+ matches)",
         imp_1_3: "FaZe Clan &amp; global pro teams",
@@ -1658,24 +1802,27 @@
         sb_2_arch: "Overview and gateway",
         sb_2_replay: "Replay and team analysis",
         sb_2_vod: "Video review and usage limits",
+        sb_3_overview: "Overview",
+        sb_3_arch: "Architecture",
         sb_3_journey: "Example run",
         sb_3_demo: "Try the demo",
-        sb_3_arch: "Overview and architecture",
+        next_page_lbl: "Next",
+        next_project_lbl: "Next project",
         click_zoom: "Click an image to see it full size.",
         gif_tag: "Recording",
         lbl_prob: "Problem",
         lbl_sol: "Fix",
         p1_h2: "Kovalysis desktop client and Linux server",
-        p1_desc: "Kovalysis is a private native C++ desktop tool for professional PUBG teams, backed by a custom Linux server. Teams replay matches, study opponents and zone patterns, and track tournament results. I started it by hand in October 2022 to understand the game deeper; no existing site could answer the questions I had. <strong>FaZe Clan</strong> hired me for exclusive access; after the contract ended I sold access to pro teams internationally.",
+        p1_desc: "Kovalysis is a native C++ desktop app and custom Linux server built for professional PUBG teams. Teams use it to replay matches, study opponents and zone patterns, and track tournament stats. I started writing it by hand in October 2022 because I wanted to understand the game deeper and no existing site could answer the questions I had. <strong>FaZe Clan</strong> hired me for exclusive access to the tool. After my contract ended, I cleaned it up, secured it, and sold access to pro teams around the world.",
         p1_arch: "System architecture",
-        s1_1_t: "Hand-written desktop engine & GPU viewshed",
-        s1_1_p: "Native OpenGL/SFML desktop app built on my own graphics library: interpolated 2D match replay, killfeed, shot vectors, KD-tree zone queries (&lt;0.2 ms over 1M+ matches/map), point-weighted heatmaps, and CUDA terrain viewshed (8160 × 8160 in ~40 ms).",
-        s1_2_t: "Authoritative C++23 server built from scratch",
-        s1_2_p: "Written top to bottom by hand with no server framework or ORM (using SFML only for TCP packet I/O). Layered into ServerApp, ClientManager, MatchRepository, AccountRepository, a custom SQLite WAL ConnectionPool, and mmap telemetry storage.",
-        s1_3_t: "Automated PUBG API ingestion & job scheduler",
-        s1_3_p: "Custom TaskPool, TaskScheduler, and JobManager that poll the PUBG API via libcurl, parse raw match and telemetry JSON (fights, sprays, zones, positions) into SQLite, and automatically refresh thread-safe mmap caches.",
-        s1_4_t: "Custom crypto, auth, RBAC & admin auditing",
-        s1_4_p: "Full hand-written libsodium X25519 encryption/decryption, packet fragmentation, brute-force protection (LoginAttemptTracker), admin/moderator/user roles, commercial license checks, server-issued expiring nonces, and user/IP audit logs.",
+        s1_1_t: "The desktop client (built from scratch)",
+        s1_1_p: "Written by hand using only SFML, libsodium, and libcurl. It handles match visualization, 2D replay, heatmaps, zone and team filtering, and CUDA viewshed on my own graphics library, along with client-side caching, multithreading, and local logic.",
+        s1_2_t: "The Linux server, networking & auth",
+        s1_2_p: "The server is the real product, written from top to bottom in C++ with SFML used only to send TCP packets. I built the entire packet protocol, public/private/shared-key encryption and decryption, password hashing and salting, expiring nonces, and role-based permissions.",
+        s1_3_t: "Database, API parsing & scheduled jobs",
+        s1_3_p: "Large SQLite database layer with connection pooling, automated PUBG API fetching and JSON parsing, scheduled background tasks, and mmap caching. All telemetry, stats, user data, and admin audit logs are saved and served directly from the server.",
+        s1_4_t: "Error handling, debugging & production use",
+        s1_4_p: "An unhandled error crashes the whole server for every team, so the codebase has defensive error handling, logging, and profiling throughout. Used daily at FaZe Clan and later licensed to international pro teams, with in-app admin and moderator tools.",
         p1_cta_media: "See recordings and screenshots →",
         p1_cta_log: "Read the C++ problems and fixes →",
         p1_gal_h: "The desktop client",
@@ -1688,24 +1835,24 @@
         g1_4_t: "Custom graphics library",
         g1_4_p: "Every table, chart and map overlay is drawn with my own OpenGL/SFML library, straight from game API data.",
         g1_5_t: "CUDA GPU terrain viewshed (~40 ms render)",
-        g1_5_p: "Ray-marched line-of-sight from any point across an 8160 × 8160 heightmap on the GPU with CUDA; a full render pass takes ~40 ms.",
+        g1_5_p: "Ray-marched line-of-sight from any point across an 8160 × 8160 heightmap on the GPU with CUDA. A full render pass takes ~40 ms.",
         p1_log_h: "Problems and fixes",
         p1_log_sub: "Bottlenecks that showed up while professional teams were using the software",
-        c1_1_t: "1. Heavy telemetry transfers & 147 MB server RAM growth",
-        c1_1_p: "Kovalysis started as a local app, so networking was not a concern. Moving it to a server meant holding a 147 MB gzip cache in RAM and sending it up front. That worked for EU teammates, but stalled on high-ping, lossy links and choked TCP on large packets.",
-        c1_1_s: "I moved telemetry out of heap RAM into mmap page-cached files, added TCP packet fragmentation and reassembly, and split the cache into per-map indexed binary sections streamed on demand, cutting initial loads from 147 MB to ~2.4 MB (-98%).",
-        c1_2_t: "2. Monolithic 3,400-line SQLite layer, query stalls & hung shutdowns",
-        c1_2_p: "Early database logic grew into a 3,400-line Database.cpp behind global sqlite3 handles and a single mutex. Heavy multi-match queries blocked other teams, and shutting down during an active query hung the server.",
-        c1_2_s: "I split it into AccountRepository, MatchRepository, and a custom WAL ConnectionPool for parallel reads, batched multi-match queries through SQLite temporary tables, and wired sqlite3_interrupt() into shutdown for clean exits.",
-        c1_3_t: "3. Desktop frame drops & client multithreading crashes",
-        c1_3_p: "Redrawing thousands of map and telemetry objects every frame made the desktop UI sluggish, and async server requests sharing raw pointers across threads caused crashes during live match filtering.",
-        c1_3_s: "I switched to offscreen render-to-texture caching (redrawing only when data changes) with move semantics, replaced raw pointers with smart pointers, and added a thread-safe packet queue.",
-        c1_4_t: "4. Terrain line-of-sight was too slow on the CPU",
-        c1_4_p: "Teams wanted exact terrain visibility (viewshed) from any point during tournament prep, but ray-marching the 8160 × 8160 heightmap on the CPU was too slow to use interactively.",
-        c1_4_s: "I wrote CUDA ray-marching kernels using the read-only texture cache (__ldg()), precomputed inverse-distance lookup tables, and shared-memory tiling (~40 ms per render pass), with an automatic CPU fallback.",
-        c1_5_t: "5. Securing traffic & moving ingestion trust to the server",
-        c1_5_p: "Before selling Kovalysis commercially, raw TCP traffic needed encryption, and match ingestion trusted the client to decide when to add games.",
-        c1_5_s: "I added libsodium X25519 key exchange and authenticated encryption, moved ingestion authority to the server with expiring nonces, enforced role/license checks, and enabled strict -Werror across shared client/server code.",
+        c1_1_t: "1. Heavy telemetry transfers and 147 MB server RAM growth",
+        c1_1_p: "Kovalysis started as a local app, so network speed did not matter at first. When I moved it to a server, version 1 kept a 147 MB compressed cache in RAM and sent the entire file to every user on startup. That worked fine for EU teammates on fast connections, but stalled for international teams on high-ping, lossy networks.",
+        c1_1_s: "I moved the cache out of heap memory into memory-mapped (mmap) files on disk, split large TCP packets into fragments that reassemble on the client, and divided the data into per-map binary sections. The server now sends only the sections the user asks for, dropping initial load from 147 MB to ~2.4 MB (-98%).",
+        c1_2_t: "2. Securing traffic and moving match ingestion to the server",
+        c1_2_p: "Before selling Kovalysis commercially, raw TCP traffic was unencrypted and the desktop client was trusted to decide when to add new matches to the database.",
+        c1_2_s: "I built full libsodium encryption and decryption using public, private, and shared keys, along with password hashing and salting, brute-force protection, and role/license checks. I also made the server authoritative over match ingestion using expiring nonces, and turned on strict -Werror builds across shared code.",
+        c1_3_t: "3. Desktop frame drops and client multithreading crashes",
+        c1_3_p: "Redrawing thousands of map markers and telemetry points every single frame made the desktop UI feel sluggish. On top of that, async server requests shared raw pointers across threads, which caused random crashes during live match filtering.",
+        c1_3_s: "I switched to drawing map layers onto an offscreen texture that only updates when data changes, used move semantics to cut unnecessary copies, replaced raw pointers with smart pointers, and routed incoming packets through a thread-safe queue.",
+        c1_4_t: "4. A 3,400-line SQLite file, blocked queries, and hung shutdowns",
+        c1_4_p: "Early database code grew into a single 3,400-line Database.cpp file using global SQLite handles behind one mutex. One heavy multi-match query blocked logins and reads for every other team, and shutting down the server while a long query was running made it hang.",
+        c1_4_s: "I split the file into separate account and match repositories backed by a custom SQLite WAL connection pool so reads run in parallel across cores. I also batched heavy queries through temporary tables and added sqlite3_interrupt() to the shutdown path so the server exits cleanly.",
+        c1_5_t: "5. Terrain line-of-sight was too slow on the CPU",
+        c1_5_p: "During tournament prep, teams wanted to click any spot on the map and see exact terrain visibility (viewshed) around it. Checking line-of-sight across an 8160 × 8160 heightmap on the CPU was far too slow to use interactively.",
+        c1_5_s: "I wrote CUDA ray-marching kernels on the GPU using the read-only texture cache, precomputed distance tables, and shared memory tiling. A full render pass now takes ~40 ms, with an automatic CPU fallback for PCs without an NVIDIA GPU.",
         stack_lbl: "Stack:",
         p2_h2: "How the web app reaches the C++ server",
         p2_desc: "Teams wanted Kovalysis in a browser with nothing to install, video review they could run together, and encrypted playbooks. Rather than rewrite the C++23 TCP server, I put a C++20 HTTP/WebSocket service in front of it on Drogon. It holds a pool of authenticated, encrypted TCP connections, turns REST and WebSocket calls into the binary protocol, and enforces a per-user data budget that makes scraping expensive.",
@@ -1717,40 +1864,40 @@
         stack_lbl2: "Stack:",
         p2_rep_h: "Replay and team analysis in the browser",
         g2_1_t: "2D replay in the browser",
-        g2_1_p: "A live replay of phase 3 on Erangel: team logos, shot vectors, zones, a killfeed, toggleable layers and a live scoreboard.",
+        g2_1_p: "A live replay of phase 3 on Erangel with team logos, shot vectors, zones, a killfeed, toggleable layers, and a live scoreboard.",
         g2_2_t: "Team analysis",
         g2_2_p: "Team and player statistics, filterable by fights, rotations, positions and distance.",
         p2_vod_h: "Video review and usage limits",
         g2_3_t: "Video review in sync",
-        g2_3_p: "YouTube recordings are anchored to match telemetry. Coaches and players watch in sync: one person controls playback, everyone draws on a shared canvas.",
+        g2_3_p: "YouTube recordings are anchored to match telemetry. Coaches and players watch in sync, with one person controlling playback while everyone draws on a shared canvas.",
         g2_4_t: "Usage limits",
-        g2_4_p: "Each user has a weighted budget per minute, hour and day. The admin view shows live usage; exceeding the budget means a silent block and a logged incident.",
+        g2_4_p: "Each user has a weighted budget per minute, hour, and day. The admin view shows live usage, and exceeding the budget triggers a silent block and logs the incident.",
         s2_3_t: "Synchronized video review",
         s2_3_p: "One participant leads the room, so seeking, play/pause and drawings stay in sync. Guests get read-only links.",
         s2_2_t: "Data budgets and audit events",
         s2_2_p: "Expensive queries cost weighted points against a per-user budget. Exceeding it triggers a silent block and a logged incident.",
         p3_h2: "A C++20 control plane for concurrent AI agents",
         p3_run_h2: "One prompt, one run, no interventions",
-        p3_run_desc: "I gave the factory one prompt: a static, zero-dependency night-sky observatory. It came back with 69 files and 62,775 lines. Its specification was rejected twice by the platform's own review and rewritten until it passed. Four implementation tasks followed, and their agents opened Chromium to check their own work. The suite closed at 195 passing tests. Cost: $2.31. My interventions: none, beyond answering the planner's five questions at the start.",
+        p3_run_desc: "I gave the factory one prompt to build a static, zero-dependency night-sky observatory. It came back with 69 files and 62,775 lines. The platform's own review rejected the specification twice and had it rewritten until it passed. Four implementation tasks followed, and the agents opened Chromium to check their own work. The suite finished with 195 passing tests for $2.31 total, with zero interventions from me beyond answering the planner's five questions at the start.",
         p3_prompt_lbl: "The prompt",
-        p3_prompt_meta: "Model: deepseek-v4.1-flash · Policy: spec-first, blocking review, auto-merge · Environment: browser",
+        p3_prompt_meta: "Model: deepseek-v4.1-flash-1017 · Policy: spec-first, blocking review, auto-merge · Environment: browser",
         p3_gal_h: "How the run went",
         g3_1_t: "1. The planner interviews the client first",
-        g3_1_p: "Before planning, the planner asked five questions; my answers became the spec's constraints.",
+        g3_1_p: "Before planning, the planner asked five questions, and my answers became the constraints for the specification.",
         g3_2_t: "2. The review rejects the specification twice",
-        g3_2_p: "Both the first specification and its revision were refused by the independent review: 10 blocking findings, then 4, each a real contradiction in the document. The policy declined both merges; the planner wrote a corrective task each time, and the third revision passed clean.",
+        g3_2_p: "Both the first specification and its revision were refused by the independent review, first with 10 blocking findings and then with 4, each a real contradiction in the document. The policy declined both merges, the planner created a corrective task each time, and the third revision passed cleanly.",
         g3_3_t: "3. One plan, four code tasks",
-        g3_3_p: "After the spec merged, the planner wrote the implementation plan itself: four tasks in a chain, from the data layer through computation and presentation to the final integration. The task list keeps every rejection and merge on one graph.",
+        g3_3_p: "After the spec merged, the planner broke the build into four ordered tasks, from the data layer through computation and UI to final integration. The task list keeps every rejection and merge on one graph.",
         g3_4_t: "4. The frontend agent checks its own work in Chromium",
-        g3_4_p: "The presentation agent ran its own browser 24 times: it served the app locally, captured screenshots at every state, and when a check failed it read the error, corrected the check and re-ran it.",
+        g3_4_p: "The frontend agent ran Chromium 24 times, serving the app locally and taking screenshots at every state. Whenever a check failed, it read the error, fixed the issue, and ran the check again.",
         g3_6_t: "5. 21 failed tests, 125 passing, three real bugs",
-        g3_6_p: "The computation layer's first full test run failed 21 of its own tests; the agent fixed them in two more passes and closed at 125 passing. Cross-checking against independent implementations found three genuine bugs.",
+        g3_6_p: "The computation layer's first full test run failed 21 of its own tests. The agent fixed them in two more passes and finished at 125 passing. Cross-checking against independent implementations also caught three real bugs.",
         g3_7_t: "6. What the run taught the workspace",
-        g3_7_p: "41 memories, 18 approved. The run wrote its own lessons from the failures above; task-scoped lessons reach that task's agents, and approved workspace lessons reach every later task.",
+        g3_7_p: "41 memories recorded, 18 approved. The run extracted lessons from its own failures. Task-scoped notes go to that task's agents, and approved workspace lessons carry over to every later task.",
         g3_8_t: "7. Cost and cache efficiency ($2.31 total)",
         g3_8_p: "$2.31 across 1,134 model calls and 163.9M tokens, 97.6% of the input read from the prompt cache. Five merged tasks at $0.24 each, a median of 10m 34s from task completion to merge (validation and review), and 53% of the spend buying merged work.",
         g3_9_t: "8. The closing question, left for the human",
-        g3_9_p: "When every task had merged, the planner posted its completion summary and one question: is it ready to mark as done? It is still waiting. The run had zero interventions, and this last decision is mine.",
+        g3_9_p: "Once every task had merged, the planner posted its completion summary and asked if the work is ready to mark as done. It is still waiting. The run needed zero interventions, and this final decision is left to me.",
         p3_cta_demo: "Try the finished Night Sky Observatory →",
         p3_cta_journey: "See one run from prompt to merge →",
         demo_h3: "Try Night Sky Observatory",
@@ -1770,56 +1917,56 @@
         flow_you: "You",
         flow_factory: "Software factory",
         flow_1_t: "Type the prompt",
-        flow_1_p: "One plain-English request: the goal, who it is for, and any constraint you already know.",
+        flow_1_p: "Write a plain-English request with the goal, who it is for, and any constraints you already know.",
         flow_2_t: "Answer the planner's questions",
-        flow_2_p: "The planner asks only what it cannot infer: five questions in the run below. Your answers become the constraints for the specification.",
+        flow_2_p: "The planner asks only what it cannot infer. Your answers become the constraints for the specification.",
         flow_3_t: "The specification is written, then reviewed",
-        flow_3_p: "A separate reviewer checks the spec against your request. Blocking findings send it back; the planner revises until the review is clean, then the spec merges.",
+        flow_3_p: "A separate reviewer checks the spec against your request. Blocking findings send it back, and the planner revises it until the review is clean and the spec merges.",
         flow_3_loop: "Rejected → revised → reviewed again",
         flow_4_t: "The plan becomes a task graph",
         flow_4_p: "The planner splits the spec into ordered tasks with dependencies. Each task carries its scope, the checks it must pass, and the review it gets.",
         flow_5_t: "Agents build, verify and merge",
-        flow_5_p: "Each task runs in its own Git worktree inside a Docker sandbox, with tests and browser checks. Reviews run in parallel; passing work merges one task at a time, and a failed check goes back to the same agent.",
+        flow_5_p: "Each task runs in its own Git worktree inside a Docker sandbox, with tests and browser checks. Reviews run in parallel. Passing work merges one task at a time, and a failed check goes back to the same agent.",
         flow_5_loop: "Failed check → fixed in the same task",
-        flow_5_note: "Every merge records cost and writes lessons into project memory; later tasks read them.",
+        flow_5_note: "Every merge records cost and writes lessons into project memory so later tasks can use them.",
         flow_6_t: "The completion summary",
-        flow_6_p: "What merged, what it cost, what the run learned, and one question: is it ready to be marked done?",
+        flow_6_p: "A summary of what merged, what it cost, what the run learned, and whether it is ready to be marked done.",
         flow_7_t: "You decide",
         flow_7_p: "The run stays open until you answer. This is the only other input it needs from you.",
-        flow_foot: "In the example run below, that middle stretch took zero human interventions.",
-        cmp_h4: "Why a control plane instead of a local agent harness",
-        cmp_sub: "Prompting a local CLI agent to \"use a worktree and don't touch main\" works for one developer babysitting a session. Making concurrent humans and agents reliable requires enforced system guarantees, not polite instructions.",
+        flow_foot: "In the example run, that middle stretch took zero human interventions.",
+        cmp_h4: "Why build this instead of using a local CLI agent?",
+        cmp_sub: "Local CLI tools like Claude Code work well when I'm sitting there watching a single session, but telling an agent in a prompt to \"use a worktree and don't touch main\" doesn't actually guarantee anything. I wanted to automate the parts of working with agents that mattered most to me. That meant an environment that enforces isolation and limits on its own, and a workflow that consistently produces good code (always reviewing and testing before merging) without me having to babysit the agent the whole time.",
         cmp_th1: "Concern",
         cmp_th2: "Local agent harness",
         cmp_th3: "This C++20 control plane",
         cmp_r1_k: "Isolation &amp; merges",
-        cmp_r1_h: "1 human and 1 agent mutating a shared checkout, relying on prompt rules not to collide.",
-        cmp_r1_p: "<strong>Enforced isolation:</strong> humans work on a versioned workspace; agents work in their own Git worktrees in Docker sandboxes. Changes arrive as proposals and merge through a serialized queue.",
+        cmp_r1_h: "A human and agents mutating a shared checkout, relying on prompt rules not to collide.",
+        cmp_r1_p: "Humans work on a versioned workspace while agents work in isolated Git worktrees inside Docker sandboxes. Changes arrive as proposals and merge through a serialized queue.",
         cmp_r2_k: "Failure &amp; liveness",
-        cmp_r2_h: "Orchestration lives inside one LLM loop; crashes leave stray branches or trigger unsafe blind retries.",
-        cmp_r2_p: "<strong>Deterministic supervision:</strong> the LLM planner is separate from the C++ task engine and liveness checks; an unverified run stays <code>unknown</code> instead of retrying blindly.",
+        cmp_r2_h: "Everything runs inside one LLM loop. Crashes leave stray branches or trigger unsafe blind retries.",
+        cmp_r2_p: "The C++ backend tracks task state and container health separately from the AI. If an agent hangs or crashes, the system pauses and flags the run instead of blindly retrying or leaving messy branches behind.",
         cmp_r3_k: "Governance &amp; budgets",
         cmp_r3_h: "Runs on the user's local shell and personal API key with soft client-side limits.",
-        cmp_r3_p: "<strong>Server-side enforcement:</strong> multi-principal auth, hard pre-call cost/token/run budgets, sandbox egress allowlists, and full action/cost audit trails in PostgreSQL.",
+        cmp_r3_p: "Server-side auth, hard pre-call cost and token budgets, sandbox network allowlists, and full action and cost audit logs in PostgreSQL.",
         cmp_r4_k: "Shared context",
         cmp_r4_h: "Each session re-discovers the repository from scratch with local grep or RAG.",
-        cmp_r4_p: "<strong>Shared structural memory:</strong> a continuously updated Tree-sitter symbol graph served over MCP, plus persistent project memory shared across all agents and humans.",
-        s3_1_t: "Four C++20 processes with shared contracts",
-        s3_1_p: "The API, planner, worker and indexer are separate executables backed by PostgreSQL (pgvector) and Redis event streams. Their C++ and TypeScript contracts are generated from the same schema.",
+        cmp_r4_p: "A continuously updated Tree-sitter symbol graph served over MCP, plus persistent project memory shared across all agents and humans.",
+        s3_1_t: "Four separate C++20 services",
+        s3_1_p: "The API, planner, worker and indexer run as separate processes on PostgreSQL and Redis. Their C++ and TypeScript API types are generated from one shared schema.",
         s3_2_t: "A sandbox per run",
-        s3_2_p: "Each run gets its own Git worktree inside a Docker sandbox with a network allowlist, path rules and resource limits.",
-        s3_3_t: "Code indexing and MCP",
-        s3_3_p: "An in-memory symbol and reference graph for several languages, built with Tree-sitter. Agents reach it through 10 JSON-RPC tools over MCP to navigate code by structure.",
-        s3_4_t: "Project memory, caching and merge gates",
-        s3_4_p: "Project memory persists across tasks and feeds the next ones. A static prompt prefix stays cached, and end-to-end tests gate every merge.",
+        s3_2_p: "Each task runs in its own Git worktree inside a Docker sandbox with a network allowlist, path restrictions and CPU/RAM limits.",
+        s3_3_t: "Structured code navigation (MCP)",
+        s3_3_p: "A Tree-sitter index maps symbols and references across languages. Agents query it over MCP to jump straight to definitions instead of searching files blindly.",
+        s3_4_t: "Shared memory and merge gates",
+        s3_4_p: "Lessons learned from past tasks carry over to future runs, prompt caching keeps LLM costs low, and automated tests plus review gate every merge.",
         stack_lbl3: "Stack:",
         ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Finland",
       },
       fi: {
         brand_tag: "Ohjelmistokehittäjä · Helsinki",
         hero_stack_lbl: "Ydinteknologiat",
-        intro_h1: "C++-järjestelmäkehittäjä: suorituskykyisiä ohjelmistoja ja AI-agenttityökaluja",
-        intro_sub: "Rakensin kaupallisen C++-analytiikka-alustan tyhjästä. <strong>FaZe Clan palkkasi minut</strong> saadakseen sen yksinoikeudella käyttöönsä, ja myöhemmin myin käyttöoikeuksia ammattilaisjoukkueille kansainvälisesti. Alusta pienensi alkulatauksen ~98 % ja hakee yli miljoonasta ottelusta alle 0,2 ms:ssa. Nyt rakennan ohjelmistotehdasta: neljä C++20-palvelua, joissa AI-agentit suunnittelevat, koodaavat, testaavat ja katselmoivat toistensa työtä. Lähdekoodi ei ole julkinen; kuvakaappaukset, arkkitehtuuri ja demo löytyvät alta.",
+        intro_h1: "C++-kehittäjä, suorituskykyisiä ohjelmistoja ja AI-agenttityökaluja",
+        intro_sub: "Olen C++-kehittäjä ja tykkään rakentaa oikeita ohjelmistoja alusta loppuun. Vuodesta 2022 alkaen koodasin käsin kaupallisen analytiikkaohjelman ja oman Linux-palvelimen. <strong>FaZe Clan palkkasi minut</strong> saadakseen ohjelman yksinoikeudella käyttöönsä, ja sopimuksen jälkeen myin sitä ammattilaisjoukkueille ympäri maailmaa. Nykyään rakennan C++20:llä ohjelmistotehdasta, jossa AI-agentit suunnittelevat, koodaavat, testaavat ja tarkistavat toistensa työtä. Lähdekoodi ei ole julkinen, joten alta löytyy kuvakaappauksia, arkkitehtuuria ja toimiva demo.",
         imp_1_1: "147 Mt → ~2,4 Mt alkulataus (-98 %)",
         imp_1_2: "&lt;0,2 ms KD-puuhaku (1M+ ottelua)",
         imp_1_3: "FaZe Clan &amp; kansainväliset huippujoukkueet",
@@ -1847,24 +1994,27 @@
         sb_2_arch: "Yleiskatsaus ja gateway",
         sb_2_replay: "Toisto ja joukkueanalyysi",
         sb_2_vod: "Videokatselu ja käyttörajat",
+        sb_3_overview: "Yleiskatsaus",
+        sb_3_arch: "Arkkitehtuuri",
         sb_3_journey: "Esimerkkiajo",
         sb_3_demo: "Kokeile demoa",
-        sb_3_arch: "Yleiskatsaus ja arkkitehtuuri",
+        next_page_lbl: "Seuraavaksi",
+        next_project_lbl: "Seuraava projekti",
         click_zoom: "Klikkaa kuvaa nähdäksesi sen isompana.",
         gif_tag: "Tallenne",
         lbl_prob: "Ongelma",
         lbl_sol: "Korjaus",
         p1_h2: "Kovalysis-työpöytäohjelma ja Linux-palvelin",
-        p1_desc: "Kovalysis on natiivilla C++:lla tehty työpöytätyökalu ammattilais-PUBG-joukkueille, oman Linux-palvelimen päällä. Joukkueet käyvät sillä läpi otteluita, tutkivat vastustajia ja zone patterneja sekä seuraavat turnaustuloksia. Aloin koodata sitä käsin lokakuussa 2022 oppiakseni pelistä syvemmin, koska mikään olemassa oleva sivusto ei vastannut kysymyksiini. <strong>FaZe Clan</strong> palkkasi minut saadakseen yksinoikeuden ohjelmistoon, ja sopimuksen päätyttyä myin käyttöoikeuksia ammattilaisjoukkueille ympäri maailmaa.",
+        p1_desc: "Kovalysis on natiivi C++-työpöytäohjelma ja oma Linux-palvelin ammattilais-PUBG-joukkueille. Joukkueet katsovat sillä otteluita uudelleen, tutkivat vastustajia sekä zone patterneja ja seuraavat turnaustilastoja. Aloin koodata sitä itse lokakuussa 2022, koska halusin oppia pelistä enemmän eikä yksikään olemassa oleva sivusto vastannut kysymyksiini. <strong>FaZe Clan</strong> palkkasi minut saadakseen työkalun yksinoikeudella käyttöönsä. Sopimuksen päätyttyä siistin ja suojasin sen ja myin käyttöoikeuksia ammattilaisjoukkueille ympäri maailmaa.",
         p1_arch: "Järjestelmän arkkitehtuuri",
-        s1_1_t: "Itse tehty työpöytämoottori & GPU-viewshed",
-        s1_1_p: "Oman OpenGL/SFML-grafiikkakirjaston päälle rakennettu natiivi työpöytäohjelma: sulava 2D-ottelutoisto, killfeed, laukausvektorit, KD-puuhaku (&lt;0,2 ms yli miljoonasta ottelusta), pisteillä painotetut heatmapit ja CUDA-viewshed (8160 × 8160 ~40 ms:ssa).",
-        s1_2_t: "Alusta loppuun käsin tehty C++23-palvelin",
-        s1_2_p: "Kirjoitettu kokonaan itse ilman palvelinkehystä tai ORM:ia (SFML vain TCP-pakettien lähetykseen). Rakennettu kerroksittain: ServerApp, ClientManager, MatchRepository, AccountRepository, oma SQLite WAL -yhteyspooli ja mmap-tallennus.",
-        s1_3_t: "Automaattinen PUBG API -putki & taustatyöt",
-        s1_3_p: "Oma TaskPool, TaskScheduler ja JobManager, jotka hakevat ja jäsentävät PUBG API:n ottelu- ja telemetria-JSONin (taistelut, sprayt, zonet, sijainnit) libcurlilla SQLite-kantaan ja päivittävät mmap-välimuistit automaattisesti.",
-        s1_4_t: "Oma salaus, autentikointi, roolit & auditointi",
-        s1_4_p: "Käsin toteutettu libsodium X25519 -salaus ja purku, pakettien pilkkominen, brute-force-suoja (LoginAttemptTracker), admin-/moderaattori-/käyttäjäroolit, lisenssitarkistukset, palvelimen myöntämät vanhenevat noncet sekä käyttäjä- ja IP-auditointiloki.",
+        s1_1_t: "Työpöytäohjelma (koodattu käsin alusta alkaen)",
+        s1_1_p: "Tehty kokonaan itse pelkän SFML:n, libsodiumin ja libcurlin päällä. Sovellus hoitaa datan visualisoinnin, 2D-toiston, heatmapit, joukkue- ja zone-suodatuksen sekä CUDA-viewshedin omalla grafiikkakirjastollani, ja mukana on myös oma välimuisti, monisäikeisyys ja paikallinen logiikka.",
+        s1_2_t: "Linux-palvelin, verkko ja tietoturva",
+        s1_2_p: "Palvelin on projektin varsinainen ydin, ja kirjoitin sen kokonaan itse C++:lla käyttäen SFML:ää vain TCP-pakettien lähettämiseen. Rakensin itse koko pakettiprotokollan, julkisten ja yksityisten avainten salauksen ja purun, salasanojen tiivistyksen ja suolauksen, vanhenevat noncet sekä roolipohjaiset oikeudet.",
+        s1_3_t: "Tietokanta, API-jäsennys ja tausta-ajot",
+        s1_3_p: "Laaja SQLite-tietokantakerros yhteyspoolilla, automaattinen PUBG API -haku ja JSON-jäsennys, ajastetut taustatyöt sekä mmap-välimuisti. Palvelin tallentaa ja jakaa otteludatan, tilastot, käyttäjätiedot ja ylläpidon lokit.",
+        s1_4_t: "Virheenkäsittely, debuggaus ja tuotantokäyttö",
+        s1_4_p: "Yksikin käsittelemätön virhe kaataa palvelimen kaikilta joukkueilta, joten koodissa on kattava virheenkäsittely, lokitus sekä paljon debuggausta ja suorituskyvyn profilointia. Ohjelma oli päivittäisessä käytössä FaZe Clanilla ja myöhemmin kansainvälisillä huippujoukkueilla.",
         p1_cta_media: "Katso tallenteet ja kuvakaappaukset →",
         p1_cta_log: "Lue C++-ongelmat ja korjaukset →",
         p1_gal_h: "Työpöytäohjelma",
@@ -1877,27 +2027,27 @@
         g1_4_t: "Oma grafiikkakirjasto",
         g1_4_p: "Kaikki taulukot, kaaviot ja karttakerrokset piirretään omalla OpenGL/SFML-kirjastolla suoraan pelin API-datasta.",
         g1_5_t: "CUDA-GPU-näköyhteys / viewshed (~40 ms)",
-        g1_5_p: "Säteenheittoon perustuva näköyhteyslaskenta mistä tahansa pisteestä 8160 × 8160 -korkeusmallille GPU:lla CUDA:n avulla; koko kierros kestää ~40 ms.",
+        g1_5_p: "Säteenheittoon perustuva näköyhteyslaskenta mistä tahansa pisteestä 8160 × 8160 -korkeusmallille GPU:lla CUDA:n avulla. Koko kierros kestää ~40 ms.",
         p1_log_h: "Ongelmat ja korjaukset",
-        p1_log_sub: "Pullonkaulat, jotka tulivat vastaan oikeassa tuotantokäytössä",
-        c1_1_t: "1. Raskaat telemetriasiirrot & 147 Mt:n RAM-kasvu palvelimella",
-        c1_1_p: "Kovalysis alkoi paikallisena ohjelmana, joten verkkoliikennettä ei aluksi tarvinnut miettiä. Palvelinversiossa 1 pidettiin 147 Mt:n gzip-välimuisti RAM-muistissa ja lähetettiin kaikki kerralla. Se toimi EU-joukkueille, mutta jumitti korkealla pingillä ja pakettihäviöllä, ja isot paketit tukkivat TCP:n.",
-        c1_1_s: "Siirsin telemetrian pois kekomuistista mmap-tiedostoihin, toteutin TCP-pakettien pilkkomisen ja kokoamisen sekä jaoin välimuistin karttakohtaisiin binääriosioihin. Alkulataus putosi 147 Mt:sta ~2,4 Mt:uun (-98 %).",
-        c1_2_t: "2. 3 400 rivin SQLite-monoliitti, kyselyjumit & sammutus",
-        c1_2_p: "Alkuaikojen tietokantakoodi kasvoi 3 400 rivin Database.cpp-tiedostoksi globaalien sqlite3-kahvojen ja yhden mutexin taakse. Raskaat monen ottelun haut estivät muita joukkueita, ja sammutus jäi jumiin kesken pitkän kyselyn.",
-        c1_2_s: "Pilkoin sen AccountRepository- ja MatchRepository-kerroksiin sekä omalle WAL-yhteyspoolille rinnakkaisia lukuja varten, eräytin raskaat haut väliaikaistauluilla ja kytkin sqlite3_interrupt()-kutsun sammutukseen.",
-        c1_3_t: "3. Työpöytäsovelluksen nykiminen & monisäikeisyyskaatumiset",
-        c1_3_p: "Tuhansien kartta- ja telemetriaobjektien piirtäminen uusiksi joka ruudulla teki käyttöliittymästä raskaan, ja raakojen osoittimien jakaminen säikeiden välillä asynkronisissa palvelinkutsuissa aiheutti kaatumisia.",
-        c1_3_s: "Siirryin offscreen-tekstuurivälimuistiin (uudelleenpiirto vain datan muuttuessa) ja move-semantiikkaan, korvasin raa'at osoittimet smart pointereilla ja lisäsin säieturvallisen pakettijonon.",
-        c1_4_t: "4. Näköyhteyslaskenta oli liian hidasta prosessorilla",
-        c1_4_p: "Joukkueet halusivat tarkan näköyhteyden (viewshed) mistä tahansa kartan pisteestä turnausvalmisteluun, mutta 8160 × 8160 -korkeusmallin laskeminen prosessorilla oli liian hidasta reaaliaikaiseen käyttöön.",
-        c1_4_s: "Kirjoitin CUDA-kernelit tekstuurivälimuistia (__ldg()), esilaskettuja etäisyystauluja ja jaetun muistin tiilitystä hyödyntäen (~40 ms per kierros) sekä automaattisen CPU-varapolun.",
-        c1_5_t: "5. Liikenteen salaus & otteluiden lisäyksen hallinta palvelimelle",
-        c1_5_p: "Ennen Kovalysisin kaupallista myyntiä raaka TCP-liikenne piti salata, ja otteluiden lisäys luotti vielä asiakasohjelman päätökseen.",
-        c1_5_s: "Toteutin libsodiumilla X25519-avaintenvaihdon ja todennetun salauksen, siirsin otteluiden lisäyksen palvelimen hallintaan vanhenevilla nonceilla, lisäsin rooli- ja lisenssitarkistukset sekä kytkin tiukan -Werror-käännöksen koko jaettuun koodiin.",
+        p1_log_sub: "Oikeassa tuotantokäytössä vastaan tulleet ongelmat ja niiden ratkaisut",
+        c1_1_t: "1. Raskaat tiedonsiirrot ja 147 Mt:n RAM-kasvu palvelimella",
+        c1_1_p: "Kovalysis lähti liikkeelle paikallisena ohjelmana, joten verkkonopeutta ei aluksi tarvinnut miettiä. Kun siirsin sen palvelimelle, ensimmäinen versio piti 147 Mt:n pakatun välimuistin RAM-muistissa ja lähetti koko tiedoston käyttäjälle käynnistyksessä. Se toimi EU-joukkueille nopeilla yhteyksillä, mutta jumitti kansainvälisillä joukkueilla korkealla pingillä ja pakettihäviöllä.",
+        c1_1_s: "Siirsin välimuistin kekomuistista levylle mmap-tiedostoihin, pilkoin isot TCP-paketit asiakkaalla koottaviin osiin ja jaoin datan karttakohtaisiin binääriosioihin. Nyt palvelin lähettää vain pyydetyt osiot, ja alkulataus putosi 147 Mt:sta ~2,4 Mt:uun (-98 %).",
+        c1_2_t: "2. Liikenteen salaus ja otteluiden lisäyksen siirto palvelimelle",
+        c1_2_p: "Ennen kuin aloin myydä Kovalysisia, raaka TCP-liikenne kulki salaamattomana ja työpöytäohjelman annettiin itse päättää, milloin uusia otteluita lisätään tietokantaan.",
+        c1_2_s: "Toteutin libsodiumilla täyden salauksen ja purun julkisilla, yksityisillä ja jaetuilla avaimilla sekä salasanojen tiivistyksen ja suolauksen, brute-force-suojan ja rooli- ja lisenssitarkistukset. Siirsin otteluiden lisäyksen palvelimen päätettäväksi vanhenevilla nonceilla ja otin käyttöön tiukan -Werror-käännöksen.",
+        c1_3_t: "3. Työpöytäsovelluksen nykiminen ja monisäikeisyyskaatumiset",
+        c1_3_p: "Tuhansien karttamerkkien ja telemetriapisteiden piirtäminen uusiksi joka ruudulla teki käyttöliittymästä tahmean. Lisäksi asynkroniset palvelinkutsut jakoivat raakoja osoittimia säikeiden välillä, mikä aiheutti satunnaisia kaatumisia.",
+        c1_3_s: "Siirryin piirtämään karttakerrokset offscreen-tekstuurille, joka päivittyy vain datan muuttuessa. Vähensin turhaa kopiointia move-semantiikalla, korvasin raa'at osoittimet smart pointereilla ja ohjasin saapuvat paketit säieturvallisen jonon kautta.",
+        c1_4_t: "4. 3 400 rivin SQLite-tiedosto, jumittuvat haut ja sammutus",
+        c1_4_p: "Alkuaikojen tietokantakoodi paisui yhdeksi 3 400 rivin Database.cpp-tiedostoksi globaalien SQLite-kahvojen ja yhden mutexin taakse. Yksi raskas haku esti muiden joukkueiden kirjautumiset ja haut, ja sammutus jäi jumiin kesken pitkän kyselyn.",
+        c1_4_s: "Pilkoin tiedoston omiksi tili- ja ottelurepositorioiksi ja rakensin oman SQLite WAL -yhteyspoolin, jotta lukukyselyt pyörivät rinnakkain useilla ytimillä. Lisäksi eräytin raskaat haut väliaikaistauluilla ja lisäsin sqlite3_interrupt()-kutsun siistiä sammutusta varten.",
+        c1_5_t: "5. Maaston näköyhteyslaskenta oli liian hidasta prosessorilla",
+        c1_5_p: "Turnausvalmisteluissa joukkueet halusivat klikata mitä tahansa pistettä kartalta ja nähdä tarkan näköyhteyden (viewshed) ympärilleen. 8160 × 8160 -korkeusmallin laskeminen prosessorilla oli aivan liian hidasta interaktiiviseen käyttöön.",
+        c1_5_s: "Kirjoitin GPU:lle CUDA-kernelit, jotka hyödyntävät tekstuurivälimuistia, esilaskettuja etäisyystauluja ja jaetun muistin tiilitystä. Koko laskentakierros kestää nyt ~40 ms, ja mukana on automaattinen CPU-varapolku koneille ilman NVIDIA-näytönohjainta.",
         stack_lbl: "Teknologiat:",
         p2_h2: "Web-sovellus ja yhteys C++-palvelimeen",
-        p2_desc: "Joukkueet halusivat käyttää Kovalysisia selaimessa ilman asennuksia, katsoa videoita yhdessä ja pitää pelikirjat salattuina. Sen sijaan että olisin kirjoittanut C++23-TCP-palvelimen uudelleen, rakensin sen eteen C++20-pohjaisen HTTP/WebSocket-palvelun Drogonilla. Se pitää yllä poolia salattuja TCP-yhteyksiä, kääntää REST- ja WebSocket-kutsut binääriprotokollaksi ja rajoittaa datan massalatausta käyttäjäkohtaisella kiintiöllä.",
+        p2_desc: "Joukkueet halusivat käyttää Kovalysisia suoraan selaimessa ilman asennuksia, katsoa videoita yhdessä ja pitää pelikirjat salattuina. En halunnut kirjoittaa C++23-TCP-palvelinta uusiksi, joten rakensin sen eteen C++20-pohjaisen HTTP/WebSocket-palvelun Drogonilla. Se pitää yllä poolia salattuja TCP-yhteyksiä, kääntää REST- ja WebSocket-kutsut binääriprotokollaksi ja rajoittaa datan massalatausta käyttäjäkohtaisella kiintiöllä.",
         p2_arch: "Arkkitehtuuri",
         s2_1_t: "Silta koskematta ytimeen",
         s2_1_p: "C++20-gateway pitää yllä poolia salattuja TCP-yhteyksiä REST-kutsuille sekä omaa keepalive-yhteyttä jokaiselle WebSocket-huoneelle.",
@@ -1906,40 +2056,40 @@
         stack_lbl2: "Teknologiat:",
         p2_rep_h: "Toisto ja joukkueanalyysi selaimessa",
         g2_1_t: "2D-toisto selaimessa",
-        g2_1_p: "Live-toisto Erangelin vaiheesta 3: joukkuelogot, laukausvektorit, vyöhykkeet, killfeed, kytkettävät karttakerrokset ja tulostaulu.",
+        g2_1_p: "Live-toisto Erangelin vaiheesta 3 joukkuelogoineen, laukausvektoreineen, vyöhykkeineen, killfeedeineen, karttakerroksineen ja tulostauluineen.",
         g2_2_t: "Joukkueanalyysi",
-        g2_2_p: "Joukkue- ja pelaajatilastot suodatettavissa taisteluiden, rotaatioiden, sijainnin ja etäisyyden mukaan.",
+        g2_2_p: "Joukkue- ja pelaajatilastot, joita voi suodattaa taisteluiden, rotaatioiden, sijainnin ja etäisyyden mukaan.",
         p2_vod_h: "Videokatselu ja käyttörajat",
         g2_3_t: "Jaettu VOD-katselu",
-        g2_3_p: "YouTube-tallenne synkronoidaan ottelun telemetriaan. Valmentajat ja pelaajat katsovat videota samassa tahdissa: yksi ohjaa toistoa ja kaikki voivat piirtää yhteiselle kartalle.",
+        g2_3_p: "YouTube-tallenne synkronoidaan ottelun telemetriaan. Valmentajat ja pelaajat katsovat videota samaan tahtiin, kun yksi ohjaa toistoa ja kaikki voivat piirtää yhteiselle kartalle.",
         g2_4_t: "Käyttörajat",
-        g2_4_p: "Jokaisella käyttäjällä on painotettu käyttökiintiö minuutissa, tunnissa ja päivässä. Ylläpitonäkymä näyttää kulutuksen livenä; rajan ylitys estetään hiljaisesti ja kirjataan lokiin.",
+        g2_4_p: "Jokaisella käyttäjällä on painotettu käyttökiintiö minuutissa, tunnissa ja päivässä. Ylläpitonäkymä näyttää kulutuksen livenä, ja rajan ylitys estetään hiljaisesti ja kirjataan lokiin.",
         s2_3_t: "Synkronoitu videokatselu",
         s2_3_p: "Yksi osallistuja ohjaa huonetta, jolloin kelaus, toisto ja piirrokset pysyvät synkassa kaikilla. Vieraille voi jakaa pelkän katselulinkin.",
         s2_2_t: "Databudjetit ja auditointiloki",
         s2_2_p: "Raskaat kyselyt kuluttavat painotettuja pisteitä käyttäjän kiintiöstä. Ylitys aiheuttaa hiljaisen eston ja kirjataan auditointilokiin.",
         p3_h2: "C++20-ohjausjärjestelmä rinnakkaisille AI-agenteille",
         p3_run_h2: "Yksi kehote, yksi ajo, ei ihmisen puuttumista",
-        p3_run_desc: "Annoin tehtaalle yhden kehotteen: täysin staattinen yötaivassovellus ilman ulkoisia riippuvuuksia. Tuloksena syntyi 69 tiedostoa ja 62 775 riviä koodia. Alustan oma katselmointi hylkäsi spesifikaation kahdesti ja kirjoitutti sen uusiksi, kunnes kaikki ristiriidat oli korjattu. Sen jälkeen neljä toteutustehtävää rakensi sovelluksen, ja agentit tarkistivat oman työnsä Chromium-selaimella. Lopputulos läpäisi 195 testiä hintaan 2,31 $. Minun osani jäi alun viiteen tarkentavaan kysymykseen vastaamiseen.",
+        p3_run_desc: "Annoin tehtaalle yhden kehotteen rakentaa täysin staattinen yötaivassovellus ilman ulkoisia riippuvuuksia. Tuloksena syntyi 69 tiedostoa ja 62 775 riviä koodia. Alustan oma katselmointi hylkäsi spesifikaation kahdesti ja kirjoitutti sen uusiksi, kunnes kaikki ristiriidat oli korjattu. Sen jälkeen neljä toteutustehtävää rakensi sovelluksen, ja agentit tarkistivat oman työnsä Chromium-selaimella. Lopputulos läpäisi 195 testiä hintaan 2,31 $. Minun osani jäi alun viiteen tarkentavaan kysymykseen vastaamiseen.",
         p3_prompt_lbl: "Kehote",
-        p3_prompt_meta: "Malli: deepseek-v4.1-flash · Käytäntö: speksi ensin, estävä katselmointi, automaattinen yhdistäminen · Ympäristö: selain",
+        p3_prompt_meta: "Malli: deepseek-v4.1-flash-1017 · Käytäntö: speksi ensin, estävä katselmointi, automaattinen yhdistäminen · Ympäristö: selain",
         p3_gal_h: "Miten ajo eteni",
         g3_1_t: "1. Planner kysyy tarkentavat kysymykset ensin",
-        g3_1_p: "Ennen suunnittelua planner kysyi viisi tarkentavaa kysymystä; vastauksistani muodostuivat spesifikaation reunaehdot.",
+        g3_1_p: "Ennen suunnittelua planner kysyi viisi tarkentavaa kysymystä, ja vastauksistani muodostuivat spesifikaation reunaehdot.",
         g3_2_t: "2. Katselmointi hylkää spesifikaation kahdesti",
-        g3_2_p: "Itsenäinen katselmointi hylkäsi sekä ensimmäisen spesifikaation (10 kriittistä virhettä) että sen korjauksen (4 virhettä), koska dokumentissa oli oikeita ristiriitoja. Järjestelmä esti yhdistämisen automaattisesti, planner loi korjaustehtävän kummallakin kerralla, ja kolmas versio meni puhtaasti läpi.",
+        g3_2_p: "Itsenäinen katselmointi hylkäsi ensin ensimmäisen spesifikaation 10 kriittisen virheen vuoksi ja sitten korjauksen 4 virheen vuoksi, koska dokumentissa oli oikeita ristiriitoja. Järjestelmä esti yhdistämisen automaattisesti, planner loi korjaustehtävän kummallakin kerralla, ja kolmas versio meni puhtaasti läpi.",
         g3_3_t: "3. Yksi suunnitelma, neljä kooditehtävää",
         g3_3_p: "Kun spesifikaatio oli yhdistetty, planner pilkkoi toteutuksen neljään peräkkäiseen tehtävään datakerroksesta laskentaan, käyttöliittymään ja lopulliseen integraatioon. Jokainen hylkäys ja yhdistäminen näkyy samassa tehtävägraafissa.",
         g3_4_t: "4. Frontend-agentti testaa työnsä Chromiumissa",
-        g3_4_p: "Frontend-agentti testasi sovellusta selaimessa 24 kertaa: se avasi sovelluksen paikallisesti, otti kuvakaappaukset eri näkymistä ja korjasi löytämänsä virheet ennen uutta tarkistusta.",
+        g3_4_p: "Frontend-agentti testasi sovellusta selaimessa 24 kertaa. Se avasi sovelluksen paikallisesti, otti kuvakaappaukset eri näkymistä ja korjasi löytämänsä virheet ennen uutta tarkistusta.",
         g3_6_t: "5. 21 epäonnistunutta testiä, 125 läpi, kolme oikeaa bugia",
-        g3_6_p: "Laskentamoottorin ensimmäisessä täydessä testiajossa 21 testiä epäonnistui; agentti korjasi virheet kahdessa lisäkierroksessa ja sai kaikki 125 testiä läpi. Vertailu muihin toteutuksiin paljasti kolme oikeaa bugia.",
+        g3_6_p: "Laskentamoottorin ensimmäisessä täydessä testiajossa 21 testiä epäonnistui. Agentti korjasi virheet kahdessa lisäkierroksessa ja sai kaikki 125 testiä läpi. Vertailu muihin toteutuksiin paljasti myös kolme oikeaa bugia.",
         g3_7_t: "6. Mitä ajo opetti työtilalle",
-        g3_7_p: "41 muistiinpanoa, joista 18 hyväksyttiin pysyviksi. Ajo keräsi virheistään omat oppinsa: tehtäväkohtaiset ohjeet pysyvät kyseisessä tehtävässä ja hyväksytyt työtilan opit siirtyvät kaikille myöhemmille tehtäville.",
+        g3_7_p: "41 muistiinpanoa, joista 18 hyväksyttiin pysyviksi. Ajo keräsi virheistään omat oppinsa. Tehtäväkohtaiset ohjeet pysyvät kyseisessä tehtävässä, ja hyväksytyt työtilan opit siirtyvät kaikille myöhemmille tehtäville.",
         g3_8_t: "7. Kustannus ja välimuistitehokkuus (2,31 $)",
         g3_8_p: "Yhteensä 2,31 $ (1 134 mallikutsua, 163,9 M tokenia), joista 97,6 % syötetokeneista tuli välimuistista. Viisi yhdistettyä tehtävää maksoi 0,24 $/tehtävä (mediaani 10 min 34 s tehtävän valmistumisesta yhdistämiseen), ja 53 % kuluista meni suoraan yhdistettyyn koodiin.",
         g3_9_t: "8. Loppupäätös jää ihmiselle",
-        g3_9_p: "Kun kaikki tehtävät oli yhdistetty, planner julkaisi yhteenvedon ja yhden kysymyksen: voiko työn kuitata valmiiksi? Se odottaa yhä vastausta. Koko ajo eteni ilman yhtään ihmisen puuttumista, ja lopullinen hyväksyntä jää minulle.",
+        g3_9_p: "Kun kaikki tehtävät oli yhdistetty, planner julkaisi yhteenvedon ja kysyi, voiko työn kuitata valmiiksi. Se odottaa yhä vastausta. Koko ajo eteni ilman yhtään ihmisen puuttumista, ja lopullinen hyväksyntä jää minulle.",
         p3_cta_demo: "Kokeile valmista Night Sky Observatorya →",
         p3_cta_journey: "Katso koko ajo kehotteesta yhdistämiseen →",
         demo_h3: "Kokeile Night Sky Observatorya",
@@ -1959,48 +2109,48 @@
         flow_you: "Sinä",
         flow_factory: "Ohjelmistotehdas",
         flow_1_t: "Kirjoita kehote",
-        flow_1_p: "Yksi selkokielinen pyyntö: tavoite, kohderyhmä ja tiedossa olevat reunaehdot.",
+        flow_1_p: "Kirjoita selkokielinen pyyntö, jossa kerrot tavoitteen, kenelle se tulee ja mahdolliset reunaehdot.",
         flow_2_t: "Vastaa plannerin kysymyksiin",
-        flow_2_p: "Planner kysyy vain asiat, joita ei voi päätellä: alla olevassa ajossa viisi kysymystä. Vastauksistasi tulevat spesifikaation reunaehdot.",
+        flow_2_p: "Planner kysyy vain asiat, joita se ei voi päätellä itse. Vastauksistasi tulee spesifikaation reunaehdot.",
         flow_3_t: "Spesifikaatio kirjoitetaan ja katselmoidaan",
         flow_3_p: "Erillinen katselmoija vertaa spesifikaatiota alkuperäiseen pyyntöösi. Jos kriittisiä puutteita löytyy, spesifikaatio palaa korjattavaksi, kunnes katselmointi menee puhtaasti läpi.",
         flow_3_loop: "Hylätty → korjattu → katselmoitu uudelleen",
         flow_4_t: "Suunnitelmasta syntyy tehtävägraafi",
         flow_4_p: "Planner pilkkoo spesifikaation järjestyksessä oleviksi tehtäviksi riippuvuuksineen. Jokaisella tehtävällä on oma rajattu alueensa, vaaditut testit ja katselmointi.",
         flow_5_t: "Agentit koodaavat, testaavat ja yhdistävät",
-        flow_5_p: "Jokainen tehtävä ajetaan omassa Git-worktreessaan Docker-sandboxissa, ja agentti ajaa sekä testit että selaintarkistukset. Katselmoinnit pyörivät rinnakkain; läpimennyt työ yhdistetään yksi tehtävä kerrallaan, ja epäonnistunut tarkistus palaa samalle agentille.",
+        flow_5_p: "Jokainen tehtävä ajetaan omassa Git-worktreessaan Docker-sandboxissa, ja agentti ajaa sekä testit että selaintarkistukset. Katselmoinnit pyörivät rinnakkain. Läpimennyt työ yhdistetään yksi tehtävä kerrallaan, ja epäonnistunut tarkistus palaa samalle agentille.",
         flow_5_loop: "Tarkistus epäonnistui → korjataan samassa tehtävässä",
         flow_5_note: "Jokainen yhdistäminen kirjaa kustannukset ja tallentaa opit projektimuistiin seuraavia tehtäviä varten.",
         flow_6_t: "Loppuyhteenveto",
-        flow_6_p: "Mitä yhdistettiin, mitä ajo maksoi, mitä siitä opittiin ja yksi kysymys: voiko työn kuitata valmiiksi?",
+        flow_6_p: "Yhteenveto siitä, mitä yhdistettiin, mitä ajo maksoi, mitä siitä opittiin ja onko työ valmis kuitattavaksi valmiiksi.",
         flow_7_t: "Sinä päätät",
         flow_7_p: "Ajo pysyy auki, kunnes vastaat. Mitään muuta sinulta ei tarvita.",
-        flow_foot: "Alla olevassa esimerkkiajossa koko keskivaihe eteni ilman yhtään ihmisen puuttumista.",
-        cmp_h4: "Miksi ohjausjärjestelmä eikä paikallinen agenttityökalu",
-        cmp_sub: "Paikallisen CLI-agentin ohjeistaminen kehotteella (\"käytä omaa worktree-haaraa äläkä koske mainiin\") toimii, kun yksi kehittäjä valvoo ajoa. Useiden ihmisten ja agenttien rinnakkainen työ vaatii järjestelmän valvomia rajoja, ei pelkkiä kehotteita.",
+        flow_foot: "Esimerkkiajossa koko keskivaihe eteni ilman yhtään ihmisen puuttumista.",
+        cmp_h4: "Miksi rakensin tämän paikallisen CLI-agentin sijaan?",
+        cmp_sub: "Paikalliset CLI-työkalut, kuten Claude Code, toimivat hyvin silloin kun istun itse vieressä vahtimassa yhtä ajoa. Kehotteessa annettu ohje (\"käytä omaa worktreetä äläkä koske mainiin\") ei kuitenkaan oikeasti takaa mitään. Halusin automatisoida ne asiat, jotka huomasin tärkeiksi omassa agenttityöskentelyssäni. Tarvitsin ympäristön, joka valvoo eristystä ja rajoja itse, sekä työnkulun, joka tuottaa hyvää koodia (aina katselmointi ja testit ennen yhdistämistä) ilman että minun tarvitsee vahtia agenttia koko ajan.",
         cmp_th1: "Osa-alue",
         cmp_th2: "Paikallinen agenttityökalu",
         cmp_th3: "Tämä C++20-ohjausjärjestelmä",
         cmp_r1_k: "Eristys &amp; yhdistäminen",
-        cmp_r1_h: "1 ihminen ja 1 agentti muokkaavat samaa työtilaa kehotesääntöjen varassa.",
-        cmp_r1_p: "<strong>Pakotettu eristys:</strong> ihmiset muokkaavat versioitua työtilaa, agentit työskentelevät omissa Git-worktreissaan Docker-sandboxeissa. Muutokset tuodaan ehdotuksina ja yhdistetään jonossa yksi kerrallaan.",
+        cmp_r1_h: "Ihminen ja agentit muokkaavat samaa työtilaa ja luottavat kehotesääntöihin, etteivät ne törmää toisiinsa.",
+        cmp_r1_p: "Ihmiset muokkaavat versioitua työtilaa, kun taas agentit työskentelevät omissa Git-worktreissaan Docker-sandboxeissa. Muutokset tuodaan ehdotuksina ja yhdistetään jonossa yksi kerrallaan.",
         cmp_r2_k: "Virheet &amp; valvonta",
-        cmp_r2_h: "Koko ohjaus pyörii yhden LLM-silmukan sisällä; kaatumiset jättävät roskahaaroja tai johtavat sokeisiin uudelleenyrityksiin.",
-        cmp_r2_p: "<strong>Deterministinen valvonta:</strong> LLM-suunnittelija on erotettu C++-tehtävämoottorista ja liveness-valvonnasta; epävarma ajo jää <code>unknown</code>-tilaan eikä sitä käynnistetä sokeasti uudelleen.",
+        cmp_r2_h: "Koko ohjaus pyörii yhden LLM-silmukan sisällä. Kaatumiset jättävät roskahaaroja tai johtavat sokeisiin uudelleenyrityksiin.",
+        cmp_r2_p: "C++-taustapalvelin seuraa tehtävien tilaa ja konttien toimintaa erillään tekoälystä. Jos agentti jumiutuu tai kaatuu, järjestelmä pysäyttää ja merkitsee ajon sen sijaan, että yrittäisi sokeasti uudelleen tai jättäisi jälkeensä sotkuisia haaroja.",
         cmp_r3_k: "Hallinta &amp; budjetit",
         cmp_r3_h: "Ajetaan kehittäjän omalla koneella ja omalla API-avaimella kevyillä rajoituksilla.",
-        cmp_r3_p: "<strong>Palvelinpuolen rajat:</strong> käyttäjä- ja agenttikohtainen tunnistautuminen, kovat kustannus-, token- ja ajobudjetit ennen kutsua, sandboxin sallitut verkko-osoitteet sekä täysi auditointiloki PostgreSQL:ssä.",
+        cmp_r3_p: "Palvelinpuolen tunnistautuminen, kovat kustannus- ja token-budjetit ennen kutsua, sandboxin sallitut verkko-osoitteet sekä täysi auditointiloki PostgreSQL:ssä.",
         cmp_r4_k: "Jaettu konteksti",
         cmp_r4_h: "Jokainen istunto tutkii repon alusta alkaen paikallisella grepillä tai RAG:illa.",
-        cmp_r4_p: "<strong>Jaettu rakenteellinen muisti:</strong> jatkuvasti päivittyvä Tree-sitter-symboligraafi MCP:n kautta sekä tehtävien yli säilyvä projektimuisti kaikille agenteille ja ihmisille.",
-        s3_1_t: "Neljä C++20-prosessia yhteisillä rajapinnoilla",
-        s3_1_p: "API, suunnittelija, työagentit ja indeksoija ovat erillisiä prosesseja PostgreSQL:n (pgvector) ja Redisin tapahtumavirtojen päällä. Niiden C++- ja TypeScript-sopimukset generoidaan samasta skeemasta.",
+        cmp_r4_p: "Jatkuvasti päivittyvä Tree-sitter-symboligraafi MCP:n kautta sekä tehtävien yli säilyvä projektimuisti kaikille agenteille ja ihmisille.",
+        s3_1_t: "Neljä erillistä C++20-palvelua",
+        s3_1_p: "API, suunnittelija, työagentit ja indeksoija pyörivät erillisinä prosesseina PostgreSQL:n ja Redisin päällä. C++- ja TypeScript-rajapinnat generoidaan samasta skeemasta.",
         s3_2_t: "Oma sandbox jokaiselle ajolle",
-        s3_2_p: "Jokainen agentin ajo saa oman Git-worktreen Docker-sandboxissa, jossa on sallittujen verkko-osoitteiden lista, polkusäännöt ja resurssirajat.",
-        s3_3_t: "Koodin indeksointi ja MCP",
-        s3_3_p: "Muistissa pidettävä monikielinen symboli- ja viitegraafi Tree-sitterillä. Agentit käyttävät sitä 10 JSON-RPC-työkalulla MCP:n kautta ja navigoivat koodissa rakenteen mukaan.",
-        s3_4_t: "Projektimuisti, välimuisti ja yhdistämisportit",
-        s3_4_p: "Projektimuisti säilyy tehtävien yli ja välittyy seuraaville. Kehotteiden staattinen alkuosa pysyy välimuistissa, ja automaattiset testit tarkistavat jokaisen yhdistämisen.",
+        s3_2_p: "Jokainen tehtävä ajetaan omassa Git-worktreessaan Docker-sandboxissa, jossa on sallittujen verkko-osoitteiden lista, polkurajat ja CPU/RAM-rajoitukset.",
+        s3_3_t: "Koodin indeksointi (MCP)",
+        s3_3_p: "Tree-sitter-indeksi kartoittaa koodin symbolit ja viitteet eri kielille. Agentit lukevat sitä MCP:n kautta löytääkseen oikeat kohdat suoraan ilman sokeaa tiedostohakua.",
+        s3_4_t: "Jaettu muisti ja yhdistämisportit",
+        s3_4_p: "Aiempien tehtävien opit siirtyvät seuraaville ajoille, kehotevälimuisti pitää kulut kurissa, ja automaattiset testit sekä katselmointi tarkistavat jokaisen yhdistämisen.",
         stack_lbl3: "Teknologiat:",
         ft_note: "<strong>Jesper Lehtinen</strong> · Helsinki, Suomi",
       }
