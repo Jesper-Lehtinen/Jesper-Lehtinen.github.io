@@ -1018,10 +1018,10 @@
             <div class="banner ai">
               <span class="badge badge-ai"><span data-i18n="b_ai_full">AI-assisted</span></span>
               <h2 data-i18n="p2_h2">How the web app reaches the C++ server</h2>
-              <p data-i18n="p2_desc">Teams wanted Kovalysis in a browser with nothing to install, video review they could run together, and encrypted playbooks. Rather than rewrite the C++23 TCP server, I put a C++20 HTTP/WebSocket service in front of it on Drogon. It holds a pool of authenticated, encrypted TCP connections, turns REST and WebSocket calls into the binary protocol, and enforces a per-user data budget that makes scraping expensive.</p>
+              <p data-i18n="p2_desc">Teams wanted Kovalysis in a browser with nothing to install, a Miro-style real-time workspace for PUBG planning, synced video review, and encrypted playbooks. Rather than rewrite the C++23 TCP server, I put a C++20 HTTP/WebSocket service in front of it on Drogon. It holds a pool of authenticated, encrypted TCP connections, turns REST and WebSocket calls into the binary protocol, and enforces a per-user data budget that makes scraping expensive.</p>
               <div class="impact-strip">
                 <span class="impact-pill" data-i18n="imp_2_1">Zero-install browser access</span>
-                <span class="impact-pill" data-i18n="imp_2_2">Real-time synced VOD &amp; canvas</span>
+                <span class="impact-pill" data-i18n="imp_2_2">Live collaborative planning &amp; VOD</span>
                 <span class="impact-pill" data-i18n="imp_2_3">Weighted anti-scraping quotas</span>
               </div>
             </div>
@@ -1043,8 +1043,8 @@
                 <text x="122" y="57" fill="#4338ca" font-size="10.8" font-weight="700" letter-spacing="0.4" text-anchor="middle">WEB BROWSER</text>
                 <text x="122" y="75" fill="#0f172a" font-size="12.2" font-weight="600" text-anchor="middle">Zero-install client</text>
                 <line x1="36" y1="85" x2="208" y2="85" stroke="#e2e8f0" stroke-width="1"/>
-                <text x="122" y="103" fill="#334155" font-size="10.6" text-anchor="middle">2D replay, stats &amp; synced VOD</text>
-                <text x="122" y="120" fill="#64748b" font-size="10" text-anchor="middle">Playbooks encrypted in browser</text>
+                <text x="122" y="103" fill="#334155" font-size="10.6" text-anchor="middle">2D replay, live planning board &amp; VOD</text>
+                <text x="122" y="120" fill="#64748b" font-size="10" text-anchor="middle">Live cursors · E2EE playbooks</text>
 
                 <!-- Vertical Arrow: Browser <-> Local Media Helper -->
                 <line x1="122" y1="132" x2="122" y2="160" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
@@ -1132,8 +1132,8 @@
                 <p data-i18n="s2_1_p">The C++20 gateway keeps a pool of encrypted TCP connections for REST calls and a separate keepalive connection for each WebSocket room.</p>
               </div>
               <div class="spec-card">
-                <h4 data-i18n="s2_4_t">End-to-end encrypted playbooks</h4>
-                <p data-i18n="s2_4_p">Playbook items are encrypted in the browser with libsodium and keys rotated periodically, so the server never sees them decrypted. It only keeps item versions.</p>
+                <h4 data-i18n="s2_4_t">Live collaborative planning workspace (E2EE)</h4>
+                <p data-i18n="s2_4_p">A Miro-style board built specifically for PUBG strategy and analysis. Teammates see each other's live cursors, drawings, and written plans in real time, while playbook items stay end-to-end encrypted in the browser with libsodium so the server never sees them decrypted.</p>
               </div>
             </div>
 
@@ -1779,7 +1779,7 @@
         imp_1_2: "&lt;0.2 ms KD-tree search (1M+ matches)",
         imp_1_3: "FaZe Clan &amp; global pro teams",
         imp_2_1: "Zero-install browser access",
-        imp_2_2: "Real-time synced VOD &amp; canvas",
+        imp_2_2: "Live collaborative planning &amp; VOD",
         imp_2_3: "Weighted anti-scraping quotas",
         imp_3_1: "69 files (+62,775 lines) from 1 prompt",
         imp_3_2: "$2.31 total run cost",
@@ -1855,12 +1855,12 @@
         c1_5_s: "I wrote CUDA ray-marching kernels on the GPU using the read-only texture cache, precomputed distance tables, and shared memory tiling. A full render pass now takes ~40 ms, with an automatic CPU fallback for PCs without an NVIDIA GPU.",
         stack_lbl: "Stack:",
         p2_h2: "How the web app reaches the C++ server",
-        p2_desc: "Teams wanted Kovalysis in a browser with nothing to install, video review they could run together, and encrypted playbooks. Rather than rewrite the C++23 TCP server, I put a C++20 HTTP/WebSocket service in front of it on Drogon. It holds a pool of authenticated, encrypted TCP connections, turns REST and WebSocket calls into the binary protocol, and enforces a per-user data budget that makes scraping expensive.",
+        p2_desc: "Teams wanted Kovalysis in a browser with nothing to install, a Miro-style real-time workspace for PUBG planning, synced video review, and encrypted playbooks. Rather than rewrite the C++23 TCP server, I put a C++20 HTTP/WebSocket service in front of it on Drogon. It holds a pool of authenticated, encrypted TCP connections, turns REST and WebSocket calls into the binary protocol, and enforces a per-user data budget that makes scraping expensive.",
         p2_arch: "Architecture",
         s2_1_t: "Translation without touching the core",
         s2_1_p: "The C++20 gateway keeps a pool of encrypted TCP connections for REST calls and a separate keepalive connection for each WebSocket room.",
-        s2_4_t: "End-to-end encrypted playbooks",
-        s2_4_p: "Playbook items are encrypted in the browser with libsodium and keys rotated periodically, so the server never sees them decrypted. It only keeps item versions.",
+        s2_4_t: "Live collaborative planning workspace (E2EE)",
+        s2_4_p: "A Miro-style board built specifically for PUBG strategy and analysis. Teammates see each other's live cursors, drawings, and written plans in real time, while playbook items stay end-to-end encrypted in the browser with libsodium so the server never sees them decrypted.",
         stack_lbl2: "Stack:",
         p2_rep_h: "Replay and team analysis in the browser",
         g2_1_t: "2D replay in the browser",
@@ -1971,7 +1971,7 @@
         imp_1_2: "&lt;0,2 ms KD-puuhaku (1M+ ottelua)",
         imp_1_3: "FaZe Clan &amp; kansainväliset huippujoukkueet",
         imp_2_1: "Toimii suoraan selaimessa",
-        imp_2_2: "Jaettu VOD-katselu &amp; piirto",
+        imp_2_2: "Reaaliaikainen suunnittelutyötila &amp; VOD",
         imp_2_3: "Käyttökiintiöt (anti-scraping)",
         imp_3_1: "69 tiedostoa (+62 775 riviä) yhdestä kehotteesta",
         imp_3_2: "2,31 $ koko ajon hinta",
@@ -2047,12 +2047,12 @@
         c1_5_s: "Kirjoitin GPU:lle CUDA-kernelit, jotka hyödyntävät tekstuurivälimuistia, esilaskettuja etäisyystauluja ja jaetun muistin tiilitystä. Koko laskentakierros kestää nyt ~40 ms, ja mukana on automaattinen CPU-varapolku koneille ilman NVIDIA-näytönohjainta.",
         stack_lbl: "Teknologiat:",
         p2_h2: "Web-sovellus ja yhteys C++-palvelimeen",
-        p2_desc: "Joukkueet halusivat käyttää Kovalysisia suoraan selaimessa ilman asennuksia, katsoa videoita yhdessä ja pitää pelikirjat salattuina. En halunnut kirjoittaa C++23-TCP-palvelinta uusiksi, joten rakensin sen eteen C++20-pohjaisen HTTP/WebSocket-palvelun Drogonilla. Se pitää yllä poolia salattuja TCP-yhteyksiä, kääntää REST- ja WebSocket-kutsut binääriprotokollaksi ja rajoittaa datan massalatausta käyttäjäkohtaisella kiintiöllä.",
+        p2_desc: "Joukkueet halusivat käyttää Kovalysisia suoraan selaimessa ilman asennuksia, suunnitella pelejä yhdessä reaaliaikaisessa Miro-tyylisessä työtilassa, katsoa videoita synkassa ja pitää pelikirjat salattuina. En halunnut kirjoittaa C++23-TCP-palvelinta uusiksi, joten rakensin sen eteen C++20-pohjaisen HTTP/WebSocket-palvelun Drogonilla. Se pitää yllä poolia salattuja TCP-yhteyksiä, kääntää REST- ja WebSocket-kutsut binääriprotokollaksi ja rajoittaa datan massalatausta käyttäjäkohtaisella kiintiöllä.",
         p2_arch: "Arkkitehtuuri",
         s2_1_t: "Silta koskematta ytimeen",
         s2_1_p: "C++20-gateway pitää yllä poolia salattuja TCP-yhteyksiä REST-kutsuille sekä omaa keepalive-yhteyttä jokaiselle WebSocket-huoneelle.",
-        s2_4_t: "Päästä päähän salatut pelikirjat",
-        s2_4_p: "Pelikirjojen sisältö salataan selaimessa libsodiumilla ja avaimia kierrätetään säännöllisesti, joten palvelin ei koskaan näe dataa salaamattomana. Palvelin tallentaa vain versiot.",
+        s2_4_t: "Reaaliaikainen suunnittelutyötila (E2EE)",
+        s2_4_p: "Miro-tyylinen työpöytä, joka on tehty varta vasten PUBG-analyysiin ja taktiikoiden suunnitteluun. Joukkuekaverit näkevät toistensa hiirikursorit, piirrokset ja kirjoitetut suunnitelmat livenä. Pelikirjojen sisältö salataan päästä päähän selaimessa libsodiumilla, joten palvelin ei koskaan näe sitä salaamattomana.",
         stack_lbl2: "Teknologiat:",
         p2_rep_h: "Toisto ja joukkueanalyysi selaimessa",
         g2_1_t: "2D-toisto selaimessa",
